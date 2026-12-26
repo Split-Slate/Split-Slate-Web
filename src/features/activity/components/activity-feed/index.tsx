@@ -65,7 +65,13 @@ const ActivityFeed = ({ compact = false, groupId }: PropsType) => {
         else if (event.kind === "member") destination = `${base}/members`;
         else if (event.kind === "settlement") destination = `${base}/balances`;
         else if (event.kind === "expense" && event.subjectId) {
-          if (state.expenses.some((expense) => expense.expenseId === event.subjectId)) {
+          // A moved expense no longer opens from its former group's history.
+          if (
+            state.expenses.some(
+              (expense) =>
+                expense.expenseId === event.subjectId && expense.groupId === event.groupId,
+            )
+          ) {
             destination = `${base}/expenses/${event.subjectId}`;
           }
         } else destination = base;

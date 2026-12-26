@@ -139,3 +139,69 @@ test("records additions and deletions, retains them after reload, and filters th
   await expect(page.locator("main")).toContainText("Group deleted: Trip");
   await expect(page.locator("main")).not.toContainText("Expense deleted: Dinner");
 });
+
+test("links a moved expense only from its current group's history", async ({ page }) => {
+  await page.goto("/onboarding");
+  await page.waitForFunction(async () => {
+    const modulePath = "/src/shared/configs/store/index.ts";
+    const { useStore } = (await import(/* @vite-ignore */ modulePath)) as typeof StoreModule;
+    return useStore.getState().initialized;
+  });
+  await page.evaluate(async () => {
+    const dbPath = "/src/shared/configs/db.ts";
+    const storePath = "/src/shared/configs/store/index.ts";
+    const { db } = (await import(/* @vite-ignore */ dbPath)) as typeof DbModule;
+    const { useStore } = (await import(/* @vite-ignore */ storePath)) as typeof StoreModule;
+    await db.localUser.add({ id: "self", name: "Amy", icon: "🦊" });
+    await db.people.add({ id: "self", name: "Amy", icon: "🦊" });
+    const group = { icon: "🏕️", currency: "INR", createdAt: 1, frequentPayerIds: [] };
+    await db.groups.bulkAdd([
+      { ...group, id: "g", name: "Trip" },
+      { ...group, id: "h", name: "Home" },
+    ]);
+    await db.members.bulkAdd([
+      { id: "m", groupId: "g", personId: "self" },
+      { id: "n", groupId: "h", personId: "self" },
+    ]);
+    await db.categories.add({ id: "food", groupId: "g", name: "Food", icon: "🍽️", isActive: true });
+    const onboarding: OnboardingSettings = {
+      id: "onboarding",
+      complete: true,
+      lastCompletedStep: "members",
+      groupId: "g",
+    };
+    await db.settings.put(onboarding);
+    await useStore.getState().init();
+    const expense = await useStore.getState().addExpense({
+      groupId: "g",
+      currency: "INR",
+      values: {
+        expenseName: "Dinner",
+        amount: "12.50",
+        when: "2026-09-19T12:30",
+        categoryId: "food",
+        tagIds: [],
+        payerMode: "single",
+        payerId: "m",
+        payers: [],
+        splitType: "equal",
+        participants: [{ memberId: "m", selected: true, value: "" }],
+      },
+    });
+    await useStore.getState().moveExpense({
+      expenseId: expense.expenseId,
+      groupId: "g",
+      destinationGroupId: "h",
+      confirmedAdditions: { personIds: [], categoryId: "food", tagIds: [] },
+    });
+  });
+  await page.goto("/activity");
+  const main = page.locator("main");
+  await expect(main).toContainText("Expense updated: Dinner moved to Home");
+  await expect(main.getByRole("link", { name: /Dinner moved to Home/u })).toHaveCount(0);
+  await expect(main.getByRole("link", { name: /Expense created: Dinner/u })).toHaveCount(0);
+  await expect(main.getByRole("link", { name: /Dinner moved from Trip/u })).toHaveAttribute(
+    "href",
+    /^\/groups\/h\/expenses\//u,
+  );
+});

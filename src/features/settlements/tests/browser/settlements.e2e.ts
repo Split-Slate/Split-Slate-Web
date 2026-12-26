@@ -612,17 +612,27 @@ test("stacks balance sections on tablets and places them side by side on desktop
 }) => {
   const cards = page.locator(".balances-summary-grid > .surface");
   await expect(cards).toHaveCount(2);
+  // Measure both cards in one frame: the activity panel can shift the page between separate reads.
+  const measure = () =>
+    cards.evaluateAll((elements) =>
+      elements.map((element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return { x, y, width, height };
+      }),
+    );
   await page.setViewportSize({ width: 800, height: 800 });
-  const tabletMember = (await cards.first().boundingBox())!;
-  const tabletTransfers = (await cards.last().boundingBox())!;
-  expect(tabletTransfers.y).toBeGreaterThanOrEqual(tabletMember.y + tabletMember.height);
-  expect(Math.abs(tabletTransfers.width - tabletMember.width)).toBeLessThan(2);
+  await expect(async () => {
+    const [member, transfers] = await measure();
+    expect(transfers.y).toBeGreaterThanOrEqual(member.y + member.height);
+    expect(Math.abs(transfers.width - member.width)).toBeLessThan(2);
+  }).toPass({ timeout: 5_000 });
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  const desktopMember = (await cards.first().boundingBox())!;
-  const desktopTransfers = (await cards.last().boundingBox())!;
-  expect(Math.abs(desktopTransfers.y - desktopMember.y)).toBeLessThan(2);
-  expect(desktopTransfers.x).toBeGreaterThanOrEqual(desktopMember.x + desktopMember.width);
+  await expect(async () => {
+    const [member, transfers] = await measure();
+    expect(Math.abs(transfers.y - member.y)).toBeLessThan(2);
+    expect(transfers.x).toBeGreaterThanOrEqual(member.x + member.width);
+  }).toPass({ timeout: 5_000 });
 });
 
 test("filters numeric time input in payment creation and editing", async ({ page }) => {

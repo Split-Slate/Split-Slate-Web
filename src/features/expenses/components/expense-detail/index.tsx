@@ -1,8 +1,9 @@
-import { ArrowLeft, ChevronDown, Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowLeft, ChevronDown, FolderInput, Pencil, Plus, Trash2 } from "lucide-react";
 import type { MouseEvent } from "react";
 import { useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useOutletContext, useParams } from "react-router-dom";
 
+import MoveExpenseDialog from "@/features/expenses/components/move-expense-dialog";
 import TagCreator from "@/features/expenses/components/tag-creator";
 
 import { formatPercentageDisplay } from "@/features/expenses/utils/percentage-display";
@@ -28,6 +29,7 @@ const ExpenseDetail = () => {
   const navigate = useNavigate();
   const { search } = useLocation();
   const [confirmingDeletion, setConfirmingDeletion] = useState(false);
+  const [moving, setMoving] = useState(false);
   const [detailError, setDetailError] = useState("");
   const [savingDetails, setSavingDetails] = useState(false);
   const [creatingTag, setCreatingTag] = useState(false);
@@ -44,6 +46,9 @@ const ExpenseDetail = () => {
       replace: true,
       state: { restoreScroll: true },
     });
+  };
+  const handleMoved = (destinationGroupId: string) => {
+    navigate(`/groups/${destinationGroupId}/expenses/${expenseId}`, { replace: true });
   };
   const handleConfirm = () => {
     setConfirmingDeletion(true);
@@ -135,29 +140,45 @@ const ExpenseDetail = () => {
 
   return (
     <article className="flex flex-col gap-5">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-stretch justify-between gap-2">
         <Link
           to={`/groups/${group.id}/expenses${search}`}
           state={{ restoreScroll: true }}
-          className="btn btn-secondary min-w-0"
+          className="btn btn-secondary min-w-0 max-sm:!px-3"
+          aria-label="Back to expenses"
         >
-          <Icon icon={ArrowLeft} size={18} /> Back to expenses
+          <Icon icon={ArrowLeft} size={18} />
+          <span className="whitespace-nowrap">
+            Back<span className="max-[359px]:hidden"> to expenses</span>
+          </span>
         </Link>
         <div className="flex shrink-0 gap-2">
           <Link
             to={`/groups/${group.id}/expenses/${expense.expenseId}/edit${search}`}
-            className="btn btn-primary max-sm:!px-3"
+            className="btn btn-primary max-xl:!px-3"
             aria-label="Edit expense"
+            title="Edit expense"
           >
-            <Icon icon={Pencil} size={18} /> <span className="max-sm:hidden">Edit expense</span>
+            <Icon icon={Pencil} size={18} /> <span className="max-xl:hidden">Edit</span>
           </Link>
           <button
             type="button"
-            onClick={handleConfirm}
-            className="btn btn-danger max-sm:!px-3"
-            aria-label="Delete expense"
+            onClick={() => setMoving(true)}
+            className="btn btn-secondary max-xl:!px-3"
+            aria-label="Move to another group"
+            title="Move to another group"
           >
-            <Icon icon={Trash2} size={18} /> <span className="max-sm:hidden">Delete expense</span>
+            <Icon icon={FolderInput} size={18} />{" "}
+            <span className="max-xl:hidden">Move to another group</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleConfirm}
+            className="btn btn-danger max-xl:!px-3"
+            aria-label="Delete expense"
+            title="Delete expense"
+          >
+            <Icon icon={Trash2} size={18} /> <span className="max-xl:hidden">Delete</span>
           </button>
         </div>
       </div>
@@ -174,6 +195,14 @@ const ExpenseDetail = () => {
         onCancel={() => setConfirmingDeletion(false)}
         onConfirm={handleDelete}
       />
+      {moving && (
+        <MoveExpenseDialog
+          expense={expense}
+          group={group}
+          onCancel={() => setMoving(false)}
+          onMoved={handleMoved}
+        />
+      )}
       <div className="hero">
         <div className="grid gap-5 sm:grid-cols-2 sm:items-center sm:gap-6">
           <div className="min-w-0">

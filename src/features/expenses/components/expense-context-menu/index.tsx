@@ -1,4 +1,4 @@
-import { CheckSquare, Pencil, Trash2 } from "lucide-react";
+import { CheckSquare, FolderInput, Pencil, Trash2 } from "lucide-react";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -13,6 +13,7 @@ interface PropsType {
   onClose: () => void;
   onEdit: () => void;
   onSelect: () => void;
+  onMove: () => void;
   onDelete: () => void;
 }
 
@@ -24,6 +25,7 @@ const ExpenseContextMenu = ({
   onClose,
   onEdit,
   onSelect,
+  onMove,
   onDelete,
 }: PropsType) => {
   const menuRef = useRef<HTMLDivElement>(null);
@@ -127,7 +129,7 @@ const ExpenseContextMenu = ({
       onPointerDown={handlePointerDown}
       onClickCapture={handleClickCapture}
       onContextMenu={handleContextMenu}
-      className="surface fixed z-[100] w-56 overflow-auto p-1.5 shadow-2xl"
+      className="surface fixed z-[100] w-64 overflow-auto p-1.5 shadow-2xl"
     >
       <p className="truncate px-3 py-2 text-xs font-bold text-[var(--muted)]">{expenseName}</p>
       <button
@@ -147,6 +149,15 @@ const ExpenseContextMenu = ({
         className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left hover:bg-[var(--surface-soft)] focus-visible:bg-[var(--surface-soft)]"
       >
         <Icon icon={CheckSquare} size={18} /> Select
+      </button>
+      <button
+        type="button"
+        role="menuitem"
+        tabIndex={-1}
+        onClick={onMove}
+        className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left hover:bg-[var(--surface-soft)] focus-visible:bg-[var(--surface-soft)]"
+      >
+        <Icon icon={FolderInput} size={18} /> Move to another group
       </button>
       <div className="my-1 border-t border-[var(--line)]" role="separator" />
       <button

@@ -7,6 +7,7 @@ import ExpenseContextMenu from "@/features/expenses/components/expense-context-m
 import ExpenseFilters from "@/features/expenses/components/expense-filters";
 import ExpenseListItem from "@/features/expenses/components/expense-list-item";
 import ExpenseSelectionToolbar from "@/features/expenses/components/expense-selection-toolbar";
+import MoveExpenseDialog from "@/features/expenses/components/move-expense-dialog";
 import ExpenseInsights from "@/features/group-detail/components/expense-insights";
 import PdfDownloadButton from "@/features/reports/components/pdf-download-button";
 import SettlementEntry from "@/features/settlements/components/settlement-entry";
@@ -48,6 +49,7 @@ const ExpenseList = () => {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [menu, setMenu] = useState<ExpenseMenuState | null>(null);
   const [deleteTargets, setDeleteTargets] = useState<Expense[]>([]);
+  const [moveTarget, setMoveTarget] = useState<Expense | null>(null);
   const context = useOutletContext<GroupDetailContext>();
   const { group, groupExpenses, groupSettlements, groupMembers, groupCategories, groupTags } =
     context;
@@ -144,6 +146,11 @@ const ExpenseList = () => {
     handleCloseMenu();
     navigate(`/groups/${group.id}/expenses/${expense.expenseId}/edit${search}`);
   };
+  const handleRequestMove = () => {
+    setMoveTarget(menuExpense ?? null);
+    handleCloseMenu();
+  };
+  const handleCloseMove = () => setMoveTarget(null);
   const handleRequestDelete = () => {
     setDeleteTargets(menuExpense ? [menuExpense] : selectedExpenses);
     handleCloseMenu();
@@ -342,7 +349,16 @@ const ExpenseList = () => {
           onClose={handleCloseMenu}
           onEdit={handleEditExpense}
           onSelect={handleSelectExpense}
+          onMove={handleRequestMove}
           onDelete={handleRequestDelete}
+        />
+      )}
+      {moveTarget && (
+        <MoveExpenseDialog
+          expense={moveTarget}
+          group={group}
+          onCancel={handleCloseMove}
+          onMoved={handleCloseMove}
         />
       )}
       <ConfirmationDialog

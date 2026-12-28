@@ -22,7 +22,7 @@ const ASSET_PATHS = [
   "components/scroll-story/index.js",
   "components/screenshot-gallery/index.js",
   "utils/story-timeline.js",
-  "favicon.svg",
+  "app-mark.png",
   "fonts/montserrat-regular.woff2",
   "fonts/saira-bold.woff2",
   "fonts/space-grotesk-semibold.woff2",

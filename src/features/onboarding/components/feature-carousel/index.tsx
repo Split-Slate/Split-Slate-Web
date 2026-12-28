@@ -7,6 +7,7 @@ import RestoreOptionsDialog from "@/features/onboarding/components/restore-optio
 
 import { useOrbitNotes } from "@/features/onboarding/hooks/use-orbit-notes";
 
+import { AppMark } from "@/shared/ui/app-logo";
 import EmojiImage from "@/shared/ui/emoji-image";
 import Icon from "@/shared/ui/icon";
 
@@ -49,7 +50,7 @@ const FeatureCarousel = () => {
       <section className="intro-visual" aria-label="Welcome to SplitSlate">
         <div className="intro-topbar">
           <div className="intro-brand">
-            <span className="intro-brand-mark" aria-hidden="true" />
+            <AppMark tile />
             <span>SplitSlate</span>
           </div>
           <button

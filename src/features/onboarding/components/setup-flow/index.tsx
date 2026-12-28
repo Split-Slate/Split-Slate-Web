@@ -27,6 +27,7 @@ import moneyAnimation from "@/assets/images/noto-money-with-wings.webp";
 import shoppingCartAnimation from "@/assets/images/noto-shopping-cart.webp";
 import sparklesAnimation from "@/assets/images/noto-sparkles.webp";
 import waveAnimation from "@/assets/images/noto-wave.webp";
+import { AppMark } from "@/shared/ui/app-logo";
 import EmojiImage from "@/shared/ui/emoji-image";
 import Icon from "@/shared/ui/icon";
 
@@ -246,7 +247,7 @@ const SetupFlow = () => {
       <main className="onboarding-layout">
         <aside className="onboarding-panel" aria-label="Setup progress">
           <div className="onboarding-brand">
-            <span className="onboarding-brand-mark" aria-hidden="true" />
+            <AppMark tile />
             <span>SplitSlate</span>
           </div>
 

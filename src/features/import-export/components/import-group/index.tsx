@@ -15,6 +15,7 @@ import type { GroupTransferSource } from "@/features/import-export/types/import-
 import type { Group } from "@/shared/types/domain.types";
 
 import { usePwa } from "@/app/providers/pwa-provider";
+import { AppMark } from "@/shared/ui/app-logo";
 import Icon from "@/shared/ui/icon";
 import StatusBanner from "@/shared/ui/status-banner";
 
@@ -104,7 +105,7 @@ const ImportGroup = () => {
     <main className="import-layout">
       <aside className="import-panel" aria-label="About group import">
         <div className="intro-brand">
-          <span className="intro-brand-mark" aria-hidden="true" />
+          <AppMark tile />
           <span>SplitSlate</span>
         </div>
         <div className="import-panel-story">

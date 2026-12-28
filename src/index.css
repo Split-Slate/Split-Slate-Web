@@ -914,18 +914,15 @@ a.category-spending-row:hover {
   height: 4.5rem;
 }
 .brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  flex: none;
   width: 2rem;
   height: 2rem;
+  object-fit: contain;
+}
+.brand-mark-tile {
+  padding: 0.25rem;
   border-radius: 0.625rem;
-  background: linear-gradient(135deg, #ac91e5, #7353c4);
-  color: white;
-  font-size: 1.75rem;
-  font-weight: 400;
-  line-height: 1;
-  overflow: hidden;
+  background: white;
 }
 .brand-name {
   font-size: 1.0625rem;
@@ -1769,26 +1766,6 @@ input:focus-visible + .choice-chip {
   letter-spacing: -0.04em;
   white-space: nowrap;
 }
-.intro-brand-mark {
-  position: relative;
-  display: inline-block;
-  width: 1.625rem;
-  height: 1.625rem;
-  overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 30%);
-  border-radius: 0.5rem;
-  background: rgb(255 255 255 / 10%);
-}
-.intro-brand-mark::after {
-  position: absolute;
-  top: -0.25rem;
-  left: 0.75rem;
-  width: 0.1875rem;
-  height: 2.1875rem;
-  background: white;
-  content: "";
-  transform: rotate(35deg);
-}
 .intro-skip {
   border: 0;
   background: transparent;
@@ -2152,26 +2129,6 @@ input:focus-visible + .choice-chip {
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: -0.04em;
-}
-.onboarding-brand-mark {
-  position: relative;
-  display: inline-block;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 1px solid rgb(255 255 255 / 25%);
-  border-radius: 0.4375rem;
-  background: rgb(255 255 255 / 9%);
-  overflow: hidden;
-}
-.onboarding-brand-mark::after {
-  position: absolute;
-  top: -0.25rem;
-  left: 0.6875rem;
-  width: 0.1875rem;
-  height: 2.0625rem;
-  background: white;
-  content: "";
-  transform: rotate(35deg);
 }
 .onboarding-story {
   align-self: center;

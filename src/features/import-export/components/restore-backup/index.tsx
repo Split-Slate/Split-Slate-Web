@@ -12,6 +12,7 @@ import {
 import type { FullBackupSnapshot } from "@/features/import-export/utils/full-backup-schema";
 import { useStore } from "@/shared/configs/store";
 
+import { AppMark } from "@/shared/ui/app-logo";
 import DialogLayout from "@/shared/ui/dialog-layout";
 import Icon from "@/shared/ui/icon";
 import StatusBanner from "@/shared/ui/status-banner";
@@ -108,7 +109,7 @@ const RestoreBackup = () => {
     <main className="import-layout import-layout--restore">
       <aside className="import-panel" aria-label="About app restore">
         <div className="intro-brand">
-          <span className="intro-brand-mark" aria-hidden="true" />
+          <AppMark tile />
           <span>SplitSlate</span>
         </div>
         <div className="import-panel-story">

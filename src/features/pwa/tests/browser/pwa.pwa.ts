@@ -37,6 +37,18 @@ test("installs its shell, launches an onboarding deep link offline, and keeps lo
   const manifest = await (await page.request.get("/manifest.webmanifest")).json();
   expect(manifest.name).toContain("Split Slate");
   expect(manifest.icons).toHaveLength(3);
+  const appleIcon = await page.locator('link[rel="apple-touch-icon"]').getAttribute("href");
+  const favicon = await page.locator('link[rel="icon"]').getAttribute("href");
+  const icons = manifest.icons.map((icon: { src: string }) => icon.src);
+  for (const src of [...icons, appleIcon, favicon]) {
+    const response = await page.request.get(src);
+    expect(response.headers()["content-type"]).toContain("image/png");
+  }
+  await expect
+    .poll(() =>
+      page.locator(".brand-mark").evaluate((image: HTMLImageElement) => image.naturalWidth),
+    )
+    .toBeGreaterThan(0);
   await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.ready;
     await new Promise<void>((resolve) => {

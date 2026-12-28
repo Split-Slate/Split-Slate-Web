@@ -10,7 +10,7 @@ metadata:
 Purpose: define offline group transfer and distinguish it from human-readable PDF reports and
 future settlement links/spreadsheets.
 
-Last updated: 2026-10-21
+Last updated: 2026-12-28
 
 ## Decision
 
@@ -431,8 +431,9 @@ A successful import also presents a non-blocking top-bar hint: **Your group is r
 Slate handy.** It explains adding the app to the home screen and offers **Install app**, using the
 same native-prompt/browser-instruction flow as Settings. Known installation suppresses the hint;
 opening an existing group does not trigger it. Dismissing the hint shares the 24-hour automatic
-installation reminder timestamp. See [[mobile-pwa-install]]. New duplicate-choice, unchanged-record,
-cancel, separate-import, and installation-hint browser cases are written but unrun.
+installation reminder timestamp. See [[mobile-pwa-install]]. Duplicate-choice, unchanged-record,
+cancel, separate-import, and installation-hint browser cases pass in the 2026-10-17 batch (see
+[[group-creation]]) and the clean 2026-11-09 full browser run (see [[testing-strategy]]).
 
 ## Deliberate Limits
 

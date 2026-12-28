@@ -5,7 +5,7 @@ This wiki is the sole persistent compiled knowledge layer. The implementation in
 authoritative; `app-featureset-context/spec-sheet.md` is a historical baseline where later source
 and approved decisions have superseded it. Changes: [log.md](log.md)
 
-Last updated: 2026-11-09
+Last updated: 2026-12-28
 
 ---
 
@@ -172,14 +172,14 @@ Last updated: 2026-11-09
 - [Balance Calculation](architecture/balance-calculation.md) — safe payment-aware balances/transfers, fixed-order wide PDFs, and passing focused/PWA/offline checks with retained verification limits
 - [State Management](architecture/state-management.md) — atomic single/bulk expense deletion, persisted name/reference guards, activity cleanup, and cross-tab UI-sync limits
 - [Split Types](architecture/split-types.md) — 5 exact methods, preserved historical ratios, scoped Shares browser evidence, and fresh full-unit split-input coverage (2026-10-12)
-- [Layout Architecture](architecture/layout-architecture.md) — responsive shell, non-blocking top-notice clearance, shared dialogs, and editor teardown; revised notice layout unverified
+- [Layout Architecture](architecture/layout-architecture.md) — responsive shell, non-blocking top-notice clearance, shared dialogs, and editor teardown; notice layout passes local automation
 
 ### Decisions
 - [Global People Directory](decisions/global-people-directory.md) — shared device-local identity, expense/payment removal guards, and group-owned category labels
 - [Expense Model Design](decisions/expense-model-design.md) — fixed-hundredths paid/owed allocations and exact decimal ratio metadata, with numeric legacy read compatibility
 - [Solo Group Support](decisions/solo-group-support.md) — single-member groups work; onboarding story names the solo path, while the shared member-step helper remains generic
 - [Onboarding Persistence](decisions/onboarding-persistence.md) — resumable but sequential standard setup, hydrated group/category guards, and atomic import-specific completion
-- [Import / Export Design](decisions/import-export.md) — bounded snapshots, ordered wide PDFs, blank/zero and empty-data guards, passing units/static/build/focused-browser/PWA/offline checks, and retained failures
+- [Import / Export Design](decisions/import-export.md) — bounded snapshots, ordered wide PDFs, blank/zero and empty-data guards, passing units/static/build/focused-browser/PWA/offline checks, passing import-choice/install-hint cases, and retained failures
 - [Whole-App Backup and Restore](decisions/full-backup.md) — replace-only recovery with streamed actual-size quotas and shared validation; no deleted-group payment history in later snapshots
 - [Expense Edit and Delete](decisions/expense-edit-delete.md) — verified floating/native-touch actions, stable All/icon selection UI, automatic empty-selection exit, and atomic single/bulk deletion
 - [Group Deletion](decisions/group-deletion.md) — atomic expense/payment/receipt cascade with payment-aware warnings; only group-created/deleted activity and contacts survive
@@ -195,13 +195,13 @@ Last updated: 2026-11-09
 - [IndexedDB Schema](systems/indexeddb-schema.md) — version 3 payments, additive descriptions, persisted transaction-time cleanup, and preserved payment recorder metadata
 
 ### Debugging
-- [Browser App Installation](debugging/mobile-pwa-install.md) — daily non-blocking install reminders, known-installation suppression, Settings retry, and user-controlled update top bars; revised cases unrun
+- [Browser App Installation](debugging/mobile-pwa-install.md) — daily non-blocking install reminders, known-installation suppression, Settings retry, and user-controlled update top bars; automated cases pass, real-device/deployed checks remain
 
 ### Workflows
 - [Development Tools](workflows/development-tools.md) — development/build-time opt-in panel, realistic presets, atomic sample replacement, and sequential creation boundaries
 - [Onboarding](workflows/onboarding.md) — stable intro rows, themed restore chooser, modal category/person drafts, and a fixed mobile currency heading above scrolling choices
 - [Group Creation](workflows/group-creation.md) — transactional case-insensitive name uniqueness, unchanged legacy/restore scope, and 704-unit/596-browser/22-PWA passing evidence across batches and focused retries
-- [Main Screen](workflows/main-screen.md) — recording/form entry guards, recent-expense order and optional details, repaired browser assumptions, and passing focused follow-up
+- [Main Screen](workflows/main-screen.md) — recording/form entry guards, recent-expense order and optional details, and passing expense/payment-entry browser coverage
 - [Paid-By](workflows/paid-by.md) — shared capped/grouped contributions and suggestions, preserved remainder behavior; scoped payer browser follow-up passes after visible-label test fixes
 - [People Directory](workflows/people-directory.md) — mobile More entry, all-width editors, persisted expense/payment deletion guards, and atomic membership/ranking cleanup
 - [Member Management](workflows/member-management.md) — all-width editors, persisted linking/removal/self guards, and cross-tab UI-sync limits
@@ -318,9 +318,9 @@ See [[import-export]] and [[testing-strategy]].
 
 The source now has install metadata, a 24-hour install reminder with a Settings retry, known-installation
 suppression, an offline app shell, background verified icon downloads with incremental repair, and
-non-blocking installation/update top bars. These latest notice changes and the post-import hint are
-not yet verified. Historical desktop/mobile-emulated PWA browser checks cover offline launch and
-cache repair. A real two-deployment update rehearsal,
+non-blocking installation/update top bars. The notice changes and post-import hint pass local
+automated checks (2026-10-17 and 2026-11-09). Desktop/mobile-emulated PWA browser checks also cover
+offline launch and cache repair. A real two-deployment update rehearsal,
 storage pressure behavior, and versioned IndexedDB upgrades remain release checks; caches cannot guarantee
 permanent storage. See [[mobile-pwa-install]], [[iconography]] and [[product-roadmap]].
 

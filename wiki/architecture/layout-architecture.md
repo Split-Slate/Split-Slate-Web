@@ -9,7 +9,7 @@ metadata:
 
 Purpose: document the implemented responsive shell and distinguish navigation stubs from working routes.
 
-Last updated: 2026-10-17
+Last updated: 2026-12-28
 
 ## Viewport States
 
@@ -218,8 +218,9 @@ publishes its actual height as `--app-notice-height`; root padding reserves that
 `--app-viewport-height` reduces bounded route, sidebar, onboarding, and activity-pane heights.
 Document/root viewport locks keep their full physical height, and the mobile footer remains
 anchored at the bottom. The stack is independently scrollable above 45svh, leaving the main content
-usable even when browser installation instructions are long. This revised layout and its browser
-regressions are **unverified**; no checks have run for the 2026-10-17 changes.
+usable even when browser installation instructions are long. This layout and its browser regressions
+have passing local automated evidence from 2026-10-17 (see [[group-creation]]) and the clean
+2026-11-09 full run (see [[testing-strategy]]). Physical-device behavior is not established.
 
 Import, restore, and export surfaces use the shared `StatusBanner` component and `status-banner`
 styles. Errors use a red background, border, and alert icon with `role="alert"`; warnings use a

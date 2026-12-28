@@ -6,9 +6,17 @@ Entries record historical changes, not current execution instructions. The expli
 policy in [[testing-strategy]], `AGENTS.md`, and `CLAUDE.md` supersedes older automatic-run or
 "highest-priority next task" directives. Historical results do not authorize new runs.
 
-Last updated: 2026-11-09
+Last updated: 2026-12-28
 
 ---
+
+## 2026-12-28
+- UPDATED architecture/layout-architecture.md — replace the stale unverified notice-layout claim with the recorded 2026-10-17 and 2026-11-09 automated evidence
+- UPDATED debugging/mobile-pwa-install.md — replace the stale not-run claim for install/update notice cases; retain real-device and deployed-update limits
+- UPDATED wiki/index.md — reconcile both navigation entries and the PWA status paragraph with that evidence; documentation-only correction, no fresh checks ran
+- UPDATED decisions/import-export.md — replace the stale unrun claim for duplicate-choice, separate-import, and installation-hint cases with recorded 2026-10-17 and 2026-11-09 evidence
+- UPDATED workflows/main-screen.md — replace the stale unrun payment-coverage claim with the 2026-11-09 full browser evidence
+- UPDATED wiki/index.md — synchronize both pages' navigation entries; no fresh checks ran
 
 ## 2026-11-09
 - UPDATED decisions/expense-edit-delete.md — reconcile the All checkbox/icon-only toolbar, automatic empty-selection exit, stable row geometry, equal container padding, and queued-scroll/native compatibility-focus guards; link completed verification and platform limits

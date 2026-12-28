@@ -9,7 +9,7 @@ metadata:
 
 Purpose: describe implemented group navigation, expense workflows, balances, and group transfer.
 
-Last updated: 2026-10-12
+Last updated: 2026-12-28
 
 ## Current Implementation
 
@@ -159,7 +159,8 @@ Net per member and Who owes whom stack on mobile and tablet; desktop retains sid
   entry cap without rounding. Formatting preserves entered decimal text and keeps commas out of
   form values and stored hundredths. Existing/suggested prefills are displayed without silently
   truncating saved values; the cap applies when the user changes the input. Save-time positive/safe
-  amount validation and overpayment warnings are unchanged. Revised payment coverage is unrun.
+  amount validation and overpayment warnings are unchanged. Payment formatting/entry-limit browser
+  cases pass in the clean 2026-11-09 full browser run; see [[testing-strategy]].
 - Settle up preselects the suggested payer, recipient and amount. An amount beyond the suggestion
   warns without blocking the save. Suggested transfers appear as separate, softly tinted cards
   with From/To avatar-and-name columns, a centered direction arrow, and names that wrap rather than

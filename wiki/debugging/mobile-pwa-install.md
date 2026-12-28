@@ -2,7 +2,7 @@
 
 Purpose: explain why the installed-app option may be absent and how the interface handles browser-controlled installation.
 
-Last updated: 2026-10-17
+Last updated: 2026-12-28
 
 ## Observed deployment issue
 
@@ -49,8 +49,10 @@ waiting worker or a later page load can offer an update again. Updates take prio
 installation offers; explicitly requested browser-menu installation instructions may temporarily
 take the bar until closed. See [[layout-architecture]] for layout clearance.
 
-The revised banner, 24-hour interval, installation detection, unsaved-input, Settings, and import
-regression cases have been written but **not run**. Historical PWA passes predate these changes.
+The banner, 24-hour interval, installation detection, unsaved-input, Settings, and import regression
+cases pass in local automation: 2026-10-17 after focused follow-up (see [[group-creation]]), and again
+in the 2026-11-09 run with all 22 PWA cases passing (see [[testing-strategy]]). Real-device
+installation and deployed updates are not established.
 
 The production service worker does not run in the Vite development server. PWA browser tests run
 against a production build on localhost.

@@ -1,0 +1,626 @@
+.qs-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+  color: var(--ink);
+}
+
+.qs-toolbar {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.qs-toolbar p {
+  color: #eee5fb;
+  font-size: 0.85rem;
+}
+
+.qs-inputs,
+.qs-output {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.qs-output {
+  position: sticky;
+  top: 6.5rem;
+}
+
+.qs-panel,
+.qs-card {
+  min-width: 0;
+  padding: 1.5rem;
+  background: #fffcf4;
+}
+
+.qs-card {
+  box-shadow: 10px 10px 0 #5e3cb2;
+}
+
+.qs-app h3,
+.qs-dialog h3 {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.qs-panel-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.qs-count {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.qs-currency {
+  min-width: 0;
+  margin-left: auto;
+}
+
+/* 16px text stops iPhones zooming the page when a field is focused. */
+.qs-app input:not([type="checkbox"]),
+.qs-app select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #b9afb5;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 1rem / 1.4 var(--font-description);
+}
+
+.qs-app .qs-currency select {
+  width: 6rem;
+}
+
+.qs-app input::placeholder {
+  color: #7d747b;
+}
+
+.qs-app :focus-visible,
+.qs-dialog :focus-visible {
+  outline-offset: 2px;
+}
+
+.qs-app h3:focus {
+  outline: none;
+}
+
+.qs-app ul,
+.qs-dialog ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qs-inline {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.qs-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--violet-dark);
+  background: var(--violet-dark);
+  color: #fff;
+  font-family: var(--font-subheading);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.qs-button:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.qs-button-quiet {
+  background: #fffcf4;
+  color: var(--violet-dark);
+}
+
+.qs-button-quiet:hover {
+  color: #fff;
+}
+
+.qs-link {
+  min-height: 2.5rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--violet-dark);
+  font-family: var(--font-subheading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.qs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.qs-app .qs-chips {
+  margin-top: 1rem;
+}
+
+.qs-chips li {
+  display: flex;
+  max-width: 100%;
+  background: #e8ddf6;
+}
+
+.qs-chips button {
+  min-height: 2.5rem;
+  min-width: 0;
+  padding: 0.25rem 0.25rem 0.25rem 0.8rem;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qs-chips .qs-remove {
+  flex: none;
+  width: 2.25rem;
+  padding: 0;
+  font-size: 1.1rem;
+}
+
+.qs-chips button:hover {
+  color: var(--violet-dark);
+}
+
+.qs-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.qs-field {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  font-family: var(--font-subheading);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.qs-group {
+  min-width: 0;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.qs-group legend {
+  padding: 0;
+  font-family: var(--font-subheading);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.qs-group-actions,
+.qs-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.qs-form-actions {
+  margin-top: 1.25rem;
+}
+
+.qs-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-block: 0.25rem 0.75rem;
+}
+
+.qs-types button {
+  flex: 1 1 auto;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #b9afb5;
+  background: none;
+  font-size: 0.85rem;
+}
+
+.qs-types button[aria-pressed="true"] {
+  border-color: var(--violet-dark);
+  background: var(--violet-dark);
+  color: #fff;
+}
+
+.qs-rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 6.5rem) minmax(0, 6.5rem);
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  border-bottom: 1px solid #ebe4dc;
+}
+
+.qs-rows-equal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr));
+  column-gap: 1rem;
+}
+
+.qs-rows-equal li {
+  display: block;
+}
+
+.qs-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  min-height: 3rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.qs-check span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qs-check input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--violet-dark);
+}
+
+.qs-row-amount {
+  grid-column: 3;
+  font-family: var(--font-subheading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.qs-hint,
+.qs-error {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.qs-error {
+  color: #a3262f;
+}
+
+.qs-expenses li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1rem;
+  padding-block: 0.85rem 0.25rem;
+  border-bottom: 1px solid #ebe4dc;
+}
+
+.qs-expenses li > div:first-child {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.qs-expenses span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.qs-expenses .is-editing {
+  background: #f1eafa;
+}
+
+.qs-expense-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 1.25rem;
+}
+
+/* Stays in view while the calculator is on screen, wherever the action happened. */
+.qs-notice {
+  position: sticky;
+  z-index: 5;
+  bottom: 1rem;
+  margin-top: 1.5rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--lime);
+  font-size: 0.85rem;
+}
+
+.qs-notice.is-empty {
+  padding-block: 0;
+}
+
+.qs-card-total {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed #c9bebb;
+}
+
+.qs-card-total span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.qs-card-total > div {
+  min-width: 0;
+}
+
+.qs-full-screen {
+  display: grid;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.5rem -0.5rem 0 0;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--violet-dark);
+}
+
+.qs-full-screen:hover {
+  background: #e8ddf6;
+}
+
+.qs-card-total strong {
+  display: block;
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.qs-card strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.qs-transfers li,
+.qs-balances li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.qs-transfers li {
+  padding-block: 0.6rem;
+  border-bottom: 1px solid #ebe4dc;
+}
+
+.qs-transfers li > span,
+.qs-balances li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.qs-transfers strong {
+  flex: none;
+  color: var(--violet-dark);
+  font-size: 1.1rem;
+}
+
+.qs-pays {
+  color: var(--muted);
+}
+
+.qs-card h3:not(:first-child) {
+  margin-top: 1.25rem;
+}
+
+.qs-card > h3:nth-child(2) {
+  margin-top: 0;
+}
+
+.qs-balances li {
+  padding-block: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.qs-balances small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.qs-balances strong {
+  flex: none;
+}
+
+.qs-balances .is-owed {
+  color: #48662a;
+}
+
+.qs-balances .is-owing {
+  color: #a34422;
+}
+
+.qs-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  font-size: 0.8rem;
+}
+
+.qs-card-brand {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #c9bebb;
+  font-size: 0.75rem;
+}
+
+.qs-card-brand b {
+  color: var(--ink);
+}
+
+/* Large groups drop the detail line and use two balance columns to fit one screenshot. */
+.is-dense .qs-balances {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.25rem;
+}
+
+.is-dense .qs-balances small {
+  display: none;
+}
+
+.is-dense .qs-balances li,
+.is-dense .qs-transfers li {
+  padding-block: 0.1rem;
+  font-size: 0.8rem;
+}
+
+.is-dense .qs-balances b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.is-dense .qs-transfers strong {
+  font-size: 0.85rem;
+}
+
+.qs-card-empty p {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.qs-copy {
+  width: 100%;
+  margin-top: 1.75rem;
+}
+
+.qs-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #987ade;
+}
+
+.qs-footnote p {
+  color: #eee5fb;
+  font-size: 0.85rem;
+}
+
+.qs-app-button {
+  flex: none;
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.qs-app-button:hover {
+  color: #fff;
+}
+
+.qs-dialog {
+  width: min(100% - 1rem, 30rem);
+  max-width: none;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.qs-dialog::backdrop {
+  background: var(--violet);
+}
+
+.qs-dialog .qs-card {
+  padding: 1rem;
+  box-shadow: none;
+}
+
+.qs-dialog-close {
+  display: block;
+  margin: 0.75rem auto;
+}
+
+@media (max-width: 56rem) {
+  .qs-app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qs-output {
+    position: static;
+  }
+}
+
+@media (max-width: 35rem) {
+  .qs-panel,
+  .qs-card {
+    padding: 1rem;
+  }
+  .qs-card {
+    box-shadow: 6px 6px 0 #5e3cb2;
+  }
+  .qs-rows li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 5.5rem) minmax(0, 5rem);
+  }
+}
+
+@media (max-width: 23rem) {
+  .qs-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qs-rows li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 5rem);
+    padding-block: 0.25rem;
+  }
+  .qs-rows .qs-row-amount {
+    grid-column: 1 / -1;
+  }
+  .qs-inline,
+  .qs-footnote {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

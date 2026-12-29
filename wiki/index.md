@@ -5,7 +5,7 @@ This wiki is the sole persistent compiled knowledge layer. The implementation in
 authoritative; `app-featureset-context/spec-sheet.md` is a historical baseline where later source
 and approved decisions have superseded it. Changes: [log.md](log.md)
 
-Last updated: 2026-12-28
+Last updated: 2026-12-30
 
 ---
 
@@ -172,7 +172,7 @@ Last updated: 2026-12-28
 - [Balance Calculation](architecture/balance-calculation.md) — safe payment-aware balances/transfers, fixed-order wide PDFs, and passing focused/PWA/offline checks with retained verification limits
 - [State Management](architecture/state-management.md) — atomic single/bulk expense deletion, persisted name/reference guards, activity cleanup, and cross-tab UI-sync limits
 - [Split Types](architecture/split-types.md) — 5 exact methods, preserved historical ratios, scoped Shares browser evidence, and fresh full-unit split-input coverage (2026-10-12)
-- [Layout Architecture](architecture/layout-architecture.md) — responsive shell, non-blocking top-notice clearance, shared dialogs, and editor teardown; notice layout passes local automation
+- [Layout Architecture](architecture/layout-architecture.md) — responsive shell, remembered scroll on going back (scoped checks pass), non-blocking top-notice clearance, shared dialogs, and editor teardown; notice layout passes local automation
 
 ### Decisions
 - [Global People Directory](decisions/global-people-directory.md) — shared device-local identity, expense/payment removal guards, and group-owned category labels
@@ -248,6 +248,7 @@ Last updated: 2026-12-28
 | Expense list + filtering           | DONE        |
 | Expense context menu / bulk selection | AUTOMATED VERIFIED |
 | Mobile expense-form scroll/actions | AUTOMATED VERIFIED |
+| Expense-list scroll restoration    | SCOPED VERIFIED |
 | Balances / who-owes-whom view      | DONE        |
 | Offline repayment recording        | DONE        |
 | Receipt attachments                | PENDING     |

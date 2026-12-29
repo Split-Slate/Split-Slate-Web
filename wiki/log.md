@@ -6,9 +6,14 @@ Entries record historical changes, not current execution instructions. The expli
 policy in [[testing-strategy]], `AGENTS.md`, and `CLAUDE.md` supersedes older automatic-run or
 "highest-priority next task" directives. Historical results do not authorize new runs.
 
-Last updated: 2026-12-28
+Last updated: 2026-12-30
 
 ---
+
+## 2026-12-30
+- UPDATED architecture/layout-architecture.md — replace the always-reset scroll rule with per-URL positions restored on going back; record rejected alternatives and limits
+- UPDATED wiki/index.md — synchronize the layout entry and add scroll-restoration status
+- UPDATED architecture/layout-architecture.md, wiki/index.md — record passing scoped scroll checks, the initial test failure, and untested limits
 
 ## 2026-12-28
 - UPDATED architecture/layout-architecture.md — replace the stale unverified notice-layout claim with the recorded 2026-10-17 and 2026-11-09 automated evidence

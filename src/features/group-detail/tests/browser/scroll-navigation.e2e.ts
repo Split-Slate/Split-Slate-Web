@@ -132,12 +132,59 @@ test("uses only the outer expense-page scroll and resets it on navigation", asyn
   await main.evaluate((element) => {
     element.scrollTop = element.scrollHeight;
   });
+  const leftAt = await main.evaluate((element) => element.scrollTop);
   await page.goBack();
   await expect(page.getByRole("heading", { name: "Recent transactions" })).toBeVisible();
+  await expect.poll(() => main.evaluate((element) => element.scrollTop)).toBe(0);
   await page.goForward();
   await expect(page.getByRole("heading", { name: "Expenses and payments" })).toBeVisible();
-  await expect.poll(() => main.evaluate((element) => element.scrollTop)).toBe(0);
+  await expect
+    .poll(() => main.evaluate((element, top) => Math.abs(element.scrollTop - top), leftAt))
+    .toBeLessThanOrEqual(1);
 });
+
+for (const query of ["", "?sort=oldest"]) {
+  test(`returns to the same place in the list after an expense${query}`, async ({ page }) => {
+    // Long enough that the expense detail page scrolls too.
+    await page.evaluate(async () => {
+      const modulePath = "/src/shared/configs/db.ts";
+      const { db } = (await import(/* @vite-ignore */ modulePath)) as typeof DbModule;
+      await db.expenses.update("expense-10", { description: "Shared dinner\n".repeat(80) });
+    });
+    await page.goto(`/groups/trip/expenses${query}`);
+    const main = page.locator("#main-content");
+    const backLink = page.getByRole("link", { name: "Back to expenses" });
+    const row = page.locator('[data-expense-id="expense-10"] .expense-entry-link');
+    const distanceFrom = (top: number) =>
+      main.evaluate((element, expected) => Math.abs(element.scrollTop - expected), top);
+
+    for (const goBack of [() => backLink.click(), () => page.goBack()]) {
+      await row.evaluate((element) => element.scrollIntoView({ block: "center" }));
+      await expect(row).toBeInViewport();
+      // Playwright may scroll before clicking, so record the position at the click itself.
+      await main.evaluate((element) => {
+        const handleClick = () => {
+          element.dataset.clickedAt = String(element.scrollTop);
+        };
+        element.addEventListener("click", handleClick, { capture: true, once: true });
+      });
+      await row.click();
+      await expect(backLink).toBeVisible();
+      const leftAt = Number(await main.getAttribute("data-clicked-at"));
+      expect(leftAt).toBeGreaterThan(300);
+      await expect.poll(() => distanceFrom(0)).toBe(0);
+      await main.evaluate((element) => {
+        element.scrollTop = 300;
+      });
+      await expect.poll(() => distanceFrom(300)).toBeLessThanOrEqual(1);
+
+      await goBack();
+      await expect(page.getByRole("heading", { name: "Expenses and payments" })).toBeVisible();
+      await expect.poll(() => distanceFrom(leftAt)).toBeLessThanOrEqual(1);
+      await expect(row).toBeInViewport();
+    }
+  });
+}
 
 test("tablet expenses use outer-only scrolling for long and short filtered lists", async ({
   page,

@@ -9,7 +9,7 @@ metadata:
 
 Purpose: document the implemented responsive shell and distinguish navigation stubs from working routes.
 
-Last updated: 2026-12-28
+Last updated: 2026-12-30
 
 ## Viewport States
 
@@ -303,19 +303,40 @@ and then the search/sort/filter toolbar stick in sequence, while insights scroll
 uses natural height with no inner vertical scroll or ten-entry height cap at any width; all expense
 and payment rows are reached through the outer `#main-content` pane. Short filtered lists also
 take only their natural height. Browser coverage for outer-only scrolling, last-row access,
-mixed expense/payment history, and navigation resets passes in the final 2026-10-10 full suite.
+mixed expense/payment history, and the former always-reset navigation passed in the 2026-10-10 full
+suite.
 Mobile Categories & Tags also scrolls the main pane: each card is 50vh tall with only its content
 scrolling below its section title/subtitle/Add control, so rows cannot appear above or behind
 the sticky group header. The duplicate visible Categories & Tags page title is omitted. Members remains
 viewport-bounded. Bounded
 routes lock document-level overflow so the browser cannot scroll the entire app offscreen.
 Expense sort/filter overlays remain portaled and scrollable outside the ledger.
-Without an explicit reset, a new ordinary route inherits the previous page's position. A shared
-`useScrollToTop` hook runs in the pathless root route layout, covering protected pages as well as
-onboarding, import, and restore. It resets both `#main-content` and the window to the top when the
-pathname changes, including browser Back/Forward; browser-native scroll restoration is disabled
-while this layout is mounted. Query-string edits on the same page do not trigger a reset, preserving
-the outer pane's scroll position while filtering, subject to native clamping when results shrink.
+Because every route shares one scroll container, an unmanaged route change inherits the previous
+page's position. The shared `useScrollToTop` hook runs in the pathless root route layout and
+remembers the `#main-content` position in memory per URL (pathname plus query string):
+
+- New navigation, including navigation tabs, starts at the top.
+- Browser Back/Forward and history-based Back buttons restore the URL's last position.
+- In-app back links push or replace history entries, so the router cannot identify them as going
+  back. They must pass `state: { restoreScroll: true }`; without it they open at the top. Expense
+  detail marks its Back links and its return after deletion.
+- Query-only changes on one page keep the current position, subject to native clamping when
+  filtered results shrink.
+
+Positions are saved during scrolling, not on departure, because the next page's render can clamp the
+container first. Browser-native restoration stays disabled while this layout is mounted.
+
+This replaced an unconditional reset on every pathname change, which lost the reader's place in long
+expense lists after opening one expense. Removing the reset alone was rejected because pages would
+inherit each other's positions; browser history alone was rejected because in-app back links are
+new navigations. Accepted limits: a full reload forgets positions; restoration is by pixel, so rows
+shift if the list changes; repeat visits to one URL share a position; nested scrollers (Members,
+Categories, Tags) are not remembered; expense-form links to the list and dashboard back links are
+unmarked and open at the top. 
+On 2026-12-30 the type check, scoped lint/format checks, and scroll browser file passed (17 passed,
+3 layout-specific skips). The first run failed all four variants of the new return-to-list case: its
+420px viewport let sticky bars cover the row. The test was repaired, not the app. Return after
+deletion has no dedicated test; the full browser suite and a physical device were not run.
 See [[filtering]] and [[main-screen]].
 
 ---

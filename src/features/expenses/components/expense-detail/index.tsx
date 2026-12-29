@@ -40,7 +40,10 @@ const ExpenseDetail = () => {
   const handleDelete = async () => {
     if (!expense) return;
     await removeExpense(expense.expenseId, group.id);
-    navigate(`/groups/${group.id}/expenses${search}`, { replace: true });
+    navigate(`/groups/${group.id}/expenses${search}`, {
+      replace: true,
+      state: { restoreScroll: true },
+    });
   };
   const handleConfirm = () => {
     setConfirmingDeletion(true);
@@ -112,7 +115,11 @@ const ExpenseDetail = () => {
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold">Expense not found</h2>
         <p>This expense is not available in this group.</p>
-        <Link to={`/groups/${group.id}/expenses${search}`} className="btn btn-secondary self-start">
+        <Link
+          to={`/groups/${group.id}/expenses${search}`}
+          state={{ restoreScroll: true }}
+          className="btn btn-secondary self-start"
+        >
           <Icon icon={ArrowLeft} size={18} /> Back to expenses
         </Link>
       </section>
@@ -129,7 +136,11 @@ const ExpenseDetail = () => {
   return (
     <article className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-2">
-        <Link to={`/groups/${group.id}/expenses${search}`} className="btn btn-secondary min-w-0">
+        <Link
+          to={`/groups/${group.id}/expenses${search}`}
+          state={{ restoreScroll: true }}
+          className="btn btn-secondary min-w-0"
+        >
           <Icon icon={ArrowLeft} size={18} /> Back to expenses
         </Link>
         <div className="flex shrink-0 gap-2">

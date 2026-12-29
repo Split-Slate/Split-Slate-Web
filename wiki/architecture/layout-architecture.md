@@ -336,7 +336,8 @@ unmarked and open at the top.
 On 2026-12-30 the type check, scoped lint/format checks, and scroll browser file passed (17 passed,
 3 layout-specific skips). The first run failed all four variants of the new return-to-list case: its
 420px viewport let sticky bars cover the row. The test was repaired, not the app. Return after
-deletion has no dedicated test; the full browser suite and a physical device were not run.
+deletion has no dedicated test. The full browser suite then passed with these cases included; no
+physical device was tested. See [[testing-strategy]].
 See [[filtering]] and [[main-screen]].
 
 ---

@@ -9,7 +9,7 @@ metadata:
 
 Purpose: provide a current planning compass without turning exploratory ideas into commitments.
 
-Last updated: 2026-10-21
+Last updated: 2026-12-30
 
 ## How to Read This Page
 
@@ -405,6 +405,40 @@ the complete snapshot. See [[testing-strategy]] for current audit evidence and r
 Deployment instructions and pending checks are in `landing/README.md`.
 See [[layout-architecture]], [[mobile-pwa-install]], and [[testing-strategy]].
 
+### Quick Split Demo on the Landing Page — implemented 2026-12-29
+
+Quick split replaces the earlier fixed ₹1,200 five-method demonstration. It is a working calculator:
+up to 20 people and 20 expenses, 12 currencies, 10 fixed categories, multiple payers, all five split
+methods, and suggested repayments. The result can be copied as text or shown full screen.
+
+**Positioning (user decision, 2026-12-30):** Quick split is a demo that gives a glimpse of how the app
+works. Copy must say that the app is more capable and invite visitors to try it if they wish. It must
+not present Quick split as a replacement or a reason to skip the app. The first published wording did
+that and was rewritten the same day: the section introduces itself as a cut-down demo, and the invitation
+to the full app follows the visitor's own result.
+
+**Limits as the main contrast (user decision, 2026-12-30):** the demo copy leads with its limits (20
+people, 20 expenses, 10 set categories) against the app, which has no cap on people, expenses, groups,
+or categories and no daily expense cap. Source inspection found no such count limits in the app; only
+transfer-link, export, and backup sizes are bounded. Competitors are not named on the page. If a cap
+is ever added to the app, change `#quick-split`, `#free-core-features`, `#quick-split-or-app`, and the
+demo's result and limit notes.
+
+**Plain-page rewrite (user decision, 2026-12-30):** the user found the page read and looked
+AI-generated, and gave control over everything except the opening writing animation. The animation's
+files are unchanged. Everything below it now uses one-colour headings, full sentences, one
+worked example, and plain lists. The user kept the compact three-card screenshot previews over a
+larger layout, because they save space and still open full size. The ribbon, numbered
+uppercase labels, sparkles, invented illustrations, scroll reveals, and slogan pairs were removed.
+Avoid reintroducing them. The false claim that receipts can be added in the app was also removed.
+
+- Entries stay in the tab's `sessionStorage`; nothing transfers to the app.
+- Its files load on demand and are part of the landing's offline snapshot.
+- It repeats the app's accounting rules because the landing cannot import app code. Changes to
+  `calculate-split.ts` or `balances.ts` also need `landing/utils/quick-split-math.js` updated.
+- All 14 landing browser cases pass on 2026-12-30, including exact method results; see
+  [[testing-strategy]].
+
 ### Website Launch Promise Ledger
 
 Purpose: distinguish what `landing/index.html` advertises for launch from what the current app
@@ -424,8 +458,8 @@ Status terms:
 
 | ID | Exact advertised claim and location | Current status | Remaining work and required release evidence |
 |----|-------------------------------------|----------------|---------------------------------------------|
-| SYNC-01 | “Share a group and keep its expenses and balances up to date across connected devices.” — `landing/index.html#group-sync`. Also sharing in chapter 1, updated synced-group balances in chapter 3, and “In a synced group, expenses and balances update across connected devices.” in `#live-group-updates`. The 2026-10-11 story replaces the old hero's “keep your group in sync” wording without removing these other claims. | **Not implemented.** Current groups and records are device-local; exports reconstruct separate editable groups and are not live synchronization. | Approve access/identity/invitation, server-visibility/security, pricing, membership, and conflict rules. Implement authorized shared-group expense/payment updates, balances, edit/delete propagation, and reconnect handling without making local use depend on a server. Verify two participating devices see consistent records and balances; verify concurrent changes, revoked/unauthorized access, offline work/reconnection, failure handling, and no data loss. No implementation or sync verification occurred in this content pass. |
-| SYNC-02 | “Open a synced group on another device to pick up its shared expenses and balances.” — `landing/index.html#new-device`. | **Not implemented.** Depends on SYNC-01 and approved cross-device access. Existing ZIP restore is a separate implemented local recovery path. | Design how a user gains authorized access on a new device; implement reopening an existing shared group without duplicating it or losing its history. Verify fresh-device access, correct expenses/payments/balances, and rejected unauthorized access. Do not infer whole-app settings, all local groups, automatic backups, or loss-recovery promises from this narrower claim. |
+| SYNC-01 | “Share a group and its expenses and balances stay up to date across everyone’s connected devices.” — `landing/index.html#group-sync`. Also “In a synced group, yes. Expenses and balances update across connected devices as people add to it.” in `#live-group-updates`. The 2026-10-11 story replaces the old hero's “keep your group in sync” wording without removing these other claims. | **Not implemented.** Current groups and records are device-local; exports reconstruct separate editable groups and are not live synchronization. | Approve access/identity/invitation, server-visibility/security, pricing, membership, and conflict rules. Implement authorized shared-group expense/payment updates, balances, edit/delete propagation, and reconnect handling without making local use depend on a server. Verify two participating devices see consistent records and balances; verify concurrent changes, revoked/unauthorized access, offline work/reconnection, failure handling, and no data loss. No implementation or sync verification occurred in this content pass. |
+| SYNC-02 | “Open a synced group on the new phone and its expenses and balances will be there.” — `landing/index.html#new-device`. | **Not implemented.** Depends on SYNC-01 and approved cross-device access. Existing ZIP restore is a separate implemented local recovery path. | Design how a user gains authorized access on a new device; implement reopening an existing shared group without duplicating it or losing its history. Verify fresh-device access, correct expenses/payments/balances, and rejected unauthorized access. Do not infer whole-app settings, all local groups, automatic backups, or loss-recovery promises from this narrower claim. |
 
 #### Supported Claims and Remaining Release Gates
 
@@ -434,17 +468,17 @@ Recheck them when the sync implementation or public wording changes.
 
 | Advertised capability and location | Current baseline | Release requirement |
 |-----------------------------------|------------------|---------------------|
-| Create groups, add people, record shared costs — chapter 1 and local-start FAQ. | **Implemented:** local profile, global people directory, group setup, expense recording. See [[onboarding]], [[group-creation]], and [[member-management]]. | Keep no-account wording true for local use when sync is added; verify the launch setup/participation flow and existing local-data preservation. Sharing behavior is separately blocked by SYNC-01. |
-| “Equal amounts, exact amounts, shares, percentages, or adjustments” — split section and `#unequal-splits`; selected expense participants. | **Implemented:** all five methods with exact money allocation and participant selection. See [[split-types]]. | Verify create/edit results, selected-member handling, valid totals, and rounding in the release version; preserve the honest distinction between the illustrative demo and real app. |
-| “Record each payer’s contribution to the same expense” — `#multiple-payers` and chapter 2. | **Implemented:** single/multiple payer contributions separate from owed allocations. See [[paid-by]]. | Verify paid totals equal owed totals and contributions survive editing/import; verify synced expense propagation after SYNC-01 is built. |
-| Compare paid/share amounts, account for repayments, and suggest who owes whom — chapter 3 and `#balance-calculation`. | **Implemented:** payment-aware balances and deterministic suggested transfers; illustrated ₹9,000/₹2,400 example is arithmetically consistent. See [[balance-calculation]] and [[settlement-recording]]. | Verify expense/payment edits and deletes remain consistent across local and synced views. No globally minimum-transfer or in-app money-transfer guarantee is advertised. |
+| Create groups, add people, record shared costs — `#the-good-part` and account question. | **Implemented:** local profile, global people directory, group setup, expense recording. See [[onboarding]], [[group-creation]], and [[member-management]]. | Keep no-account wording true for local use when sync is added; verify the launch setup/participation flow and existing local-data preservation. Sharing behavior is separately blocked by SYNC-01. |
+| Even, exact, shares, percentages, or adjusted splits — `#the-good-part` and `#unequal-splits`; selected expense participants. | **Implemented:** all five methods with exact money allocation and participant selection. See [[split-types]]. | Verify create/edit results, selected-member handling, valid totals, and rounding in the release version; preserve the honest distinction between the illustrative demo and real app. |
+| More than one person can pay for an expense — `#multiple-payers` and `#the-good-part`. | **Implemented:** single/multiple payer contributions separate from owed allocations. See [[paid-by]]. | Verify paid totals equal owed totals and contributions survive editing/import; verify synced expense propagation after SYNC-01 is built. |
+| Compare paid/share amounts, account for repayments, and suggest who owes whom — `#the-good-part` and `#balance-calculation`. | **Implemented:** payment-aware balances and deterministic suggested transfers; illustrated ₹9,000/₹2,400 example is arithmetically consistent. See [[balance-calculation]] and [[settlement-recording]]. | Verify expense/payment edits and deletes remain consistent across local and synced views. No globally minimum-transfer or in-app money-transfer guarantee is advertised. |
 | Free expenses, five split methods, balances, offline use, and exports — hero and `#free-core-features`. | **Implemented for current local use; approved core-free principle.** No paid entitlements or expense caps exist in the current app. | Preserve these capabilities without forced subscriptions/caps at launch. Online pricing is undecided and is not included in the free-core promise. |
 | Local device storage without an account; share when chosen — privacy introduction and account FAQ. | **Implemented local foundation; optional sharing is blocked by SYNC-01.** See [[state-management]] and [[global-people-directory]]. | Preserve local-first use and intentional sharing when cloud capability is added; make the final data-handling disclosure match the approved sync architecture. No end-to-end encryption or zero server visibility is promised. |
-| Offline expense entry and balances once files are ready — `#offline-use` and offline FAQ. | **Partial / release evidence pending:** offline shell and production-emulated checks exist; deployment update/storage behavior remains a release gate. See [[mobile-pwa-install]] and [[product-roadmap]]. | Clear the existing PWA release checks and verify local use without a network in the final build. Resolve interactions with synced groups/reconnection without claiming that online delivery happens while disconnected. |
+| Offline expense entry and balances once files are ready — `#offline-use`. | **Partial / release evidence pending:** offline shell and production-emulated checks exist; deployment update/storage behavior remains a release gate. See [[mobile-pwa-install]] and [[product-roadmap]]. | Clear the existing PWA release checks and verify local use without a network in the final build. Resolve interactions with synced groups/reconnection without claiming that online delivery happens while disconnected. |
 | Group Link/CSV/ZIP exports and whole-app ZIP backup/restore — `#exports-and-backups`, `#portable-data`, and local-device portion of `#new-device`. | **Implemented:** versioned group snapshots and whole-app backup/restore. See [[import-export]] and [[full-backup]]. | Verify release round-trips; determine how snapshots/backups of synced groups behave without silently changing ownership or promising automatic sync via an exported snapshot. |
 | One currency per group; relabeling does not convert saved amounts — `#group-currency`. | **Implemented.** See [[money-representation-and-rounding]]. | Preserve the single-currency/no-conversion contract in the launch product. Mixed-currency entry/conversion is not committed by competitor inspiration. |
 | Install from a supported browser; installed app excludes this website — `#install-app` and installation FAQ. | **Partial / release evidence pending:** install metadata/prompts and automated PWA coverage exist; deployment-specific gates remain. See [[mobile-pwa-install]]. | Verify deployed manifest/service worker/install flow and application-only launch. Do not integrate landing assets into the app build, manifest scope, or PWA cache. |
-| Payments occur externally and are recorded in the group — chapter 3 and payment FAQ. | **Implemented boundary:** no money custody or transfer; offline repayment records exist. See [[settlement-recording]]. | Keep copy and actual behavior consistent; verify repayment recording in the synced launch version without implying payment execution. |
+| Payments occur externally and are recorded in the group — `#the-good-part` and payment question. | **Implemented boundary:** no money custody or transfer; offline repayment records exist. See [[settlement-recording]]. | Keep copy and actual behavior consistent; verify repayment recording in the synced launch version without implying payment execution. |
 
 #### Ledger Maintenance and Publication Gate
 

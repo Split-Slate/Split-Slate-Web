@@ -14,6 +14,10 @@ Last updated: 2026-12-30
 - UPDATED architecture/layout-architecture.md — replace the always-reset scroll rule with per-URL positions restored on going back; record rejected alternatives and limits
 - UPDATED wiki/index.md — synchronize the layout entry and add scroll-restoration status
 - UPDATED architecture/layout-architecture.md, wiki/index.md — record passing scoped scroll checks, the initial test failure, and untested limits
+- UPDATED roadmap/product-roadmap.md, wiki/index.md — add Quick split and its approved positioning as a demo of the app
+- UPDATED roadmap/product-roadmap.md, wiki/index.md — record the plain landing rewrite, demo wording, removed receipts claim, and refreshed promise locations
+- UPDATED roadmap/product-roadmap.md, wiki/index.md — record demo limits versus the uncapped app as the main contrast
+- UPDATED decisions/testing-strategy.md, architecture/layout-architecture.md, wiki/index.md — record the clean 684-pass full browser run and related suites
 
 ## 2026-12-29
 - UPDATED decisions/expense-edit-delete.md, wiki/index.md — place Move beside Edit and Delete on expense detail

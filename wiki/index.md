@@ -165,14 +165,14 @@ Last updated: 2026-12-30
 ## Navigation
 
 ### Roadmap
-- [Product Direction and Roadmap](roadmap/product-roadmap.md) — audit/release readiness, implemented direct PDFs versus pending Link/Excel sharing, receipt-photo backup prerequisite, local backlog, and launch promises
+- [Product Direction and Roadmap](roadmap/product-roadmap.md) — audit/release readiness, implemented direct PDFs versus pending Link/Excel sharing, Quick split as a landing demo of the app with limits the app does not have, plain landing copy/design rules, receipt-photo backup prerequisite, local backlog, and launch promises
 
 ### Architecture
 - [Domain Models](architecture/domain-models.md) — expense/payment shapes, preserved recorder identity, fixed hundredths, payment-aware net guards, and current-time defaults
 - [Balance Calculation](architecture/balance-calculation.md) — safe payment-aware balances/transfers, fixed-order wide PDFs, and passing focused/PWA/offline checks with retained verification limits
 - [State Management](architecture/state-management.md) — atomic single/bulk expense deletion and cross-group moves, persisted name/reference guards, activity cleanup, and cross-tab UI-sync limits
 - [Split Types](architecture/split-types.md) — 5 exact methods, preserved historical ratios, scoped Shares browser evidence, and fresh full-unit split-input coverage (2026-10-12)
-- [Layout Architecture](architecture/layout-architecture.md) — responsive shell, remembered scroll on going back (scoped checks pass), non-blocking top-notice clearance, shared dialogs, and editor teardown; notice layout passes local automation
+- [Layout Architecture](architecture/layout-architecture.md) — responsive shell, remembered scroll on going back (full browser suite passes), non-blocking top-notice clearance, shared dialogs, and editor teardown; notice layout passes local automation
 
 ### Decisions
 - [Global People Directory](decisions/global-people-directory.md) — shared device-local identity, expense/payment removal guards, and group-owned category labels
@@ -189,7 +189,7 @@ Last updated: 2026-12-30
 - [Selection Controls](decisions/selection-controls.md) — native checkboxes/radios, locked states, and numbered PDF-field checkboxes with selection-order semantics
 - [Offline Payment Recording](decisions/settlement-recording.md) — MoneyInput payments, exact local dates and Clear time, expense-date/added-date history; latest evidence is in Testing Strategy
 - [String Input Normalization](decisions/string-input-normalization.md) — create/edit normalization versus exact payment dates/restored snapshots; explicit blank suggestion semantics
-- [Testing Strategy](decisions/testing-strategy.md) — 789-unit/static/build passes and a clean 678-pass full browser run including the logo (2026-12-28), earlier interrupted 677-pass run, retained failures, native-touch repairs, and platform limits
+- [Testing Strategy](decisions/testing-strategy.md) — clean 684-pass full browser run with 789 units, 22 PWA, and 14 landing cases (2026-12-30), clean 678-pass run including the logo (2026-12-28), earlier interrupted 677-pass run, retained failures, native-touch repairs, and platform limits
 
 ### Systems
 - [IndexedDB Schema](systems/indexeddb-schema.md) — version 3 payments, additive descriptions, persisted transaction-time cleanup, and preserved payment recorder metadata
@@ -249,7 +249,7 @@ Last updated: 2026-12-30
 | Expense context menu / bulk selection | AUTOMATED VERIFIED |
 | Move expense between groups        | AUTOMATED VERIFIED |
 | Mobile expense-form scroll/actions | AUTOMATED VERIFIED |
-| Expense-list scroll restoration    | SCOPED VERIFIED |
+| Expense-list scroll restoration    | AUTOMATED VERIFIED |
 | Balances / who-owes-whom view      | DONE        |
 | Offline repayment recording        | DONE        |
 | Receipt attachments                | PENDING     |

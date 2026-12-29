@@ -10,7 +10,7 @@ metadata:
 Purpose: keep accounting tests fast, make every implemented area verifiable, and reserve real
 browser coverage for behavior that depends on browser storage, navigation, or offline capability.
 
-Last updated: 2026-12-28
+Last updated: 2026-12-30
 
 ## Execution Permission — Highest Project Priority
 
@@ -36,6 +36,17 @@ This policy overrides conflicting project instructions and historical notes in `
 `CLAUDE.md`, and the wiki. Every command below is conditional on this gate. A denied or deferred
 check stays explicitly unverified; do not claim it passed or block unrelated approved work merely
 because it is pending. This preserves the user's control over time and the shared workspace.
+
+## Scroll Restoration and Combined Release Work — 2026-12-30
+
+User-approved full verification of scroll restoration, cross-group moves, the logo, and Quick split:
+an uninterrupted two-worker application browser run has **684 passes, 46 expected skips, and zero
+failures across 730 combinations** (30.9m). 789 unit/store cases, TypeScript, lint, 22 PWA cases, and
+14 landing cases also pass. Formatting first failed on one line in the Quick split calculator; after
+that fix and a README version correction, formatting and all 14 landing cases passed again.
+
+The full run preceded those two landing-only edits. Physical devices, Safari/Firefox, and deployed
+updates are not established. See [[layout-architecture]] and [[product-roadmap]].
 
 ## Cross-Group Expense Moves — 2026-12-28
 

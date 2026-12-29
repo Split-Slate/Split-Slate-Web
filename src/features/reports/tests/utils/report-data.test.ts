@@ -129,6 +129,18 @@ describe("PDF report data", () => {
     expect(report.members.map((member) => member.net)).toEqual([6667, -6667, 0]);
   });
 
+  it("describes excluded options in the filter summary", () => {
+    const report = createReportData({
+      ...context(),
+      kind: "expenses",
+      filters: { ...createExpenseFilterDefaults(), name: "dinner", excludedCategoryIds: ["other"] },
+    });
+    expect(report.filters).toEqual([
+      "Expense name: dinner",
+      "Excluded categories: Unknown category",
+    ]);
+  });
+
   it("preserves the selected sort and does not mutate source records", () => {
     const source = context();
     const original = structuredClone(source);

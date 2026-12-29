@@ -157,11 +157,34 @@ export const createReportData = (
     if (values.categoryIds.length) {
       filters.push(`Categories: ${values.categoryIds.map(categoryName).join(", ")}`);
     }
+    if (values.excludedCategoryIds.length) {
+      filters.push(
+        `Excluded categories: ${values.excludedCategoryIds.map(categoryName).join(", ")}`,
+      );
+    }
     if (values.tagIds.length) filters.push(`Tags: ${values.tagIds.map(tagName).join(", ")}`);
+    if (values.excludedTagIds.length) {
+      filters.push(`Excluded tags: ${values.excludedTagIds.map(tagName).join(", ")}`);
+    }
     if (values.payerIds.length)
       filters.push(`Paid by: ${values.payerIds.map(memberName).join(", ")}`);
+    if (values.excludedPayerIds.length) {
+      filters.push(`Not paid by: ${values.excludedPayerIds.map(memberName).join(", ")}`);
+    }
     if (values.memberIds.length) {
       filters.push(`Member involved: ${values.memberIds.map(memberName).join(", ")}`);
+    }
+    if (values.excludedMemberIds.length) {
+      filters.push(`Not in the split: ${values.excludedMemberIds.map(memberName).join(", ")}`);
+    }
+    if (values.creatorIds.length) {
+      filters.push(`Created by: ${values.creatorIds.map(memberName).join(", ")}`);
+    }
+    if (values.excludedCreatorIds.length) {
+      filters.push(`Not created by: ${values.excludedCreatorIds.map(memberName).join(", ")}`);
+    }
+    if (values.linkedMemberIds.length) {
+      filters.push(`Linked to: ${values.linkedMemberIds.map(memberName).join(", ")}`);
     }
     if (values.splitTypes.length) {
       filters.push(

@@ -50,22 +50,80 @@ test("filters all eight captures, wraps navigation, and restores focus and scrol
   await expect(dialog).not.toBeVisible();
 });
 
-test("conserves the demo total for all five methods with reduced motion", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test("loads quick split on demand and settles a multi-payer split", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("[data-story-fallback]")).toBeVisible();
-  await expect(page.locator(".motion-toggle")).toBeDisabled();
-  for (const [method, amounts] of [
-    ["equal", [400, 400, 400]],
-    ["unequal", [600, 400, 200]],
-    ["shares", [600, 300, 300]],
-    ["percentage", [600, 360, 240]],
-    ["adjust", [500, 400, 300]],
+  const calculator = page.locator('script[src*="components/quick-split/index.js"]');
+  await expect(page.getByLabel("Who’s splitting?")).toBeEnabled();
+  await expect(calculator).toHaveCount(0);
+
+  await page.getByLabel("Who’s splitting?").fill("Maya, Dev, Leo");
+  await page.getByRole("button", { name: "Start splitting" }).click();
+  await expect(calculator).toHaveCount(1);
+
+  const form = page.locator(".qs-panel form").last();
+  await form.getByLabel("What for?").fill("Dinner");
+  await form.getByLabel(/^Amount \(/u).fill("100");
+  await form.getByLabel("Who paid?").selectOption({ label: "Maya" });
+  await form.getByRole("button", { name: "Add expense" }).click();
+  // The leftover paisa goes to Maya, so both repayments are exact.
+  await expect(page.locator(".qs-transfers li")).toHaveText([
+    "Dev pays Maya₹33.33",
+    "Leo pays Maya₹33.33",
+  ]);
+
+  await form.getByLabel("What for?").fill("Stay");
+  await form.getByLabel(/^Amount \(/u).fill("600");
+  await form.getByLabel("Who paid?").selectOption("multiple");
+  const payers = form.getByRole("group", { name: "Who paid, and how much?" });
+  await payers.getByRole("checkbox", { name: "Dev" }).check();
+  await payers.getByRole("checkbox", { name: "Leo" }).check();
+  await payers.getByLabel("Amount paid for Dev").fill("400");
+  await form.getByRole("button", { name: "Add expense" }).click();
+  await expect(page.locator(".qs-card-total strong")).toHaveText("₹700");
+  await expect(page.locator(".qs-transfers li")).toHaveText([
+    "Maya pays Dev₹133.34",
+    "Leo pays Dev₹33.33",
+  ]);
+
+  await page.reload();
+  await page.locator("#quick-split").scrollIntoViewIfNeeded();
+  await expect(page.locator(".qs-expenses li")).toHaveCount(2);
+
+  await page.getByRole("button", { name: "Clear everything" }).click();
+  await expect(page.locator(".qs-expenses li")).toHaveCount(0);
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.locator(".qs-expenses li")).toHaveCount(2);
+
+  await page.getByRole("button", { name: "View result full screen" }).click();
+  await expect(page.locator(".qs-dialog .qs-card")).toBeVisible();
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(page.locator(".qs-dialog")).not.toBeVisible();
+});
+
+test("calculates every quick split method exactly", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Who’s splitting?").fill("Maya, Dev, Leo");
+  await page.getByRole("button", { name: "Start splitting" }).click();
+  const form = page.locator(".qs-panel form").last();
+  await form.getByLabel(/^Amount \(/u).fill("1,200");
+  await form.getByRole("button", { name: "Split differently" }).click();
+  for (const [method, values, amounts] of [
+    ["Unequal", ["600", "400", ""], ["₹600", "₹400", "₹200"]],
+    ["Shares", ["2", "", ""], ["₹600", "₹300", "₹300"]],
+    ["Percentage", ["50", "30", ""], ["₹600", "₹360", "₹240"]],
+    ["Adjust", ["100", "", "-100"], ["₹500", "₹400", "₹300"]],
   ] as const) {
-    await page.locator(`[data-split="${method}"]`).click();
-    await expect(page.locator("[data-amount]")).toHaveText(amounts.map((amount) => `₹${amount}`));
-    await expect(page.locator("#demo-status")).toContainText("Total ₹1,200");
+    await form.getByRole("button", { name: method, exact: true }).click();
+    for (const [index, name] of ["Maya", "Dev", "Leo"].entries()) {
+      await form.getByLabel(`${method} for ${name}`).fill(values[index]);
+    }
+    await expect(form.locator(".qs-row-amount")).toHaveText([...amounts]);
   }
+  await form.getByRole("button", { name: "Unequal", exact: true }).click();
+  for (const name of ["Maya", "Dev", "Leo"]) {
+    await form.getByLabel(`Unequal for ${name}`).fill("300");
+  }
+  await expect(form.locator("#qs-split-hint")).toHaveText("₹300 left to assign.");
 });
 
 test("keeps static content and direct screenshot links usable without JavaScript", async ({
@@ -77,8 +135,7 @@ test("keeps static content and direct screenshot links usable without JavaScript
     const page = await context.newPage();
     await page.goto(baseURL!);
     await expect(page.locator("[data-story-fallback]")).toBeVisible();
-    await expect(page.locator("[data-split]")).toHaveCount(5);
-    await expect(page.locator('[data-split="equal"]')).toBeDisabled();
+    await expect(page.locator("#quick-names")).toBeDisabled();
     const opener = page.locator('[data-gallery-open="group"]');
     await opener.scrollIntoViewIfNeeded();
     await page.evaluate(async () => {
@@ -124,6 +181,9 @@ test("caches the complete landing snapshot and opens every screenshot offline", 
     await page.locator("[data-gallery-next]").click();
   }
   expect(sources.size).toBe(8);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Or try it with an example" }).click();
+  await expect(page.locator(".qs-expenses li")).toHaveCount(3);
 });
 
 test("has no runtime errors or horizontal overflow across representative layouts", async ({

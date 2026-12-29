@@ -4,10 +4,13 @@ A standalone static marketing website. It is not part of the expense application
 
 ## Files and boundaries
 
-- `index.html` — static story fallback, actual-app screenshot gallery, workflow, split demo, and FAQs.
+- `index.html` — static story fallback, actual-app screenshot gallery, workflow, Quick split start form, and FAQs.
 - `styles.css` — responsive compositions, SVG/phone presentation, and motion fallbacks.
 - `animations.js` — existing page enhancements and the shared motion toggle.
 - `scroll-story.js` — native scroll scrub, cached geometry, resize/font handling, and fallback selection.
+- `quick-split-loader.js` — start form, on-demand loading, retry, and same-tab restore for Quick split.
+- `components/quick-split/index.js`, `styles.css` — the Quick split calculator, fetched on demand.
+- `utils/quick-split-math.js` — exact split, payer, balance, and repayment rules, fetched on demand.
 - `offline.js` — scope-safe service-worker registration on secure HTTP(S) pages.
 - `service-worker.js` — versioned offline snapshot of the landing and all eight screenshots.
 - `components/scroll-story/index.js` — continuous opening narrative, accessible copy, and final CTA.
@@ -16,7 +19,7 @@ A standalone static marketing website. It is not part of the expense application
 - `components/screenshot-gallery/index.js` — dependency-free native-dialog lightbox for all eight captures.
 - `utils/story-timeline.js` — reversible stroke/pen, paper-to-phone, and settlement choreography.
 - `constants/story-data.js` — independent fictional USD data and integer-cent balance derivation.
-- `favicon.svg` — the local brand mark and favicon.
+- `app-mark.png` — the brand mark and favicon, generated from the app logo by `pnpm icons:pwa`.
 - `fonts/montserrat-regular.woff2` — body copy, 400.
 - `fonts/saira-bold.woff2` — headings, 700.
 - `fonts/space-grotesk-semibold.woff2` — controls, identities, and amounts, 600.
@@ -31,8 +34,8 @@ no-service-worker restriction without making this website part of the expense ap
 All assets and JavaScript are local: no React, GSAP, ScrollTrigger, bundler, or runtime CDN.
 Scripts are ordinary deferred classic scripts, with a small `window.SplitSlateStory` namespace;
 they also work when opening `index.html` directly, without JavaScript module/file-origin restrictions.
-The opening animation and interactive split demo use fictional data and never save expenses or
-access the application's database. The existing screenshot gallery is separate from the illustrated
+The opening animation uses fictional data. Quick split is a real calculator for one-off splits; it
+keeps entries in this tab's `sessionStorage` and never accesses the application's database. The existing screenshot gallery is separate from the illustrated
 animation. The page retains its warm-paper, violet, and lime visual identity. Font assets are
 self-hosted alongside the page, not fetched from a third-party service at runtime.
 
@@ -190,9 +193,12 @@ this is not an exhaustive browser or physical-device sign-off.
   screenshot; the user requested removal of its visible walkthrough note. Suggested repayments do
   not move money.
 - The existing moving ribbon and later gather → split → repay explanation remain intact.
-- The split demo has five keyboard/touch-operable buttons and conserves the ₹1,200 total even
-  during animated numeric transitions. It announces the chosen final allocation once, rather than
-  making a live announcement for each animation frame.
+- Quick split supports 20 people, 20 expenses, 10 fixed categories, multiple payers, and five split
+  methods. Its files load when the section nears the screen or its form is used, never with the page.
+  The result can be copied as text or opened full screen for a screenshot. Nothing transfers to the app.
+- Quick split repeats the app's accounting rules because the landing cannot import app code. If
+  `src/features/expenses/utils/calculate-split.ts` or `src/shared/utils/balances.ts` changes, update
+  `utils/quick-split-math.js` too. Leftover hundredths go to the person added first.
 - The header's motion control disables animation and transitions. Device reduced-motion settings
   take precedence; decorative loops pause offscreen and when the browser tab is hidden.
 - No scroll hijacking, custom cursor, forced autoplay, or external animation CDN.
@@ -202,15 +208,15 @@ this is not an exhaustive browser or physical-device sign-off.
 - Touch and keyboard scrolling work without hover; invisible final controls are inert and removed
   from the tab order. The scene has a persistent plain-text narrative for assistive technology.
 - The later workflow's existing sticky layout still requires a sufficiently wide and tall viewport.
-- Without JavaScript, copy, links, and native FAQs remain usable; the demo shows an equal split
-  with disabled method buttons. Desktop story artwork becomes interactive only when enhanced.
+- Without JavaScript, copy, links, and native FAQs remain usable; the Quick split
+  form stays disabled with a short note. Desktop story artwork becomes interactive only when enhanced.
 
 Responsive rules cover narrow phones, tablets, large screens, and short landscape windows.
 The scoped Chromium checks below verify representative viewports, not every physical device or browser.
 
 ## Offline landing cache
 
-`offline.js` registers/checks the local worker during page startup on secure HTTP(S) origins (Netlify HTTPS
+`offline.js` registers/checks the local worker after the page finishes loading on secure HTTP(S) origins (Netlify HTTPS
 or localhost). It does nothing on `file://`, insecure origins, or browsers without service workers.
 The registration scope is the script's directory: `/` for the separately deployed landing site or
 `/landing/` for a directory preview. If a different worker already owns that exact scope, registration
@@ -218,7 +224,7 @@ is skipped rather than replacing it. Registration failures do not break the norm
 
 After a successful online visit **and completion of the worker's installation**, the worker serves
 the landing directory URL and `index.html`, including query-string entry URLs, from its cached HTML.
-Its explicit 24-file snapshot includes HTML, CSS, all nine runtime scripts, favicon, four active font
+Its explicit 28-file snapshot includes HTML, CSS, all runtime scripts, the Quick split files, favicon, four active font
 files, and all eight screenshots. Unopened mobile parts and lazy images are cached too, so gallery
 navigation does not depend on having previously viewed each screenshot. Only listed same-origin
 GET requests and the two landing entry URLs are intercepted; other routes and external URLs remain
@@ -237,14 +243,14 @@ versions. Missing entries can be repaired online; fetch or storage failure has a
 
 **For every landing-content/asset change before uploading**, increment `CACHE_VERSION` in
 `service-worker.js` (initially `2026-10-11-v1`) and upload the complete `landing/` folder together.
-The current cache version is `2026-10-12-v5`. Startup explicitly calls `update()` on an existing
+The current cache version is `2026-12-28-v7`. After page load, registration explicitly calls `update()` on an existing
 matching registration; initial registration and update checks bypass the worker script's HTTP cache.
 The user approved **automatic same-visit updates**, replacing the previous wait-for-tabs policy:
 after the entire snapshot and update metadata are stored successfully, the new worker calls
 `skipWaiting`, activates, claims clients, and requests one refresh of each open landing entry page.
 Visitors are not prompted, and need not close/reopen tabs. Other routes/origins/app pages are not
-refreshed. Navigation retains each landing tab's query string and fragment; transient gallery/demo
-state may reset. The worker itself requests navigation so legacy pages without an update listener
+refreshed. Navigation retains each landing tab's query string and fragment; transient gallery
+state may reset, while Quick split entries are restored from `sessionStorage`. The worker itself requests navigation so legacy pages without an update listener
 also refresh once their older registration code detects the new worker.
 
 Install metadata records whether a worker was already active, survives install/activation suspension,
@@ -274,7 +280,7 @@ description reference. The hand, story data, device filtering, and app source re
    the existing application site.
 2. Drag this `landing/` folder into Netlify's manual deployment area. `index.html` must be at the
     uploaded site's root, beside `styles.css`, `animations.js`, `scroll-story.js`, `offline.js`,
-    `service-worker.js`, `favicon.svg`, and
+    `service-worker.js`, `app-mark.png`, and
     the complete `components/`, `utils/`, `constants/`, `fonts/`, and `images/` directories.
    Use a staging copy that omits `tests/` and this README; they are local verification/documentation
    material, not runtime files. Keep the repository originals intact.

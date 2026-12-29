@@ -15,116 +15,12 @@
   const revealAnimations = new Set();
   let manuallyPaused = false;
   let frame = 0;
-  let demoFrame = 0;
   let heroVisible = false;
   let pointerX = 0;
   let pointerY = 0;
 
   const motionOff = () => manuallyPaused || reducedMotion.matches;
   const canAnimate = () => !motionOff() && !document.hidden;
-  const currency = new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  });
-
-  const SPLIT_EXAMPLES = {
-    equal: {
-      amounts: [400, 400, 400],
-      explanation: "Three people. Three equal shares.",
-      label: "Equal split",
-    },
-    unequal: {
-      amounts: [600, 400, 200],
-      explanation: "Exact amounts: you ₹600, Maya ₹400, Dev ₹200.",
-      label: "Unequal split",
-    },
-    shares: {
-      amounts: [600, 300, 300],
-      explanation: "Two shares for you. One each for Maya and Dev.",
-      label: "Shares split, in a 2 to 1 to 1 ratio",
-    },
-    percentage: {
-      amounts: [600, 360, 240],
-      explanation: "Your share: 50%. Maya’s: 30%. Dev’s: 20%.",
-      label: "Percentage split, 50 percent, 30 percent, 20 percent",
-    },
-    adjust: {
-      amounts: [500, 400, 300],
-      explanation: "Start equal. Add ₹100 to yours, take ₹100 off Dev’s.",
-      label: "Adjusted equal split",
-    },
-  };
-
-  const allocations = [...document.querySelectorAll(".allocation")];
-  const amountLabels = [...document.querySelectorAll("[data-amount]")];
-  const splitButtons = [...document.querySelectorAll("[data-split]")];
-  const explanation = document.querySelector(".demo-explanation");
-  const demoStatus = document.querySelector("#demo-status");
-  let displayedAmounts = [400, 400, 400];
-  let selectedExample = SPLIT_EXAMPLES.equal;
-
-  const renderAmounts = (amounts) => {
-    displayedAmounts = [...amounts];
-    allocations.forEach((allocation, index) => {
-      allocation.style.setProperty("--share", String(amounts[index] / 1200));
-      amountLabels[index].textContent = currency.format(amounts[index]);
-    });
-  };
-
-  const finishDemo = () => {
-    window.cancelAnimationFrame(demoFrame);
-    demoFrame = 0;
-    renderAmounts(selectedExample.amounts);
-  };
-
-  const animateAmounts = (target) => {
-    window.cancelAnimationFrame(demoFrame);
-    const startAmounts = [...displayedAmounts];
-    const started = performance.now();
-
-    if (!canAnimate()) {
-      finishDemo();
-      return;
-    }
-
-    const tick = (now) => {
-      if (!canAnimate()) {
-        finishDemo();
-        return;
-      }
-
-      const progress = Math.min((now - started) / 700, 1);
-      const eased = 1 - (1 - progress) ** 3;
-      const first = Math.round(startAmounts[0] + (target[0] - startAmounts[0]) * eased);
-      const second = Math.round(startAmounts[1] + (target[1] - startAmounts[1]) * eased);
-      // Keep the displayed total exact, including every intermediate animation frame.
-      renderAmounts([first, second, 1200 - first - second]);
-
-      if (progress < 1) {
-        demoFrame = window.requestAnimationFrame(tick);
-      } else {
-        demoFrame = 0;
-        renderAmounts(target);
-      }
-    };
-
-    demoFrame = window.requestAnimationFrame(tick);
-  };
-
-  const handleSplit = (event) => {
-    const button = event.currentTarget;
-    const example = SPLIT_EXAMPLES[button.dataset.split];
-    if (!example) return;
-
-    selectedExample = example;
-    splitButtons.forEach((control) => {
-      control.setAttribute("aria-pressed", String(control === button));
-    });
-    explanation.textContent = example.explanation;
-    demoStatus.textContent = `${example.label}. You ${currency.format(example.amounts[0])}, Maya ${currency.format(example.amounts[1])}, Dev ${currency.format(example.amounts[2])}. Total ${currency.format(1200)}.`;
-    animateAmounts(example.amounts);
-  };
 
   const renderPage = () => {
     frame = 0;
@@ -190,7 +86,6 @@
     if (off) {
       revealAnimations.forEach((animation) => animation.cancel());
       revealAnimations.clear();
-      finishDemo();
     }
     scheduleRender();
   };
@@ -219,7 +114,6 @@
     if (document.hidden) {
       window.cancelAnimationFrame(frame);
       frame = 0;
-      finishDemo();
       revealAnimations.forEach((animation) => animation.finish());
       revealAnimations.clear();
     } else {
@@ -308,12 +202,6 @@
     });
   };
 
-  splitButtons.forEach((button) => {
-    button.disabled = false;
-    button.addEventListener("click", handleSplit);
-  });
-  document.querySelector(".demo-disclaimer").textContent =
-    "Illustrative demo only. No expenses are saved here.";
   motionButton.hidden = false;
   motionButton.addEventListener("click", handleMotionToggle);
   heroScene?.addEventListener("pointermove", handlePointerMove);

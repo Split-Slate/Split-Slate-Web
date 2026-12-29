@@ -29,6 +29,7 @@
     <script src="./utils/story-timeline.js" defer></script>
     <script src="./components/scroll-story/index.js" defer></script>
     <script src="./scroll-story.js" defer></script>
+    <script src="./quick-split-loader.js" defer></script>
     <script src="./offline.js" defer></script>
     <title>Split Slate — Less calculating. More living.</title>
   </head>
@@ -44,6 +45,15 @@
       </symbol>
       <symbol id="check" viewBox="0 0 24 24">
         <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <path d="M9 9h11v11H9zM5 15H4V4h11v1" />
+      </symbol>
+      <symbol id="trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5" />
+      </symbol>
+      <symbol id="full-screen" viewBox="0 0 24 24">
+        <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
       </symbol>
       <symbol id="plus" viewBox="0 0 24 24">
         <path d="M12 5v14M5 12h14" />
@@ -70,8 +80,8 @@
           >
         </a>
         <nav class="site-nav" aria-label="Main navigation">
+          <a href="#quick-split">Quick split</a>
           <a href="#the-good-part">How it works</a>
-          <a href="#play-with-it">Try a split</a>
           <a href="#questions">FAQs</a>
         </nav>
         <div class="header-actions">
@@ -122,6 +132,7 @@
                   ><svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
                 ></span>
               </a>
+              <a class="hero-quick-link" href="#quick-split">Or do a quick split here</a>
               <span class="hero-small-print"
                 >Free core features.<br />No account needed for local use.</span
               >
@@ -526,88 +537,47 @@
         </div>
       </section>
 
-      <section class="split-section" id="play-with-it" aria-labelledby="split-title">
-        <div class="frame split-layout">
+      <section class="split-section" id="quick-split" aria-labelledby="split-title">
+        <div class="frame">
           <div class="split-copy">
-            <p class="section-label">02 / Fair is a flexible thing</p>
+            <p class="section-label">02 / Quick split</p>
             <h2 id="split-title" data-reveal>
-              Same dinner.<br /><em>Different ways<br />to split it.</em>
+              Just need the answer?<br /><em>Split it right here.</em>
             </h2>
             <p>
-              Equal amounts, exact amounts, shares, percentages, or adjustments: pick what’s fair
-              for this bill. Include only the people involved. Someone just had a drink? Their share
-              doesn’t have to look like everyone else’s.
+              Add people, add what was spent, and see who pays whom. No group, no sign-up, no setup.
             </p>
-            <p class="split-invitation">
-              <span aria-hidden="true">↗</span> Pick a method. Watch it add up.
-            </p>
-            <div class="split-footnote">
-              <span>5</span>
-              <p>split methods.<br />One total that always balances.</p>
-            </div>
           </div>
-          <div class="split-playground" data-scene>
-            <div class="demo-heading">
-              <span>THE DINNER BILL</span><strong>₹1,200<span>.00</span></strong
-              ><span class="demo-stamp">3 PEOPLE</span>
-            </div>
-            <div
-              class="demo-controls"
-              role="group"
-              aria-label="Choose an illustrative split method"
-            >
-              <button type="button" data-split="equal" aria-pressed="true" disabled>Equal</button>
-              <button type="button" data-split="unequal" aria-pressed="false" disabled>
-                Unequal
-              </button>
-              <button type="button" data-split="shares" aria-pressed="false" disabled>
-                Shares
-              </button>
-              <button type="button" data-split="percentage" aria-pressed="false" disabled>%</button>
-              <button type="button" data-split="adjust" aria-pressed="false" disabled>
-                Adjust
-              </button>
-            </div>
-            <div class="demo-allocations">
-              <div class="allocation allocation-you" style="--share: 0.333333">
-                <div class="allocation-label">
-                  <span><span class="person-dot" aria-hidden="true">Y</span>You</span
-                  ><strong data-amount="0">₹400</strong>
+          <div data-quick-split>
+            <form class="quick-start" data-quick-start novalidate>
+              <fieldset disabled>
+                <label for="quick-names">Who’s splitting?</label>
+                <div class="quick-start-row">
+                  <input
+                    id="quick-names"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Maya, Dev, Leo"
+                    aria-describedby="quick-start-note"
+                  />
+                  <button class="button button-primary" type="submit">
+                    Start splitting
+                    <span class="button-arrow"
+                      ><svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                    ></span>
+                  </button>
                 </div>
-                <div class="allocation-track" aria-hidden="true">
-                  <span class="allocation-fill"></span><span class="allocation-ticks"></span>
-                </div>
-              </div>
-              <div class="allocation allocation-maya" style="--share: 0.333333">
-                <div class="allocation-label">
-                  <span><span class="person-dot" aria-hidden="true">M</span>Maya</span
-                  ><strong data-amount="1">₹400</strong>
-                </div>
-                <div class="allocation-track" aria-hidden="true">
-                  <span class="allocation-fill"></span><span class="allocation-ticks"></span>
-                </div>
-              </div>
-              <div class="allocation allocation-dev" style="--share: 0.333333">
-                <div class="allocation-label">
-                  <span><span class="person-dot" aria-hidden="true">D</span>Dev</span
-                  ><strong data-amount="2">₹400</strong>
-                </div>
-                <div class="allocation-track" aria-hidden="true">
-                  <span class="allocation-fill"></span><span class="allocation-ticks"></span>
-                </div>
-              </div>
-            </div>
-            <p class="demo-explanation">Three people. Three equal shares.</p>
-            <div class="demo-total">
-              <span
-                ><svg class="icon" aria-hidden="true"><use href="#check" /></svg>Every rupee
-                accounted for.</span
-              ><strong>₹1,200</strong>
-            </div>
-            <p class="demo-disclaimer">
-              Illustrative example. Enable JavaScript to try the methods.
-            </p>
-            <p class="sr-only" id="demo-status" role="status" aria-atomic="true"></p>
+                <button class="quick-start-example" type="button" data-quick-example>
+                  Or try it with an example
+                </button>
+              </fieldset>
+              <p class="quick-start-status" role="status" data-quick-status></p>
+              <p id="quick-start-note">
+                Up to 20 people and 20 expenses. Entries stay in this browser tab and aren’t added
+                to the app.
+              </p>
+              <noscript><p>Turn on JavaScript to use Quick Split.</p></noscript>
+            </form>
           </div>
         </div>
       </section>
@@ -867,6 +837,19 @@
                 For groups you keep locally, download a whole-app ZIP backup from Settings and
                 restore it in the app on your new device. Keep a backup before clearing browser
                 data.
+              </p>
+            </div>
+          </details>
+          <details id="quick-split-or-app">
+            <summary>
+              <span>When should I use Quick split instead of the app?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Use Quick split for a one-off: up to 20 people and 20 expenses, with nothing to set
+                up. It lasts until you close the tab and doesn’t carry over to the app. Use the app
+                to keep groups, record repayments, add tags and receipts, or export.
               </p>
             </div>
           </details>

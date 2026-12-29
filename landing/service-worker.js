@@ -2,7 +2,7 @@
 
 // Bump for EVERY landing HTML, CSS, script, font, or screenshot change before uploading a release.
 // Finish the complete snapshot before activating and refreshing open landing pages once.
-const CACHE_VERSION = "2026-10-12-v5";
+const CACHE_VERSION = "2026-12-28-v7";
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = `split-slate-landing:${SCOPE.href}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
@@ -16,12 +16,16 @@ const ASSET_PATHS = [
   "animations.js",
   "scroll-story.js",
   "offline.js",
+  "quick-split-loader.js",
   "constants/story-data.js",
   "components/workspace/index.js",
   "components/story-phone/index.js",
   "components/scroll-story/index.js",
   "components/screenshot-gallery/index.js",
+  "components/quick-split/index.js",
+  "components/quick-split/styles.css",
   "utils/story-timeline.js",
+  "utils/quick-split-math.js",
   "app-mark.png",
   "fonts/montserrat-regular.woff2",
   "fonts/saira-bold.woff2",

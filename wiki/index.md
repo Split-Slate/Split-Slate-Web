@@ -21,13 +21,12 @@ Last updated: 2026-12-30
 > and a stale padding assertion are retained. Physical-device/Safari/Firefox/remote-deployment limits
 > remain. See [[expense-edit-delete]], [[filtering]], and [[testing-strategy]].
 
-> **HIGHEST PROJECT PRIORITY — ASK BEFORE RUNNING:** Tests, builds, lint, type checks,
-> formatting/auto-fixes, Playwright/E2E/PWA, browser automation, watch tasks, servers, tool
-> installation, and routine session-start/task-completion execution require explicit user approval.
-> **No means no. Wait means wait and remind as requested, not execute.** Approval is limited to
-> the agreed scope in the current session and never carries into a new one. Urgency, pending tasks,
-> release gates, and conflicting project notes are not permission. Editing/commit approval is not
-> verification approval. See [[testing-strategy]]; `AGENTS.md` and `CLAUDE.md` state the same gate.
+> **HIGHEST PROJECT PRIORITY — ASK BEFORE ANY RUN LONGER THAN 4 MINUTES:** quick checks (3–4 minutes
+> at most) run without asking; if one overruns, keep it running, report, and ask whether to stop.
+> Longer or unknown-length runs, always including the full browser suite, need explicit approval every time, after stating the estimated time, last run and result, why it
+> matters now, and the options if there is no time. **No means no; wait means wait.** Installs, commits,
+> pushes, deployments, and lasting servers still need approval. See [[testing-strategy]] for the policy
+> and known durations; `AGENTS.md` and `CLAUDE.md` state the same gate.
 
 ---
 
@@ -189,7 +188,7 @@ Last updated: 2026-12-30
 - [Selection Controls](decisions/selection-controls.md) — native checkboxes/radios, locked states, and numbered PDF-field checkboxes with selection-order semantics
 - [Offline Payment Recording](decisions/settlement-recording.md) — MoneyInput payments, exact local dates and Clear time, expense-date/added-date history; latest evidence is in Testing Strategy
 - [String Input Normalization](decisions/string-input-normalization.md) — create/edit normalization versus exact payment dates/restored snapshots; explicit blank suggestion semantics
-- [Testing Strategy](decisions/testing-strategy.md) — clean 684-pass full browser run with 789 units, 22 PWA, and 14 landing cases (2026-12-30), clean 678-pass run including the logo (2026-12-28), earlier interrupted 677-pass run, retained failures, native-touch repairs, and platform limits
+- [Testing Strategy](decisions/testing-strategy.md) — 4-minute approval rule and known durations, clean 684-pass full browser run with 789 units, 22 PWA, and 14 landing cases (2026-12-30), clean 678-pass run including the logo (2026-12-28), earlier interrupted 677-pass run, retained failures, native-touch repairs, and platform limits
 
 ### Systems
 - [IndexedDB Schema](systems/indexeddb-schema.md) — version 3 payments, additive descriptions, persisted transaction-time cleanup, and preserved payment recorder metadata

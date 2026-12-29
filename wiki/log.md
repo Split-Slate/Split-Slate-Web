@@ -2,7 +2,7 @@
 
 Reverse-chronological record of all wiki changes.
 
-Entries record historical changes, not current execution instructions. The explicit-user-approval
+Entries record historical changes, not current execution instructions. The run-time approval
 policy in [[testing-strategy]], `AGENTS.md`, and `CLAUDE.md` supersedes older automatic-run or
 "highest-priority next task" directives. Historical results do not authorize new runs.
 
@@ -11,7 +11,9 @@ Last updated: 2026-12-30
 ---
 
 ## 2026-12-30
+- UPDATED decisions/testing-strategy.md, wiki/index.md, CLAUDE.md, AGENTS.md — keep overrunning quick checks alive, report the delay and estimate, and ask whether to stop
 - UPDATED workflows/filtering.md, decisions/testing-strategy.md, wiki/index.md — record targeted filter checks and the pending full browser run
+- UPDATED decisions/testing-strategy.md, wiki/index.md, CLAUDE.md, AGENTS.md — replace approval for every check with approval for runs over 4 minutes, required request details, and known durations
 - UPDATED workflows/filtering.md, wiki/index.md — document per-section include/exclude marks, matching rules, URL parameters, and unrun checks
 - UPDATED workflows/filtering.md — limit Member involved to the split, add Created by and the URL-only Linked to filter, person emoji options, nine chip hues, and current check status
 - UPDATED workflows/member-management.md, workflows/people-directory.md — blocked-removal expense links use Linked to so every blocking reference is listed

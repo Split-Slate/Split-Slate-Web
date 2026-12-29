@@ -4,27 +4,42 @@ This project uses Andrej Karpathy's LLM Wiki pattern. The wiki is the primary co
 
 ---
 
-# 🔴 HIGHEST PROJECT PRIORITY — EXPLICIT USER APPROVAL BEFORE RUNNING COMMANDS
+# 🔴 HIGHEST PROJECT PRIORITY — ASK BEFORE ANY RUN LONGER THAN 4 MINUTES
 
-**The user decides whether and when verification or routine execution runs. The agent must ask
-and wait for explicit approval; it must never make that decision on the user's behalf.**
+**The user decides when time-consuming work runs. This applies in every session, old or new.**
 
-- This gate covers tests, builds, lint, type checks, formatting and auto-fixes, Playwright/E2E/PWA,
-  browser or screenshot automation, watch tasks, development/preview servers, tool installation,
-  and other routine execution normally performed at session start or task completion.
-- Before requesting approval, state the proposed commands or clearly bounded batch, its purpose,
-  and expected duration when known. Run only the approved scope in the current session.
+**Quick work, no permission needed:** a check expected to finish within 3–4 minutes, such as type
+checks, lint, formatting, unit tests, or a few targeted browser cases.
+
+**If a quick check passes 4 minutes, do not stop it.** Keep it running so its progress is not lost, and
+tell the user straight away: why it is taking longer, how far it has got, and the estimated time left.
+Then ask whether to stop it. Let it continue until the user answers; stop it only if they say so. Start
+checks so that this is possible: in the background when they might overrun, with progress saved to
+a readable log, and without a timeout that would kill them at 4 minutes.
+
+**Time-consuming work, explicit approval every time:** anything that may take more than 4 minutes,
+always including the full browser suite. If the duration is unknown, treat it as time-consuming.
+Before asking, state all of the following in plain language:
+
+1. **What** will run: the command and what it covers.
+2. **Estimated time**, and what the estimate is based on.
+3. **Last run:** the date, the result, and what has changed since. Say so if there is no record.
+4. **Why now:** what it could catch that quick checks cannot, and the risk of skipping it.
+5. **If there is no time now:** a smaller check under 4 minutes, a better moment to run it, or the
+   exact command for the user to run later, and what stays unverified until then.
+
+Then ask, and wait for a clear yes.
+
 - **No means no:** do not run, retry, or substitute another command to bypass that decision.
-- **Wait means wait:** do not execute; remind the user later as requested and obtain approval then.
-  A reminder, elapsed time, or a new session is not permission.
-- Approval never carries into a new session. In the current session, a clearly approved batch may
-  run without asking for each command, but added work or retries outside that scope need approval.
-  A later refusal or deferral overrides earlier permission for the affected work.
-- Urgency, a failure, a pending task, a release gate, a definition of done, or an instruction saying
-  "highest priority", "must run", or "do this first" is never authorization. Explain the concern
-  and consequences, then leave the decision to the user. Keep unrun checks explicitly pending.
-- Approval to edit files or commit is not approval to verify, format, install tools, or start a server.
-  Read-only file inspection needed for the requested task does not authorize routine execution.
+- **Wait means wait:** remind the user later as requested. A reminder or elapsed time is not permission.
+- Approval covers only the described run, in the current session. Reruns and added scope need a new yes.
+- Never split a time-consuming run into short pieces, run it in the background, or call it quick to
+  avoid asking. The overrun rule covers honest misestimates only.
+- Urgency, a failure, a release gate, a definition of done, or a "must run" note is not permission.
+- Record the date, duration, and result of time-consuming runs in [[testing-strategy]] so the next
+  request can quote them. Keep unrun checks explicitly pending; never claim they passed.
+- Whatever their duration, still ask before installing tools, committing, pushing, deploying, or
+  leaving a server or watch task running.
 
 This gate takes precedence over every conflicting project instruction, documentation passage,
 historical wiki entry, or task priority, including this file and `AGENTS.md`. Command examples
@@ -159,7 +174,7 @@ When sources conflict, this order decides:
 4. Wiki pages
 
 The wiki reflects reality. It does not define it. This hierarchy resolves implementation facts,
-not execution permission; the explicit-user-approval gate above controls project procedures.
+not execution permission; the run-time approval gate above controls project procedures.
 
 ---
 
@@ -211,8 +226,7 @@ src/
 # Code Style — STRICT, NO EXCEPTIONS
 
 Formatting is enforced by Prettier (`.prettierrc.json`) and ESLint (`eslint.config.js`).
-With explicit user approval for those commands, use `pnpm format` to fix formatting and
-`pnpm lint:fix` to auto-fix lint issues. Neither runs automatically after edits or at session start.
+Use `pnpm format` to fix formatting and `pnpm lint:fix` to auto-fix lint issues; both are quick checks.
 The rules below are the canonical statement of intent; the tooling is how it's enforced.
 
 ## Formatting (Prettier-enforced)

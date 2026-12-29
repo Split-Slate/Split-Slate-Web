@@ -14,28 +14,36 @@ Last updated: 2026-12-30
 
 ## Execution Permission — Highest Project Priority
 
-The user controls whether and when verification and routine execution run. Agents must request
-explicit approval before tests, builds, lint, type checks, formatting/auto-fixes, Playwright/E2E/PWA,
-browser or screenshot automation, watch tasks, development/preview servers, tool installation,
-or other routine session-start/task-completion execution. State the commands or bounded batch,
-purpose, and expected duration when known; run only the approved scope in the current session.
+Since 2026-12-30 the approval gate depends on running time. It replaces the earlier rule that every
+check needed approval, which interrupted the user for checks lasting seconds while still letting
+long runs be requested without enough information to decide.
 
-- **No:** do not execute, retry, or substitute a command to bypass the refusal.
-- **Wait:** do not execute; remind the user as requested and ask for approval later. Neither time
-  passing nor a reminder grants permission.
-- **Yes:** run only the approved scope. A bounded batch does not need approval for each included
-  command; additions or retries outside its scope do. A later refusal or deferral overrides earlier
-  approval for the affected work. Approval never carries into a new session.
+- **Quick, up to 3–4 minutes:** run without asking. If one passes 4 minutes, keep it running, explain
+  the delay, progress, and estimated time left, and ask whether to stop it. Stopping automatically was
+  rejected because it throws away the progress already made.
+- **Time-consuming, over 4 minutes or unknown, and always the full browser suite:** ask every time.
+  State what runs, the estimated time and its basis, the last run (date, result, changes since), why
+  it matters now and the risk of skipping it, and the options if there is no time now.
+- A refusal or deferral is final until the user changes it. Approval covers one described run in one
+  session. Splitting or backgrounding a long run does not avoid the gate.
+- Installing tools, committing, pushing, deploying, and leaving servers or watchers running still need
+  approval whatever their duration.
 
-Urgency, failures, pending work, release gates, definitions of done, and "must run first" notes
-are reasons to explain a concern, not permission. Approval to edit or commit does not authorize
-verification, formatting, installation, or server startup. Read-only inspection for the requested
-task is distinct from executing those procedures.
+Urgency, failures, release gates, and definitions of done are reasons to explain a concern, not
+permission. Unrun checks stay explicitly unverified. `AGENTS.md` and `CLAUDE.md` carry the full
+wording and override older notes here saying that all future execution needs approval.
 
-This policy overrides conflicting project instructions and historical notes in `AGENTS.md`,
-`CLAUDE.md`, and the wiki. Every command below is conditional on this gate. A denied or deferred
-check stays explicitly unverified; do not claim it passed or block unrelated approved work merely
-because it is pending. This preserves the user's control over time and the shared workspace.
+### Known Durations
+
+Use these for estimates, and update them after each time-consuming run.
+
+| Check | Duration | Last run |
+|-------|----------|----------|
+| TypeScript, lint, formatting, and unit tests together | Under 1 minute | 2026-12-30: all pass, 799 units |
+| Eleven targeted filter/removal browser cases, both projects | About 2 minutes | 2026-12-30: all pass after one test-label clash was fixed |
+| Landing browser suite | About 1.5 minutes for 12 cases | 2026-12-30: 14 cases pass |
+| Filter plus member/contact-removal browser files | Over 4 minutes; ask first | 2026-12-30: stopped at 4 minutes, no result |
+| Full application browser suite | 23–43 minutes; ask first | 2026-12-30: 684 passes, 46 skips (30.9m), before the filter changes |
 
 ## Scroll Restoration and Combined Release Work — 2026-12-30
 

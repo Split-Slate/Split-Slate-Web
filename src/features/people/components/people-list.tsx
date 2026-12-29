@@ -311,7 +311,7 @@ const PeopleList = () => {
               <div key={memberId} className="flex flex-col gap-2">
                 {count > 0 && (
                   <Link
-                    to={`/groups/${group.id}/expenses?${new URLSearchParams({ memberIds: memberId })}`}
+                    to={`/groups/${group.id}/expenses?${new URLSearchParams({ linkedMemberIds: memberId })}`}
                     className="btn btn-secondary justify-between !rounded-xl"
                   >
                     <span className="min-w-0 truncate">

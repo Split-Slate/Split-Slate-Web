@@ -321,7 +321,7 @@ const MemberList = () => {
               </button>
               {blockedMember && memberExpenseCount(blockedMember.id) > 0 && (
                 <Link
-                  to={`/groups/${group.id}/expenses?${new URLSearchParams({ memberIds: blockedMember.id })}`}
+                  to={`/groups/${group.id}/expenses?${new URLSearchParams({ linkedMemberIds: blockedMember.id })}`}
                   className="btn btn-primary"
                 >
                   View {blockedMember.person?.name ?? "member"}'s expenses

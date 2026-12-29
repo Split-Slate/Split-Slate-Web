@@ -141,13 +141,14 @@ test("explains blocked removal and links to every expense referencing the member
   await expect(explanation).toBeVisible();
   await expect(explanation).toContainText("3 expenses and 0 payments");
   await explanation.getByRole("link", { name: "View Bea's expenses" }).click();
-  await expect(page).toHaveURL(/\/groups\/trip\/expenses\?memberIds=b$/u);
+  await expect(page).toHaveURL(/\/groups\/trip\/expenses\?linkedMemberIds=b$/u);
   await expect(page.getByRole("status")).toHaveText("3 of 4 expenses");
   const expenses = page.getByRole("list", { name: "Expenses" });
   await expect(expenses.getByText("Bea created", { exact: true })).toBeVisible();
   await expect(expenses.getByText("Bea paid", { exact: true })).toBeVisible();
   await expect(expenses.getByText("Bea owes", { exact: true })).toBeVisible();
   await expect(expenses.getByText("Amy only")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Remove Linked to: Bea filter" })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("status")).toHaveText("3 of 4 expenses");
 });

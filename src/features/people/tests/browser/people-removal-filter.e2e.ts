@@ -230,7 +230,7 @@ test("shows per-group expense links when a contact cannot be deleted", async ({ 
   await expect(explanation).toBeVisible();
   await expect(explanation.getByRole("link")).toHaveCount(2);
   await explanation.getByRole("link", { name: /Weekend Trip/u }).click();
-  await expect(page).toHaveURL(/\/groups\/trip\/expenses\?memberIds=trip-bea$/u);
+  await expect(page).toHaveURL(/\/groups\/trip\/expenses\?linkedMemberIds=trip-bea$/u);
   await expect(page.getByRole("status")).toHaveText("1 of 2 expenses");
   await expect(
     page.getByRole("list", { name: "Expenses" }).getByText("Trip created by Bea"),
@@ -243,7 +243,7 @@ test("shows per-group expense links when a contact cannot be deleted", async ({ 
     .getByRole("dialog", { name: "Cannot delete Bea" })
     .getByRole("link", { name: /Home/u })
     .click();
-  await expect(page).toHaveURL(/\/groups\/home\/expenses\?memberIds=home-bea$/u);
+  await expect(page).toHaveURL(/\/groups\/home\/expenses\?linkedMemberIds=home-bea$/u);
   await expect(page.getByRole("status")).toHaveText("1 of 1 expenses");
   await expect(
     page.getByRole("list", { name: "Expenses" }).getByText("Home split with Bea"),

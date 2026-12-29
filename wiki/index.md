@@ -203,11 +203,11 @@ Last updated: 2026-12-30
 - [Group Creation](workflows/group-creation.md) — transactional case-insensitive name uniqueness, unchanged legacy/restore scope, and 704-unit/596-browser/22-PWA passing evidence across batches and focused retries
 - [Main Screen](workflows/main-screen.md) — recording/form entry guards, recent-expense order and optional details, and passing expense/payment-entry browser coverage
 - [Paid-By](workflows/paid-by.md) — shared capped/grouped contributions and suggestions, preserved remainder behavior; scoped payer browser follow-up passes after visible-label test fixes
-- [People Directory](workflows/people-directory.md) — mobile More entry, all-width editors, persisted expense/payment deletion guards, and atomic membership/ranking cleanup
-- [Member Management](workflows/member-management.md) — all-width editors, persisted linking/removal/self guards, and cross-tab UI-sync limits
+- [People Directory](workflows/people-directory.md) — mobile More entry, all-width editors, persisted expense/payment deletion guards with Linked to expense links, and atomic membership/ranking cleanup
+- [Member Management](workflows/member-management.md) — all-width editors, persisted linking/removal/self guards, Linked to blocker links, and cross-tab UI-sync limits
 - [Category Management](workflows/category-management.md) — persisted uniqueness/reference/last-category guards, sequential creation limits, and pending deactivation controls
 - [Tag Management](workflows/tag-management.md) — Optional details entry, transactional expense/payment cleanup, and payment-aware confirmation counts
-- [Filtering](workflows/filtering.md) — saved category images/tag-color markers, eight filters/ten sorts, ordered PDFs, and passing current full-browser coverage
+- [Filtering](workflows/filtering.md) — category/person/tag option markers, ten filters/ten sorts, include/exclude marks in five sections, split-only Member involved, Created by, URL-only Linked to (targeted browser cases pass; full suite not rerun), and ordered PDFs
 - [Dashboard](workflows/dashboard.md) — mobile More, recent-expense group order, payment-aware activity, and exact BigInt cross-group balance/spending summaries
 
 ### Ideas (captured, not committed)
@@ -297,10 +297,14 @@ reopening and editing. Legacy numeric ratio records remain readable, but digits 
 cannot be recovered automatically; invalid legacy inputs need correction before saving. See
 [[tag-management]] and [[expense-edit-delete]].
 
-Expense filtering is implemented across eight logical fields with cross-field AND matching,
+Expense filtering is implemented across ten logical fields with cross-field AND matching,
 within-field OR selection, URL-backed state (not IndexedDB persistence), active counts, and distinct
 empty states. Utility tests cover the current predicate and validation contract; browser suites
 exercise filters on desktop and mobile in the passing full suite.
+Categories, tags, payers, involved members, and creators can also be excluded. Member involved
+matches only the split; blocked-removal links use the URL-only Linked to filter, which matches
+creator, payer, or split. On 2026-12-30 static checks, 799 unit tests, and targeted
+browser cases pass; the full browser suite has not run since these changes.
 Selected IDs deleted on another group route are removed automatically when the list remounts.
 Ten URL-backed sort modes apply after filtering without increasing the active count, including
 single-category and exact tag-set grouping. See [[filtering]].

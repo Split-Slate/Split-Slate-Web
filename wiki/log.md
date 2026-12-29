@@ -11,6 +11,11 @@ Last updated: 2026-12-30
 ---
 
 ## 2026-12-30
+- UPDATED workflows/filtering.md, decisions/testing-strategy.md, wiki/index.md — record targeted filter checks and the pending full browser run
+- UPDATED workflows/filtering.md, wiki/index.md — document per-section include/exclude marks, matching rules, URL parameters, and unrun checks
+- UPDATED workflows/filtering.md — limit Member involved to the split, add Created by and the URL-only Linked to filter, person emoji options, nine chip hues, and current check status
+- UPDATED workflows/member-management.md, workflows/people-directory.md — blocked-removal expense links use Linked to so every blocking reference is listed
+- UPDATED wiki/index.md — synchronize the three entries, ten-field filtering status, and incomplete browser checks
 - UPDATED architecture/layout-architecture.md — replace the always-reset scroll rule with per-URL positions restored on going back; record rejected alternatives and limits
 - UPDATED wiki/index.md — synchronize the layout entry and add scroll-restoration status
 - UPDATED architecture/layout-architecture.md, wiki/index.md — record passing scoped scroll checks, the initial test failure, and untested limits

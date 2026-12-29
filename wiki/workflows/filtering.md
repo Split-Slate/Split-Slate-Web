@@ -9,26 +9,27 @@ metadata:
 
 Purpose: document the implemented expense-list filters, their matching rules, and test coverage.
 
-Last updated: 2026-11-09
+Last updated: 2026-12-30
 
 ## Overview
 
-All eight logical filters on this page are implemented. The expense list defaults to expense date
+All ten logical filters on this page are implemented. The expense list defaults to expense date
 (`when`) descending and displays name, total paid, payer names, date/time, and category. Names open
 expense detail with edit/delete actions.
 
 Filters update in real time. Different filter fields are ANDed together, while multiple selections
-inside one category, tag, payer, member, or split-type field are ORed. The expense-list URL is the
-source of truth: nonempty text/date/amount values use named query parameters, and multi-selects use
-repeated parameters (for example `?memberIds=a&memberIds=b`). Opening or reloading a link restores
-the filters; navigation to an expense detail or edit screen and back carries the query along. Other
-group routes do not retain hidden filter state. Filter edits replace the current URL entry rather
-than adding a history entry per keystroke.
+inside one category, tag, payer, member, creator, linked-member, or split-type field are ORed. The
+expense-list URL is the source of truth: nonempty text/date/amount values use named query
+parameters, and multi-selects use repeated parameters (for example `?memberIds=a&memberIds=b`).
+Opening or reloading a link restores the filters; navigation to an expense detail or edit screen and
+back carries the query along. Other group routes do not retain hidden filter state. Filter edits
+replace the current URL entry rather than adding a history entry per keystroke.
 
 Category options pair their native checkboxes with the saved category image through `EmojiImage`;
-tag options show a dot in the saved tag color. These decorative markers do not change accessible
+Paid by, Member involved, and Created by options show the person's saved emoji the same way. Tag
+options show a dot in the saved tag color. These decorative markers do not change accessible
 checkbox names or matching behavior. They are distinct from active-filter chips, whose fixed
-filter-type hues remain independent of a tag's saved color. The desktop/mobile marker cases and
+filter-type hues remain independent of a tag's saved color. The category/tag marker cases and
 the complete 2026-11-09 application browser batch pass; see [[testing-strategy]]. Expense selection
 and its All control are separate from filter checkboxes; see [[expense-edit-delete]].
 
@@ -43,9 +44,49 @@ and its All control are separate from filter checkboxes; see [[expense-edit-dele
 | Category | Multi-select | Matches any selected category, including inactive historical categories |
 | Tags | Multi-select | Matches when `Expense.tagIds` contains any selected group tag ID |
 | Paid by | Multi-select | Matches any selected member in `transactions.paid` |
-| Member involved | Multi-select | Matches any selected member in `createdBy`, `transactions.paid`, or `transactions.owes` |
+| Member involved | Multi-select | Matches any selected member in `transactions.owes` only |
+| Created by | Multi-select | Matches when `createdBy` is any selected member |
+| Linked to | URL only | Matches any listed member in `createdBy`, `transactions.paid`, or `transactions.owes` |
 | Split type | Multi-select | equal / amount / shares / percentage / adjustment |
 | Amount range | Number range | Inclusive minimum/maximum against the sum of all paid rows |
+
+---
+
+## Include and Exclude
+
+Categories, Tags, Paid by, Member involved, and Created by each have their own Include switch and
+an info button that explains it. Split types has neither. The switch starts on and only decides what
+the next click does; it never changes existing marks. On marks an option with a green check
+(include), off marks it with a red cross (exclude). Repeating a mark clears it, and clicking in the
+other mode switches it. Closing Filters returns every switch to Include and keeps the marks.
+
+- One section can hold both marks. An expense must match at least one included option, when there
+  are any, and none of the excluded options. Excluding tags keeps untagged expenses.
+- Excluding a payer hides expenses they paid for even partly.
+- Member involved checks only `transactions.owes`, for both include and exclude. Creating or paying
+  for an expense does not make someone involved: recording an expense is not participation. Payers
+  have Paid by, and creators have Created by, which matches `createdBy`.
+- Exclusions use the repeated URL parameters `excludedCategoryIds`, `excludedTagIds`,
+  `excludedPayerIds`, `excludedMemberIds`, and `excludedCreatorIds`. If a link names an option on
+  both sides, exclude wins.
+- A section counts as one active filter whichever marks it holds. Excluded chips read "Tag: not
+  Work" with a red dashed style; included chips keep their filter-type hue. PDF filter summaries
+  list exclusions separately, such as "Created by" and "Not created by".
+- One switch per section was chosen over one shared pinned switch, which would also appear to
+  control dates, amounts, and split types.
+
+### Linked To (URL Only)
+
+`linkedMemberIds` matches an expense where the member is the creator, a payer, or in the split. It
+has no Filters section or exclude form; it appears only as a removable "Linked to: Name" chip, counts
+as one active filter, and adds a "Linked to" line to PDF summaries. Blocked member/contact removal
+links use it because they must list every blocking expense; see [[member-management]]. Keeping
+creator matching inside Member involved for those links was rejected.
+
+On 2026-12-30 the type check, lint, formatting, and all 799 unit tests in 52 files pass. Eleven
+targeted browser cases pass on both desktop and mobile projects: mark mixing, option images, every
+filter field, both removal links, and chip colours. The rest of the browser suite has not run since
+these changes. See [[testing-strategy]].
 
 ---
 
@@ -73,15 +114,16 @@ and its All control are separate from filter checkboxes; see [[expense-edit-dele
 - Empty source and no-match states have distinct copy. The matching-versus-total result count is
   visible on mobile only while a filter is active; desktop continues showing it unfiltered. Invalid
   filters still show corrective status text on both layouts.
-- Unavailable category, tag, payer, and member IDs are pruned from the URL when the list mounts;
-  clearing removes filter parameters but retains a selected nondefault sort. Unknown query fields
-  and invalid split types are ignored.
+- Unavailable category, tag, payer, member, creator, and linked-member IDs, included or excluded,
+  are pruned from the URL when the list mounts; clearing removes filter parameters but retains a
+  selected nondefault sort. Unknown query fields and invalid split types are ignored.
 - Filter state is not written to IndexedDB or Zustand.
 - Selected non-search filters appear as removable chips below the search/sort/filter toolbar at
   every screen width, without opening the filter popover. Each selected category, tag, payer,
-  involved member, and split type has its own chip; date bounds and amount bounds each share one
-  range chip. Search text stays in the input rather than appearing twice. Inactive categories
-  retain their historical label, and invalid range values remain visible and removable.
+  involved member, creator, linked member, and split type has its own chip; date bounds and amount
+  bounds each share one range chip. Search text stays in the input rather than appearing twice.
+  Inactive categories retain their historical label, and invalid range values remain visible and
+  removable.
 - Removing a chip updates the form and URL immediately, preserves all other filters and the sort,
   and clears both bounds when removing a range chip. Clear all filters remains available. Chips
   use compact 10px-reference text, reduced padding, 10px remove icons, and a 24px minimum height.
@@ -92,13 +134,14 @@ and its All control are separate from filter checkboxes; see [[expense-edit-dele
   The shared unlayered `button { font: inherit; }` reset overrides ordinary Tailwind font utilities;
   chip font size and line height use explicit important utilities to retain their compact sizing
   without changing the global reset.
-- Active chips use seven fixed, distinct filter-type hues: Category purple, Tags blue, Paid by
-  green, Member pink, Split orange, Date cyan, and Amount gold/yellow. All selections within a type
-  share the same colour, independent of selection order, removal, and the saved colour of a tag.
-  Scoped chip backgrounds, borders, text, and hue-preserving hover colours have separate light/dark
-  palettes. Labels, remove icons, keyboard controls, compact sizing, and horizontal scrolling remain
-  intact; colour supplements the labels rather than replacing them. Search remains in its input
-  and has no duplicated chip. Matching rules, URL state, and sort behavior are unchanged.
+- Active chips use nine fixed, distinct filter-type hues: Category purple, Tags blue, Paid by green,
+  Member pink, Created by indigo, Linked to lime, Split orange, Date cyan, and Amount gold/yellow.
+  Excluded chips are red and dashed instead. All included selections within a type share the same
+  colour, independent of selection order, removal, and the saved colour of a tag. Scoped chip
+  backgrounds, borders, text, and hue-preserving hover colours have separate light/dark palettes.
+  Labels, remove icons, keyboard controls, compact sizing, and horizontal scrolling remain intact;
+  colour supplements the labels rather than replacing them. Search remains in its input and has no
+  duplicated chip. Matching rules, URL state, and sort behavior are unchanged.
 - On group Analytics, clicking a category row opens that group's Expenses route with only that
   category filter active and the default newest-first sort, at every screen width. The link uses
   category IDs rather than names; a chart row combining same-name categories selects all matching

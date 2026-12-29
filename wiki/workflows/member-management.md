@@ -9,7 +9,7 @@ metadata:
 
 Purpose: document member management, persisted membership guards, and remaining recovery limits.
 
-Last updated: 2026-10-12
+Last updated: 2026-12-30
 
 A member is a link from a group to a person in the global directory. See [[global-people-directory]] and [[people-directory]].
 
@@ -23,8 +23,9 @@ involvement and otherwise cleans up that person's member links and payer referen
 The group Members route supports adding existing or new people, editing the linked person's
 name/icon, and confirmed removal. A member with expense or payment references has a greyed-out but
 clickable Delete button that explains both counts. Expense blockers link to the list prefiltered by
-that member's ID; payment blockers link to recorded payments on Balances. Expense editing and
-deletion are available through detail. See [[settlement-recording]].
+that member's ID through the `linkedMemberIds` URL filter; payment blockers link to recorded
+payments on Balances. Expense editing and deletion are available through detail. See
+[[settlement-recording]].
 On mobile, each member row gives the avatar and one-line name the full first row; long names are
 truncated with a `data-tooltip` revealing the full name on hover or focus/tap. Edit and Delete sit
 in a second row, filling the width available after the avatar offset with compact rounded corners.
@@ -129,13 +130,15 @@ any deletion, rather than relying only on hidden UI controls or hydrated identit
 
 ### Blocked-Removal Recovery
 
-1. The app blocks removal and explains expense/payment involvement. The expense link applies a
-   member-involved URL filter; the payment link opens Balances.
+1. The app blocks removal and explains expense/payment involvement. The expense link applies the
+   URL-only Linked to filter (`linkedMemberIds`); the payment link opens Balances.
 2. Edit expense paid-by/split references or payment participants, or delete records with confirmation.
 3. Once neither type references the member, removal becomes available.
 
 Editing preserves `createdBy`; creator references cannot be reassigned. An expense whose creator
-must be removed must itself be deleted. The filter link also includes creator-only references.
+must be removed must itself be deleted. Linked to matches creator, payer, and split references, so
+the link lists every blocking expense. Member involved is not used here because it matches only the
+split. See [[filtering]].
 
 ### Why No Force-Delete
 
@@ -152,6 +155,7 @@ When a member is successfully removed, their `memberId` is also removed from the
 - [[domain-models]] — Member shape (group-scoped, referenced by ID everywhere)
 - [[indexeddb-schema]] — members table; expenses reference memberIds not names
 - [[expense-edit-delete]] — editing expenses to remove a member from their involvement
+- [[filtering]] — Linked to filter used by blocked-removal links
 - [[solo-group-support]] — a group with only the creator as a member is valid
 - [[onboarding]] — modal draft-member entry before setup completion
 - [[group-creation]] — shared modal and final-submit persistence

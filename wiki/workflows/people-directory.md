@@ -9,7 +9,7 @@ metadata:
 
 Purpose: explain the shared people directory and its membership/deletion boundaries.
 
-Last updated: 2026-10-12
+Last updated: 2026-12-30
 
 A single device-local list of people, reused across every group. See [[global-people-directory]] for why this is global rather than per-group.
 
@@ -31,7 +31,7 @@ Persistence behavior is unchanged. See [[layout-architecture]] and [[dashboard]]
 - **Edit:** Edit opens the same name/icon editor in a modal at every width, prefilled from the saved
   contact. Save closes the modal. The change propagates to every group the person is in, because
   groups resolve a member's display through the person link rather than storing their own copy.
-- **Delete:** allowed only for non-self people with **no expense or recorded payment references in any group**. On delete, their group memberships and frequent-payer references are pruned. A blocked contact has a clickable muted Delete button. Its popup offers a member-filtered expense link for expense blockers and a group Balances link for payment blockers. See [[settlement-recording]].
+- **Delete:** allowed only for non-self people with **no expense or recorded payment references in any group**. On delete, their group memberships and frequent-payer references are pruned. A blocked contact has a clickable muted Delete button. Its popup offers an expense link for expense blockers, using the Linked to filter (`linkedMemberIds`) to list every expense the person created, paid for, or shares, and a group Balances link for payment blockers. See [[filtering]] and [[settlement-recording]].
 
 The directory-deletion transaction checks persisted LocalUser identity, person existence, memberships,
 expense creator/payer/participant references, and payment payer/recipient/recorder references. Self

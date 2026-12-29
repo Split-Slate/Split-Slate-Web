@@ -4,9 +4,9 @@ A standalone static marketing website. It is not part of the expense application
 
 ## Files and boundaries
 
-- `index.html` — static story fallback, actual-app screenshot gallery, workflow, Quick split start form, and FAQs.
+- `index.html` — static story fallback, actual-app screenshot gallery, worked example, demo start form, and questions.
 - `styles.css` — responsive compositions, SVG/phone presentation, and motion fallbacks.
-- `animations.js` — existing page enhancements and the shared motion toggle.
+- `animations.js` — the shared motion toggle and hidden-tab handling.
 - `scroll-story.js` — native scroll scrub, cached geometry, resize/font handling, and fallback selection.
 - `quick-split-loader.js` — start form, on-demand loading, retry, and same-tab restore for Quick split.
 - `components/quick-split/index.js`, `styles.css` — the Quick split calculator, fetched on demand.
@@ -34,8 +34,8 @@ no-service-worker restriction without making this website part of the expense ap
 All assets and JavaScript are local: no React, GSAP, ScrollTrigger, bundler, or runtime CDN.
 Scripts are ordinary deferred classic scripts, with a small `window.SplitSlateStory` namespace;
 they also work when opening `index.html` directly, without JavaScript module/file-origin restrictions.
-The opening animation uses fictional data. Quick split is a real calculator for one-off splits; it
-keeps entries in this tab's `sessionStorage` and never accesses the application's database. The existing screenshot gallery is separate from the illustrated
+The opening animation uses fictional data. Quick split is a small working demo of how
+the app splits expenses, not a replacement for it; it keeps entries in this tab's `sessionStorage` and never accesses the application's database. The existing screenshot gallery is separate from the illustrated
 animation. The page retains its warm-paper, violet, and lime visual identity. Font assets are
 self-hosted alongside the page, not fetched from a third-party service at runtime.
 
@@ -192,7 +192,9 @@ this is not an exhaustive browser or physical-device sign-off.
   Leo → Maya $20.00 and Nina → Maya $50.00. The phone is an illustration, not a running app or
   screenshot; the user requested removal of its visible walkthrough note. Suggested repayments do
   not move money.
-- The existing moving ribbon and later gather → split → repay explanation remain intact.
+- Below the opening story the page is plain: real screenshots, one worked example, the demo, uses,
+  data storage, and questions. The 2026-12-30 rewrite removed the ribbon, numbered labels, decorative
+  illustrations, scroll reveals, and slogan-style headings. Keep new copy in full, ordinary sentences.
 - Quick split supports 20 people, 20 expenses, 10 fixed categories, multiple payers, and five split
   methods. Its files load when the section nears the screen or its form is used, never with the page.
   The result can be copied as text or opened full screen for a screenshot. Nothing transfers to the app.
@@ -207,7 +209,6 @@ this is not an exhaustive browser or physical-device sign-off.
   has a CSS fallback, and runtime initialization/measurement failures restore the static HTML.
 - Touch and keyboard scrolling work without hover; invisible final controls are inert and removed
   from the tab order. The scene has a persistent plain-text narrative for assistive technology.
-- The later workflow's existing sticky layout still requires a sufficiently wide and tall viewport.
 - Without JavaScript, copy, links, and native FAQs remain usable; the Quick split
   form stays disabled with a short note. Desktop story artwork becomes interactive only when enhanced.
 
@@ -243,7 +244,7 @@ versions. Missing entries can be repaired online; fetch or storage failure has a
 
 **For every landing-content/asset change before uploading**, increment `CACHE_VERSION` in
 `service-worker.js` (initially `2026-10-11-v1`) and upload the complete `landing/` folder together.
-The current cache version is `2026-12-28-v7`. After page load, registration explicitly calls `update()` on an existing
+The current cache version is `2026-12-30-v8`. After page load, registration explicitly calls `update()` on an existing
 matching registration; initial registration and update checks bypass the worker script's HTTP cache.
 The user approved **automatic same-visit updates**, replacing the previous wait-for-tabs policy:
 after the entire snapshot and update metadata are stored successfully, the new worker calls

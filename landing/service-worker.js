@@ -2,7 +2,7 @@
 
 // Bump for EVERY landing HTML, CSS, script, font, or screenshot change before uploading a release.
 // Finish the complete snapshot before activating and refreshing open landing pages once.
-const CACHE_VERSION = "2026-12-28-v7";
+const CACHE_VERSION = "2026-12-30-v8";
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = `split-slate-landing:${SCOPE.href}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;

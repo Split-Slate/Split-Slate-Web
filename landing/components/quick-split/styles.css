@@ -39,10 +39,6 @@
   background: #fffcf4;
 }
 
-.qs-card {
-  box-shadow: 10px 10px 0 #5e3cb2;
-}
-
 .qs-app h3,
 .qs-dialog h3 {
   font-size: 1.05rem;
@@ -81,7 +77,8 @@
 }
 
 .qs-app .qs-currency select {
-  width: 6rem;
+  width: 12rem;
+  max-width: 100%;
 }
 
 .qs-app input::placeholder {
@@ -577,7 +574,6 @@
 
 .qs-dialog .qs-card {
   padding: 1rem;
-  box-shadow: none;
 }
 
 .qs-dialog-close {
@@ -599,11 +595,12 @@
   .qs-card {
     padding: 1rem;
   }
-  .qs-card {
-    box-shadow: 6px 6px 0 #5e3cb2;
-  }
   .qs-rows li {
     grid-template-columns: minmax(0, 1fr) minmax(0, 5.5rem) minmax(0, 5rem);
+  }
+  .qs-footnote {
+    align-items: stretch;
+    flex-direction: column;
   }
 }
 
@@ -618,8 +615,7 @@
   .qs-rows .qs-row-amount {
     grid-column: 1 / -1;
   }
-  .qs-inline,
-  .qs-footnote {
+  .qs-inline {
     align-items: stretch;
     flex-direction: column;
   }

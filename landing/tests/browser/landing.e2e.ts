@@ -57,7 +57,7 @@ test("loads quick split on demand and settles a multi-payer split", async ({ pag
   await expect(calculator).toHaveCount(0);
 
   await page.getByLabel("Who’s splitting?").fill("Maya, Dev, Leo");
-  await page.getByRole("button", { name: "Start splitting" }).click();
+  await page.getByRole("button", { name: "Try the demo" }).click();
   await expect(calculator).toHaveCount(1);
 
   const form = page.locator(".qs-panel form").last();
@@ -98,12 +98,17 @@ test("loads quick split on demand and settles a multi-payer split", async ({ pag
   await expect(page.locator(".qs-dialog .qs-card")).toBeVisible();
   await page.getByRole("button", { name: "Close", exact: true }).click();
   await expect(page.locator(".qs-dialog")).not.toBeVisible();
+
+  await page.getByRole("button", { name: "Clear everything" }).click();
+  await expect(page.locator(".qs-notice")).toContainText("Cleared.");
+  await expect(page.locator(".qs-notice")).toHaveClass(/is-empty/u, { timeout: 4500 });
+  await expect(page.getByRole("button", { name: "Undo" })).toBeHidden();
 });
 
 test("calculates every quick split method exactly", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Who’s splitting?").fill("Maya, Dev, Leo");
-  await page.getByRole("button", { name: "Start splitting" }).click();
+  await page.getByRole("button", { name: "Try the demo" }).click();
   const form = page.locator(".qs-panel form").last();
   await form.getByLabel(/^Amount \(/u).fill("1,200");
   await form.getByRole("button", { name: "Split differently" }).click();
@@ -182,7 +187,7 @@ test("caches the complete landing snapshot and opens every screenshot offline", 
   }
   expect(sources.size).toBe(8);
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Or try it with an example" }).click();
+  await page.getByRole("button", { name: "Or fill it in with an example" }).click();
   await expect(page.locator(".qs-expenses li")).toHaveCount(3);
 });
 

@@ -59,7 +59,7 @@
     started = true;
     fieldset.disabled = true;
     form.setAttribute("aria-busy", "true");
-    status.textContent = "Getting Quick Split ready…";
+    status.textContent = "Loading the demo…";
     try {
       await load();
       quick.mount(host, options);
@@ -67,7 +67,7 @@
       started = false;
       fieldset.disabled = false;
       form.removeAttribute("aria-busy");
-      status.textContent = "Quick Split couldn’t load. Check your connection and try again.";
+      status.textContent = "The demo didn’t load. Check your connection and try again.";
     }
   };
 
@@ -105,7 +105,7 @@
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!input.value.trim()) {
-      status.textContent = "Add at least one name to start.";
+      status.textContent = "Type at least one name first.";
       input.focus();
       return;
     }

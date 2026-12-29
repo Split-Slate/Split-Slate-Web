@@ -199,8 +199,8 @@
       undoButton.hidden = !canUndo;
       notice.classList.toggle("is-empty", !text);
       window.clearTimeout(noticeTimer);
-      // Undo stays until the next action; plain messages clear themselves.
-      if (text && !canUndo) noticeTimer = window.setTimeout(showNotice, 8000, "");
+      // Messages without Undo can be longer, so they get more reading time.
+      if (text) noticeTimer = window.setTimeout(showNotice, canUndo ? 3000 : 8000, "");
     };
 
     // Rebuild one panel while keeping keyboard focus on the same control.
@@ -222,7 +222,12 @@
       );
 
     const limitNote = (text) =>
-      h("p", { class: "qs-hint" }, `${text} Need more? `, appLink("Use the app, it’s free."));
+      h(
+        "p",
+        { class: "qs-hint" },
+        `${text} The demo stops here. `,
+        appLink("The app has no limit."),
+      );
 
     const addNames = (text) => {
       const skipped = [];
@@ -941,8 +946,8 @@
               "p",
               {},
               state.members.length < 2
-                ? "Add your people, then what was spent."
-                : "Add the first expense and the answer appears here.",
+                ? "Add a couple of people first, then what was spent."
+                : "Add an expense and you’ll see who pays whom here.",
             ),
           ),
         );
@@ -988,7 +993,7 @@
     const toolbar = h(
       "div",
       { class: "qs-toolbar" },
-      h("p", {}, "Entries stay in this tab until you close it."),
+      h("p", {}, "This is a demo. It’s cleared when you close the tab."),
       clearButton,
     );
 
@@ -1029,7 +1034,7 @@
             h(
               "p",
               {},
-              "Splitting often, or want to keep this? The app is free. Entries here don’t carry over.",
+              "That’s the small version. The app has no limit on people, expenses or categories, and it keeps your groups and tracks repayments. It’s free, if you’d like to try it. What you typed here won’t carry over.",
             ),
             h(
               "a",
@@ -1039,8 +1044,7 @@
                 target: "_blank",
                 rel: "noopener noreferrer",
               },
-              "Open the app",
-              icon("arrow-up"),
+              "See the full app",
             ),
           ),
         ),

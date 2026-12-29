@@ -35,7 +35,6 @@
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="reading-progress" aria-hidden="true"></div>
     <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="arrow" viewBox="0 0 24 24">
         <path d="M5 12h14m-6-6 6 6-6 6" />
@@ -58,17 +57,6 @@
       <symbol id="plus" viewBox="0 0 24 24">
         <path d="M12 5v14M5 12h14" />
       </symbol>
-      <symbol id="spark" viewBox="0 0 48 48">
-        <path d="M24 2v44M2 24h44M8.5 8.5l31 31m-31 0 31-31" />
-      </symbol>
-      <symbol id="lock" viewBox="0 0 24 24">
-        <rect x="5" y="10" width="14" height="11" rx="2" />
-        <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
-      </symbol>
-      <symbol id="sun" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-      </symbol>
     </svg>
 
     <header class="site-header">
@@ -80,9 +68,9 @@
           >
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-          <a href="#quick-split">Quick split</a>
           <a href="#the-good-part">How it works</a>
-          <a href="#questions">FAQs</a>
+          <a href="#quick-split">Demo</a>
+          <a href="#questions">Questions</a>
         </nav>
         <div class="header-actions">
           <button class="motion-toggle" type="button" aria-pressed="false" hidden>
@@ -95,7 +83,7 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open app <svg class="icon" aria-hidden="true"><use href="#arrow-up" /></svg>
+            Open app
           </a>
         </div>
       </div>
@@ -109,17 +97,14 @@
       >
         <div class="ss-fallback frame" data-story-fallback>
           <div class="ss-fallback-copy">
-            <p class="section-label">
-              <span class="small-spark" aria-hidden="true">✳</span> Split bills. Keep balances
-              clear.
-            </p>
+            <p class="section-label">For trips, shared homes and dinners</p>
             <h1 id="hero-title">
               <span class="headline-line">Less calculating.</span>
               <span class="headline-line headline-serif">
                 More living<span class="headline-period">.</span>
               </span>
             </h1>
-            <p class="hero-description">Split expenses effortlessly. Know exactly who owes whom.</p>
+            <p class="hero-description">Add what you spent. See who owes whom.</p>
             <div class="hero-actions">
               <a
                 class="button button-primary"
@@ -132,10 +117,8 @@
                   ><svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
                 ></span>
               </a>
-              <a class="hero-quick-link" href="#quick-split">Or do a quick split here</a>
-              <span class="hero-small-print"
-                >Free core features.<br />No account needed for local use.</span
-              >
+              <a class="hero-quick-link" href="#quick-split">Or try a small demo first</a>
+              <span class="hero-small-print">Free. No account needed.</span>
             </div>
           </div>
 
@@ -177,12 +160,12 @@
         aria-labelledby="product-preview-title"
       >
         <div class="frame">
-          <div class="section-topline">
-            <span class="section-label">A look inside Split Slate</span>
-          </div>
-          <div class="product-preview-heading">
-            <h2 class="section-title" id="product-preview-title">A little look inside.</h2>
-            <p>Your group, your bills, your balances. Select a preview to take a closer look.</p>
+          <div class="section-intro">
+            <h2 class="section-title" id="product-preview-title">Here’s the app itself</h2>
+            <p>
+              Real screens, from a made-up trip to the Maldives with five friends. Open one to see
+              it full size, or on a phone.
+            </p>
           </div>
 
           <div class="product-preview-cards">
@@ -208,18 +191,15 @@
                     decoding="async"
                     alt="Preview of the Maldives Trip group Overview."
                   />
-                  <span class="product-preview-expand" aria-hidden="true">↗</span>
                 </div>
                 <div class="product-preview-card-copy">
-                  <span class="product-preview-card-label">01 / Overview</span>
-                  <h3>Everyone. Everything. Together.</h3>
-                  <span class="product-preview-open-label"
-                    >Take a closer look <span aria-hidden="true">↗</span></span
-                  >
+                  <h3>The group page</h3>
+                  <p>Where you stand, what would settle things, and whatever was added last.</p>
+                  <span class="product-preview-open-label">See full size</span>
                 </div>
               </a>
               <details class="product-preview-originals">
-                <summary>Mobile capture</summary>
+                <summary>On a phone</summary>
                 <a
                   href="./images/group-mobile.png"
                   target="_blank"
@@ -233,7 +213,6 @@
                 >
               </details>
             </article>
-
             <article class="product-preview-card">
               <a
                 class="product-preview-trigger"
@@ -256,18 +235,15 @@
                     decoding="async"
                     alt="Preview of the expense form with payer and split controls."
                   />
-                  <span class="product-preview-expand" aria-hidden="true">↗</span>
                 </div>
                 <div class="product-preview-card-copy">
-                  <span class="product-preview-card-label">02 / Add expense</span>
-                  <h3>A bill. Your kind of fair.</h3>
-                  <span class="product-preview-open-label"
-                    >Take a closer look <span aria-hidden="true">↗</span></span
-                  >
+                  <h3>Adding an expense</h3>
+                  <p>The amount, who paid, and who it was for. Notes and tags if you want them.</p>
+                  <span class="product-preview-open-label">See full size</span>
                 </div>
               </a>
               <details class="product-preview-originals">
-                <summary>Mobile captures · 2 parts</summary>
+                <summary>On a phone, in 2 parts</summary>
                 <a
                   href="./images/expense-mobile-1.png"
                   target="_blank"
@@ -292,7 +268,6 @@
                 >
               </details>
             </article>
-
             <article class="product-preview-card">
               <a
                 class="product-preview-trigger"
@@ -315,18 +290,15 @@
                     decoding="async"
                     alt="Preview of member balances and suggested repayments."
                   />
-                  <span class="product-preview-expand" aria-hidden="true">↗</span>
                 </div>
                 <div class="product-preview-card-copy">
-                  <span class="product-preview-card-label">03 / Settle up</span>
-                  <h3>Know where everyone stands.</h3>
-                  <span class="product-preview-open-label"
-                    >Take a closer look <span aria-hidden="true">↗</span></span
-                  >
+                  <h3>Balances</h3>
+                  <p>What each person is owed or owes, and the payments that would clear it.</p>
+                  <span class="product-preview-open-label">See full size</span>
                 </div>
               </a>
               <details class="product-preview-originals">
-                <summary>Mobile captures · 2 parts</summary>
+                <summary>On a phone, in 2 parts</summary>
                 <a
                   href="./images/balances-mobile-1.png"
                   target="_blank"
@@ -352,19 +324,13 @@
               </details>
             </article>
           </div>
-          <div class="product-preview-footer">
-            <a href="https://split-slate.netlify.app/" target="_blank" rel="noopener noreferrer"
-              >Try it in the app <span aria-hidden="true">↗</span></a
-            >
-          </div>
         </div>
       </section>
 
       <dialog class="screenshot-gallery" id="screenshot-gallery" aria-labelledby="gallery-title">
         <header class="screenshot-gallery-header">
           <div>
-            <span class="screenshot-gallery-eyebrow">A look inside Split Slate</span>
-            <h2 id="gallery-title">Actual app screens</h2>
+            <h2 id="gallery-title">Screens from the app</h2>
           </div>
           <button
             type="button"
@@ -379,13 +345,13 @@
         <div class="screenshot-gallery-controls">
           <div class="screenshot-gallery-switch" role="group" aria-label="App screen">
             <button type="button" data-gallery-select-group="group" aria-pressed="false">
-              Overview
+              Group page
             </button>
             <button type="button" data-gallery-select-group="expense" aria-pressed="false">
-              Add expense
+              Adding an expense
             </button>
             <button type="button" data-gallery-select-group="balances" aria-pressed="false">
-              Settle up
+              Balances
             </button>
           </div>
           <div
@@ -405,7 +371,7 @@
         <div class="screenshot-gallery-viewer">
           <img class="screenshot-gallery-image" data-gallery-image alt="" decoding="async" />
           <p class="screenshot-gallery-error" data-gallery-error role="status" hidden>
-            This screenshot couldn't load. Try another image or reopen the gallery.
+            This picture didn’t load. Try another one, or close this and open it again.
           </p>
         </div>
         <div class="screenshot-gallery-navigation">
@@ -421,131 +387,72 @@
         ></div>
       </dialog>
 
-      <div class="word-ribbon" data-scene>
-        <div class="ribbon-track" aria-hidden="true">
-          <div class="ribbon-group">
-            <span>The trip</span><span class="ribbon-spark">✳</span> <span>The table</span
-            ><span class="ribbon-spark">✳</span> <span>The everyday</span
-            ><span class="ribbon-spark">✳</span> <span>All figured out</span
-            ><span class="ribbon-spark">✳</span> <span>The trip</span
-            ><span class="ribbon-spark">✳</span> <span>The table</span
-            ><span class="ribbon-spark">✳</span> <span>The everyday</span
-            ><span class="ribbon-spark">✳</span> <span>All figured out</span
-            ><span class="ribbon-spark">✳</span>
-          </div>
-          <div class="ribbon-group">
-            <span>The trip</span><span class="ribbon-spark">✳</span> <span>The table</span
-            ><span class="ribbon-spark">✳</span> <span>The everyday</span
-            ><span class="ribbon-spark">✳</span> <span>All figured out</span
-            ><span class="ribbon-spark">✳</span> <span>The trip</span
-            ><span class="ribbon-spark">✳</span> <span>The table</span
-            ><span class="ribbon-spark">✳</span> <span>The everyday</span
-            ><span class="ribbon-spark">✳</span> <span>All figured out</span
-            ><span class="ribbon-spark">✳</span>
-          </div>
+      <section class="example-section frame" id="the-good-part" aria-labelledby="example-title">
+        <div class="example-copy">
+          <h2 class="section-title" id="example-title">Say three of you go away for a weekend</h2>
+          <p>
+            You book the place. Maya gets dinner. Dev pays for the rides. By Sunday night nobody is
+            quite sure who owes what.
+          </p>
+          <p>
+            In Split Slate you make a group and add each of those as it happens: how much it was,
+            who paid, and who it was for. An even split is the usual, but you can also use exact
+            amounts, shares or percentages, leave someone out, or have two people pay for the same
+            thing.
+          </p>
+          <p>
+            It keeps the running total. When you want to settle up, it tells you who should pay
+            whom. You pay each other the way you normally would, then note it in the group. Split
+            Slate never touches the money.
+          </p>
         </div>
-        <span class="sr-only">For trips, meals, and everyday shared expenses.</span>
-      </div>
-
-      <section
-        class="story-section frame"
-        id="the-good-part"
-        data-stage="1"
-        aria-labelledby="story-title"
-      >
-        <div class="section-topline">
-          <span class="section-label">01 / Your group, from first bill to final balance</span
-          ><span class="section-marker" aria-hidden="true">↓</span>
-        </div>
-        <div class="story-layout">
-          <div class="story-copy">
-            <h2 class="section-title" id="story-title" data-reveal>
-              A good time.<br /><em>Not a math problem.</em>
-            </h2>
-            <div class="story-chapter" data-chapter="1">
-              <span class="chapter-index">01 / GATHER</span>
-              <h3>Start a group.<br />Keep your people in the picture.</h3>
-              <p>
-                Create a group for your trip, home, or meal. Add your people and record who paid for
-                what—you booked the stay, Maya picked up dinner, and Dev got the rides. Share the
-                group to keep everyone’s expenses together.
-              </p>
-            </div>
-            <div class="story-chapter" data-chapter="2">
-              <span class="chapter-index">02 / SPLIT</span>
-              <h3>Fair for your people.<br />Not just a formula.</h3>
-              <p>
-                Choose who shares each expense. Split equally, enter exact amounts, use shares or
-                percentages, or adjust an equal split. If two people covered the bill, record both
-                contributions. Everyone’s share stays clear.
-              </p>
-            </div>
-            <div class="story-chapter" data-chapter="3">
-              <span class="chapter-index">03 / BREATHE</span>
-              <h3>Less back-and-forth.<br />More “next time?”</h3>
-              <p>
-                Follow updated balances as expenses are added to your synced group. See suggested
-                repayments, pay each other however you normally do, and record the payment in the
-                group. Split Slate handles the numbers, not the money.
-              </p>
-            </div>
-          </div>
-          <figure class="story-art" data-scene aria-labelledby="story-art-caption">
-            <div class="story-board">
-              <div class="board-topline">
-                <span>WEEKEND AWAY</span><span class="board-indicator">EXAMPLE</span>
-              </div>
-              <div class="board-grid" aria-hidden="true"></div>
-              <svg class="board-lines" viewBox="0 0 500 500" aria-hidden="true">
-                <path
-                  d="M110 170C110 260 250 230 250 330M250 145v185M390 170C390 260 250 230 250 330"
-                />
-                <path class="board-arrow" d="m240 316 10 14 10-14" />
-              </svg>
-              <div class="mini-receipt mini-receipt-you">
-                <span>YOU / STAY</span><strong>₹5,400</strong
-                ><span class="mini-rule" aria-hidden="true"></span><span>Paid for the group</span>
-              </div>
-              <div class="mini-receipt mini-receipt-maya">
-                <span>MAYA / DINNER</span><strong>₹2,400</strong
-                ><span class="mini-rule" aria-hidden="true"></span><span>Paid for the group</span>
-              </div>
-              <div class="mini-receipt mini-receipt-dev">
-                <span>DEV / RIDES</span><strong>₹1,200</strong
-                ><span class="mini-rule" aria-hidden="true"></span><span>Paid for the group</span>
-              </div>
-              <div class="board-equation"><span>₹9,000 ÷ 3</span><strong>₹3,000 each.</strong></div>
-              <div class="board-result">
-                <span class="board-result-label">THE CLEAR PICTURE</span>
-                <div>
-                  <span>Maya <span aria-hidden="true">→</span> You</span><strong>₹600</strong>
-                </div>
-                <div>
-                  <span>Dev <span aria-hidden="true">→</span> You</span><strong>₹1,800</strong>
-                </div>
-                <p>Two suggested repayments. No guesswork.</p>
-              </div>
-              <span class="board-spark" aria-hidden="true">✳</span>
-              <div class="board-bottomline">
-                <span>EVERY LITTLE THING, ACCOUNTED FOR.</span><span aria-hidden="true">↗</span>
-              </div>
-            </div>
-            <figcaption id="story-art-caption">
-              ₹9,000 shared equally. You’re owed ₹2,400 in total.
-            </figcaption>
-          </figure>
+        <div class="example-ledger">
+          <table>
+            <caption>
+              The weekend, written down
+            </caption>
+            <tbody>
+              <tr>
+                <th scope="row">Place to stay <span>you paid</span></th>
+                <td>₹5,400</td>
+              </tr>
+              <tr>
+                <th scope="row">Dinner <span>Maya paid</span></th>
+                <td>₹2,400</td>
+              </tr>
+              <tr>
+                <th scope="row">Rides <span>Dev paid</span></th>
+                <td>₹1,200</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Total <span>₹3,000 each</span></th>
+                <td>₹9,000</td>
+              </tr>
+            </tfoot>
+          </table>
+          <p>So, to settle up:</p>
+          <ul>
+            <li>Maya pays you <strong>₹600</strong></li>
+            <li>Dev pays you <strong>₹1,800</strong></li>
+          </ul>
         </div>
       </section>
 
       <section class="split-section" id="quick-split" aria-labelledby="split-title">
         <div class="frame">
-          <div class="split-copy">
-            <p class="section-label">02 / Quick split</p>
-            <h2 id="split-title" data-reveal>
-              Just need the answer?<br /><em>Split it right here.</em>
-            </h2>
+          <div class="section-intro">
+            <h2 class="section-title" id="split-title">Try a small one here</h2>
             <p>
-              Add people, add what was spent, and see who pays whom. No group, no sign-up, no setup.
+              This is a cut-down demo, so you can see how the splitting works before you open the
+              app. Add a few names and what was spent, and it works out who pays whom.
+            </p>
+            <p>
+              The demo stops at 20 people, 20 expenses and 10 set categories. The app has no such
+              limits. Add as many people, expenses and categories of your own as you like, with no
+              daily cap on expenses. It also keeps your groups, remembers who has paid whom back,
+              and works without a connection.
             </p>
           </div>
           <div data-quick-split>
@@ -560,337 +467,221 @@
                     placeholder="Maya, Dev, Leo"
                     aria-describedby="quick-start-note"
                   />
-                  <button class="button button-primary" type="submit">
-                    Start splitting
-                    <span class="button-arrow"
-                      ><svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-                    ></span>
-                  </button>
+                  <button class="button button-plain" type="submit">Try the demo</button>
                 </div>
                 <button class="quick-start-example" type="button" data-quick-example>
-                  Or try it with an example
+                  Or fill it in with an example
                 </button>
               </fieldset>
               <p class="quick-start-status" role="status" data-quick-status></p>
               <p id="quick-start-note">
-                Up to 20 people and 20 expenses. Entries stay in this browser tab and aren’t added
-                to the app.
+                What you type stays in this browser tab and doesn’t go into the app.
               </p>
-              <noscript><p>Turn on JavaScript to use Quick Split.</p></noscript>
+              <noscript><p>The demo needs JavaScript, which is turned off here.</p></noscript>
             </form>
           </div>
         </div>
       </section>
 
-      <section class="life-section frame" aria-labelledby="life-title">
-        <div class="section-topline">
-          <span class="section-label">03 / Not just for the big plans</span
-          ><span class="section-marker" aria-hidden="true">✳</span>
-        </div>
-        <div class="life-heading">
-          <h2 class="section-title" id="life-title" data-reveal>
-            For the lives<br /><em>you overlap.</em>
-          </h2>
-          <p>
-            Trip costs, roommate bills, meals with friends.<br />Give each its own group, track who
-            paid,<br />and keep the shared costs easy to follow.
-          </p>
-        </div>
-        <div class="life-grid">
-          <article class="life-item life-trip" data-reveal>
-            <div class="life-art" aria-hidden="true">
-              <div class="postcard">
-                <span>OUT OF OFFICE</span
-                ><svg viewBox="0 0 200 150">
-                  <circle cx="144" cy="37" r="20" />
-                  <path
-                    d="M0 107q50-35 100 0t100 0M0 125q50-35 100 0t100 0M67 110Q59 52 77 33m-1 0Q49 16 30 45m46-12q15-29 41-9m-41 9q-2-24-21-26m22 26q23-8 30 14"
-                  /></svg
-                ><span>TAKE THE SCENIC ROUTE.</span>
-              </div>
-              <span class="luggage-tag">03<br /><small>FRIENDS</small></span>
-              <span class="art-doodle" aria-hidden="true">↗</span>
-            </div>
-            <div class="life-item-heading">
-              <span>01</span>
-              <h3>Trips &amp; travel.</h3>
-            </div>
-            <p>
-              Hotels, taxis, fuel, meals, and activities. Keep the whole trip in one group, even
-              when different friends pay for different things.
-            </p>
-          </article>
-          <article class="life-item life-home" data-reveal data-delay="100">
-            <div class="life-art" aria-hidden="true">
-              <div class="house-note">
-                <span>OUR LITTLE CORNER</span
-                ><svg viewBox="0 0 200 150">
-                  <path
-                    d="m30 70 70-50 70 50M45 60v70h110V60M85 130V90h30v40M61 73h15v16H61zm64 0h15v16h-15zM20 130h160"
-                  />
-                  <path d="M139 42V23h14v29M23 34l4-8 4 8 8 4-8 4-4 8-4-8-8-4Z" /></svg
-                ><span>A PLACE WE SHARE.</span>
-              </div>
-              <span class="grocery-slip">MILK<br />COFFEE<br />THE LITTLE THINGS</span>
-            </div>
-            <div class="life-item-heading">
-              <span>02</span>
-              <h3>Roommates &amp; bills.</h3>
-            </div>
-            <p>
-              Rent, electricity, internet, groceries, and household supplies. See what each person
-              paid and their share of the costs you live with.
-            </p>
-          </article>
-          <article class="life-item life-table" data-reveal data-delay="200">
-            <div class="life-art" aria-hidden="true">
-              <div class="table-plate">
-                <svg viewBox="0 0 200 200">
-                  <circle cx="100" cy="100" r="79" />
-                  <circle cx="100" cy="100" r="64" />
-                  <path d="m76 57 69 81-88-14Z" />
-                  <path d="M76 57q35-4 69 81" />
-                  <circle cx="87" cy="87" r="5" />
-                  <circle cx="104" cy="110" r="5" />
-                  <circle cx="78" cy="108" r="4" />
-                </svg>
-              </div>
-              <span class="table-ticket">ONE MORE<br /><em>slice?</em></span>
-              <span class="art-doodle" aria-hidden="true">✳</span>
-            </div>
-            <div class="life-item-heading">
-              <span>03</span>
-              <h3>Meals &amp; meetups.</h3>
-            </div>
-            <p>
-              Restaurant bills, birthday plans, and team lunches. Share equally or use exact amounts
-              when people owe different amounts. Include tax and tip in the expense total.
-            </p>
-          </article>
-        </div>
+      <section class="uses-section frame" aria-labelledby="uses-title">
+        <h2 class="section-title" id="uses-title">Where it comes in handy</h2>
+        <dl class="uses-list">
+          <div>
+            <dt>Trips</dt>
+            <dd>
+              Hotels, taxis, food, the boat ride somebody insisted on. Different people pay for
+              different things, and it all goes in one group.
+            </dd>
+          </div>
+          <div>
+            <dt>Sharing a home</dt>
+            <dd>
+              Rent, electricity, internet, groceries. The bills change every month, so it helps to
+              have them written down in one place.
+            </dd>
+          </div>
+          <div>
+            <dt>Eating out</dt>
+            <dd>
+              If someone only had a drink, put in what they actually owe. Include the tax and tip in
+              the total and those get split too.
+            </dd>
+          </div>
+        </dl>
       </section>
 
       <section class="privacy-section" id="privacy" aria-labelledby="privacy-title">
-        <div class="frame privacy-layout">
-          <div class="privacy-illustration" data-scene aria-hidden="true">
-            <div class="privacy-orbit privacy-orbit-one"></div>
-            <div class="privacy-orbit privacy-orbit-two"></div>
-            <span class="orbit-label">YOUR GROUPS, YOUR CHOICE</span>
-            <div class="device-illustration">
-              <span class="device-camera"></span
-              ><svg class="device-lock icon"><use href="#lock" /></svg
-              ><span class="device-title">Your<br /><em>groups.</em></span>
-              <div class="device-expense"><span>Weekend away</span><strong>₹9,000</strong></div>
-              <div class="device-expense"><span>Our place</span><strong>₹4,200</strong></div>
-              <span class="device-homebar"></span>
-            </div>
-            <div class="backup-slip">
-              <svg class="icon"><use href="#arrow-up" /></svg
-              ><span>TAKE A COPY.<strong>backup.zip</strong></span>
-            </div>
-            <span class="privacy-star">✳</span>
-          </div>
-          <div class="privacy-copy">
-            <p class="section-label">04 / Offline, shared, and yours</p>
-            <h2 id="privacy-title" data-reveal>Your expenses.<br /><em>Your call.</em></h2>
-            <p class="privacy-intro">
-              Keep everyday expenses on your device, without an account. Share a synced group when
-              you want to keep its people up to date, and export a backup whenever you want a copy.
+        <div class="frame">
+          <div class="section-intro">
+            <h2 class="section-title" id="privacy-title">Where your expenses are kept</h2>
+            <p>
+              On your own device, in your browser. There’s no account to make, and nothing is shared
+              unless you choose to share it.
             </p>
-            <div class="privacy-fact" id="group-sync">
-              <span>01</span>
-              <div>
-                <h3>Your group, on the same page.</h3>
-                <p>
-                  Share a group and keep its expenses and balances up to date across connected
-                  devices. Everyone can follow the shared costs without comparing separate notes.
-                </p>
-              </div>
+          </div>
+          <div class="privacy-facts">
+            <div id="offline-use">
+              <h3>Without a connection</h3>
+              <p>
+                Open the app once while you’re online so it can save what it needs. After that you
+                can add expenses and check balances offline.
+              </p>
             </div>
-            <div class="privacy-fact" id="offline-use">
-              <span>02</span>
-              <div>
-                <h3>Off the grid. Still keeping track.</h3>
-                <p>
-                  Once the app’s offline files are ready, add expenses and check balances without a
-                  connection.
-                </p>
-              </div>
+            <div id="exports-and-backups">
+              <h3>Keeping a copy</h3>
+              <p>
+                Clearing your browser data deletes your expenses too, so download a backup first. Do
+                the same before you change phones. You can also export one group as a link, CSV or
+                ZIP.
+              </p>
             </div>
-            <div class="privacy-fact" id="exports-and-backups">
-              <span>03</span>
-              <div>
-                <h3>A copy you can actually keep.</h3>
-                <p>
-                  Export a group as a link, CSV, or ZIP. Download a whole-app ZIP backup before
-                  clearing browser data or changing devices.
-                </p>
-              </div>
+            <div id="group-sync">
+              <h3>Sharing a group</h3>
+              <p>
+                Share a group and its expenses and balances stay up to date across everyone’s
+                connected devices.
+              </p>
             </div>
-            <div class="privacy-fact" id="install-app">
-              <span>04</span>
-              <div>
-                <h3>Make room on your home screen.</h3>
-                <p>
-                  Open the app to install it from a supported browser. Your installed PWA is the
-                  expense tool—not this website.
-                </p>
-              </div>
+            <div id="install-app">
+              <h3>On your home screen</h3>
+              <p>
+                You can install the app from most browsers. It then opens from your home screen like
+                anything else on your phone.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       <section class="questions-section frame" id="questions" aria-labelledby="questions-title">
-        <div class="questions-heading">
-          <p class="section-label">05 / Before you ask</p>
-          <h2 class="section-title" id="questions-title" data-reveal>
-            The small<br /><em>print, enlarged.</em>
-          </h2>
-          <p>No mystery. No fine-print maze.</p>
-        </div>
+        <h2 class="section-title" id="questions-title">Questions</h2>
         <div class="faq-list">
           <details>
             <summary>
-              <span>Can I start without an account?</span>
+              <span>Do I need an account?</span>
               <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>
-                Yes. Set up a local profile and start keeping expenses on your device—no email,
-                password, or online account required for local use. Add the people involved so the
-                app knows who paid and who shares each expense.
+                No. Pick a name and picture, and you can start adding expenses. There’s no email or
+                password. You add the other people yourself, so the app knows who paid and who’s
+                sharing.
               </p>
             </div>
           </details>
           <details id="free-core-features">
             <summary>
-              <span>Is it free to use?</span><span class="faq-toggle" aria-hidden="true"></span>
+              <span>Is it free?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>
-                Yes. Adding expenses, all five split methods, balances, offline use, and exports are
-                free core features. You can track local expenses without a subscription.
-              </p>
-            </div>
-          </details>
-          <details id="live-group-updates">
-            <summary>
-              <span>Does everyone get live updates?</span
-              ><span class="faq-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p>
-                Yes. In a synced group, expenses and balances update across connected devices. Keep
-                track together as your group adds expenses, so everyone can follow the shared costs
-                and see where they stand.
-              </p>
-            </div>
-          </details>
-          <details>
-            <summary>
-              <span>Does it really work offline?</span
-              ><span class="faq-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p>
-                Your first visit needs a connection to download the app’s offline files. Once those
-                are ready, you can open the app and record expenses offline. Browser storage and
-                caches aren’t guaranteed to last forever, so keep backups.
-              </p>
-            </div>
-          </details>
-          <details>
-            <summary>
-              <span>How do I install the app?</span
-              ><span class="faq-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p>
-                Open the app from this page. Use Install app in Settings or your browser’s
-                installation menu. On iPhone, use Safari’s Share menu and Add to Home Screen.
-                Options depend on the browser; a browser tab works too.
-              </p>
-            </div>
-          </details>
-          <details>
-            <summary>
-              <span>Can I send money through it?</span
-              ><span class="faq-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p>
-                No. Split Slate calculates balances and suggests repayments. Pay however you
-                normally would, then record that payment in the group. The app doesn’t transfer or
-                hold money.
-              </p>
-            </div>
-          </details>
-          <details id="new-device">
-            <summary>
-              <span>What if I switch devices?</span
-              ><span class="faq-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p>
-                Open a synced group on another device to pick up its shared expenses and balances.
-                For groups you keep locally, download a whole-app ZIP backup from Settings and
-                restore it in the app on your new device. Keep a backup before clearing browser
-                data.
+                Yes. Adding expenses, every way of splitting them, balances, offline use and exports
+                are all free, without a subscription. There’s no limit on how many expenses you add,
+                in a day or in total.
               </p>
             </div>
           </details>
           <details id="quick-split-or-app">
             <summary>
-              <span>When should I use Quick split instead of the app?</span>
+              <span>How is the demo different from the app?</span>
               <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>
-                Use Quick split for a one-off: up to 20 people and 20 expenses, with nothing to set
-                up. It lasts until you close the tab and doesn’t carry over to the app. Use the app
-                to keep groups, record repayments, add tags and receipts, or export.
+                The demo is only there to show you how the splitting works. It takes up to 20 people
+                and 20 expenses, has 10 set categories, and it’s gone when you close the tab. The
+                app doesn’t limit people, expenses, groups or categories. It keeps everything on
+                your device, and adds repayments, tags, filters, a breakdown of your spending, PDF
+                reports and backups.
               </p>
             </div>
           </details>
           <details id="unequal-splits">
             <summary>
-              <span>What if everyone owes a different amount?</span>
+              <span>What if we don’t split evenly?</span>
               <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>
-                Use Unequal to set exact amounts, Shares for weighted contributions, or Percentage
-                for a percentage-based split. Adjust lets you add or subtract from an equal share.
-                You choose the participants for each expense—it doesn’t have to include everyone in
-                the group.
+                Type in exact amounts, or use shares or percentages. You can also start even and add
+                or take off a bit for one person. Each expense only includes the people you pick, so
+                it doesn’t have to be the whole group.
               </p>
             </div>
           </details>
           <details id="multiple-payers">
             <summary>
-              <span>Can more than one person pay for a bill?</span>
+              <span>Two of us paid the bill. Can I add that?</span>
               <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>
-                Yes. Record each payer’s contribution to the same expense, then choose how the total
-                is shared. What someone paid and what they owe are tracked separately, so
-                contributing upfront doesn’t change their agreed share.
+                Yes. Put in how much each of you paid, then choose how the total is shared. What you
+                paid and what you owe are kept separate.
               </p>
             </div>
           </details>
           <details id="balance-calculation">
             <summary>
-              <span>How does Split Slate work out who owes whom?</span>
+              <span>How does it work out who owes whom?</span>
               <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>
-                It compares what each person paid with their share of the expenses, then accounts
-                for recorded repayments. In the weekend example, you paid ₹5,400 of a ₹9,000 trip.
-                Your equal share is ₹3,000, so you’re owed ₹2,400: ₹600 from Maya and ₹1,800 from
-                Dev.
+                It takes what each person paid, subtracts their share, and counts any repayments
+                you’ve recorded. In the weekend example you paid ₹5,400 and your share was ₹3,000,
+                so you’re owed ₹2,400: ₹600 from Maya and ₹1,800 from Dev.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span>Can I pay people through it?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                No. It tells you who should pay whom. You pay however you normally do and record it
+                in the group.
+              </p>
+            </div>
+          </details>
+          <details id="live-group-updates">
+            <summary>
+              <span>Will everyone see changes right away?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                In a synced group, yes. Expenses and balances update across connected devices as
+                people add to it.
+              </p>
+            </div>
+          </details>
+          <details id="new-device">
+            <summary>
+              <span>What happens when I get a new phone?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Open a synced group on the new phone and its expenses and balances will be there.
+                For groups you only keep on your device, download a full backup from Settings and
+                restore it on the new one. Do that before you wipe the old phone.
+              </p>
+            </div>
+          </details>
+          <details id="portable-data">
+            <summary>
+              <span>What’s the difference between an export and a backup?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                An export is a copy of one group, as a link, CSV or ZIP, to send to someone or open
+                elsewhere. A backup is a ZIP of everything in your app, for putting it all back
+                later.
               </p>
             </div>
           </details>
@@ -901,48 +692,40 @@
             </summary>
             <div class="faq-answer">
               <p>
-                Yes. Choose your group’s currency when you create it. Each group uses one currency
-                so its expenses and balances stay consistent. Changing the currency label does not
-                convert saved amounts or apply exchange rates.
+                Yes, you choose it when you create the group. Each group uses one currency. If you
+                change it later, only the label changes. Amounts aren’t converted.
               </p>
             </div>
           </details>
-          <details id="portable-data">
+          <details>
             <summary>
-              <span>What’s the difference between exporting and backing up?</span>
+              <span>How do I install it?</span>
               <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>
-                A group export gives you a snapshot as a link, CSV, or ZIP—useful for sharing a copy
-                or working with the data outside the app. A whole-app ZIP backup is for restoring
-                your saved local data. Keep both a useful export and a recent backup when the
-                records matter to you.
+                Open the app and look for Install app in Settings, or in your browser’s menu. On an
+                iPhone, open it in Safari, tap Share, then Add to Home Screen. You can also keep
+                using it in a browser tab.
               </p>
             </div>
           </details>
         </div>
       </section>
 
-      <section class="closing-section" aria-labelledby="closing-title" data-scene>
-        <div class="frame closing-inner">
-          <span class="closing-star" aria-hidden="true"
-            ><svg class="icon"><use href="#spark" /></svg
-          ></span>
-          <p class="section-label">The next good thing is waiting.</p>
-          <h2 id="closing-title" data-reveal>Keep the company.<br /><em>Lose the math.</em></h2>
+      <section class="closing-section" aria-labelledby="closing-title">
+        <div class="frame">
+          <h2 class="section-title" id="closing-title">
+            Try it on your next trip, or tonight’s dinner
+          </h2>
+          <p>It’s free, and you can start without an account.</p>
           <a
-            class="button button-primary"
+            class="button button-plain"
             href="https://split-slate.netlify.app/"
             target="_blank"
             rel="noopener noreferrer"
-            >Let’s split something<span class="button-arrow"
-              ><svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></span
-          ></a>
-          <div class="closing-bottomline">
-            <span>EVERY FEATURE. FREE TO USE. LESS MENTAL MATH.</span
-            ><span>Just a clearer picture. <span aria-hidden="true">↗</span></span>
-          </div>
+            >Open Split Slate</a
+          >
         </div>
       </section>
     </main>
@@ -953,11 +736,10 @@
           >split<span class="wordmark-light">slate</span><span class="brand-dot">.</span></span
         ></a
       >
-      <p>Shared expenses. Better company.</p>
       <nav aria-label="Footer navigation">
         <a href="#privacy">Your data</a><a href="#questions">Questions</a
         ><a href="https://split-slate.netlify.app/" target="_blank" rel="noopener noreferrer"
-          >Open app ↗</a
+          >Open the app</a
         >
       </nav>
       <span class="copyright">© 2026 Split Slate</span>

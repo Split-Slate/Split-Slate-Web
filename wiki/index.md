@@ -170,7 +170,7 @@ Last updated: 2026-12-30
 ### Architecture
 - [Domain Models](architecture/domain-models.md) — expense/payment shapes, preserved recorder identity, fixed hundredths, payment-aware net guards, and current-time defaults
 - [Balance Calculation](architecture/balance-calculation.md) — safe payment-aware balances/transfers, fixed-order wide PDFs, and passing focused/PWA/offline checks with retained verification limits
-- [State Management](architecture/state-management.md) — atomic single/bulk expense deletion, persisted name/reference guards, activity cleanup, and cross-tab UI-sync limits
+- [State Management](architecture/state-management.md) — atomic single/bulk expense deletion and cross-group moves, persisted name/reference guards, activity cleanup, and cross-tab UI-sync limits
 - [Split Types](architecture/split-types.md) — 5 exact methods, preserved historical ratios, scoped Shares browser evidence, and fresh full-unit split-input coverage (2026-10-12)
 - [Layout Architecture](architecture/layout-architecture.md) — responsive shell, remembered scroll on going back (scoped checks pass), non-blocking top-notice clearance, shared dialogs, and editor teardown; notice layout passes local automation
 
@@ -181,15 +181,15 @@ Last updated: 2026-12-30
 - [Onboarding Persistence](decisions/onboarding-persistence.md) — resumable but sequential standard setup, hydrated group/category guards, and atomic import-specific completion
 - [Import / Export Design](decisions/import-export.md) — bounded snapshots, ordered wide PDFs, blank/zero and empty-data guards, passing units/static/build/focused-browser/PWA/offline checks, passing import-choice/install-hint cases, and retained failures
 - [Whole-App Backup and Restore](decisions/full-backup.md) — replace-only recovery with streamed actual-size quotas and shared validation; no deleted-group payment history in later snapshots
-- [Expense Edit and Delete](decisions/expense-edit-delete.md) — verified floating/native-touch actions, stable All/icon selection UI, automatic empty-selection exit, and atomic single/bulk deletion
+- [Expense Edit and Delete](decisions/expense-edit-delete.md) — verified floating/native-touch actions, stable All/icon selection UI, automatic empty-selection exit, atomic single/bulk deletion, and verified, confirmed cross-group moves beside Edit/Delete on expense detail
 - [Group Deletion](decisions/group-deletion.md) — atomic expense/payment/receipt cascade with payment-aware warnings; only group-created/deleted activity and contacts survive
 - [Money Representation and Rounding](decisions/money-representation-and-rounding.md) — fixed-hundredths storage, exact large BigInt summaries, deterministic splits, and payment-aware net guards
-- [Iconography](decisions/iconography.md) — PNG picker, offline caching/repair, unknown-icon fallback without record resets, and Lucide controls
+- [Iconography](decisions/iconography.md) — app logo source and generated brand images, PNG picker, offline caching/repair, unknown-icon fallback without record resets, and Lucide controls
 - [Confirmation Dialogs](decisions/confirmation-dialogs.md) — shared destructive confirmation including payments, with expense/payment blocker links
 - [Selection Controls](decisions/selection-controls.md) — native checkboxes/radios, locked states, and numbered PDF-field checkboxes with selection-order semantics
 - [Offline Payment Recording](decisions/settlement-recording.md) — MoneyInput payments, exact local dates and Clear time, expense-date/added-date history; latest evidence is in Testing Strategy
 - [String Input Normalization](decisions/string-input-normalization.md) — create/edit normalization versus exact payment dates/restored snapshots; explicit blank suggestion semantics
-- [Testing Strategy](decisions/testing-strategy.md) — 773-unit/static/both-build/664-full-browser/22-PWA/12-landing passes, retained initial failures, native-touch repairs, and platform limits
+- [Testing Strategy](decisions/testing-strategy.md) — 789-unit/static/build passes and a clean 678-pass full browser run including the logo (2026-12-28), earlier interrupted 677-pass run, retained failures, native-touch repairs, and platform limits
 
 ### Systems
 - [IndexedDB Schema](systems/indexeddb-schema.md) — version 3 payments, additive descriptions, persisted transaction-time cleanup, and preserved payment recorder metadata
@@ -247,6 +247,7 @@ Last updated: 2026-12-30
 | Paid-by (frequent payers UI)       | DONE        |
 | Expense list + filtering           | DONE        |
 | Expense context menu / bulk selection | AUTOMATED VERIFIED |
+| Move expense between groups        | AUTOMATED VERIFIED |
 | Mobile expense-form scroll/actions | AUTOMATED VERIFIED |
 | Expense-list scroll restoration    | SCOPED VERIFIED |
 | Balances / who-owes-whom view      | DONE        |

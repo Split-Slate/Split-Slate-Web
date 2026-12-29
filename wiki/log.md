@@ -15,7 +15,17 @@ Last updated: 2026-12-30
 - UPDATED wiki/index.md — synchronize the layout entry and add scroll-restoration status
 - UPDATED architecture/layout-architecture.md, wiki/index.md — record passing scoped scroll checks, the initial test failure, and untested limits
 
+## 2026-12-29
+- UPDATED decisions/expense-edit-delete.md, wiki/index.md — place Move beside Edit and Delete on expense detail
+
 ## 2026-12-28
+- UPDATED decisions/testing-strategy.md, wiki/index.md — record the clean full browser run after the move and logo changes
+- UPDATED decisions/iconography.md, wiki/index.md — record the supplied app logo, its generated brand images, tile rule, and platform icon choices
+- UPDATED decisions/expense-edit-delete.md, decisions/testing-strategy.md, wiki/index.md — move the action from the edit page to expense detail and rename it "Move to another group"
+- UPDATED decisions/testing-strategy.md — record full verification of cross-group moves, including the initial balances-layout test race and its repair
+- UPDATED decisions/expense-edit-delete.md — document approved cross-group expense moves: automatic additions, named five-second confirmation, currency restriction, preserved allocations, and passing coverage
+- UPDATED architecture/state-management.md — add the `moveExpense` action and its transaction boundary
+- UPDATED wiki/index.md — synchronize navigation and the verified implementation status
 - UPDATED architecture/layout-architecture.md — replace the stale unverified notice-layout claim with the recorded 2026-10-17 and 2026-11-09 automated evidence
 - UPDATED debugging/mobile-pwa-install.md — replace the stale not-run claim for install/update notice cases; retain real-device and deployed-update limits
 - UPDATED wiki/index.md — reconcile both navigation entries and the PWA status paragraph with that evidence; documentation-only correction, no fresh checks ran

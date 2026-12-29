@@ -2,7 +2,7 @@
 
 Purpose: keep interface actions and navigation legible and aligned across devices without replacing user-selected identities.
 
-Last updated: 2026-10-12
+Last updated: 2026-12-28
 
 ## Decision
 
@@ -15,6 +15,18 @@ The route error screen uses existing local Fluent-style 3D PNGs as larger illust
 magnifying glass for missing pages and hammer-and-wrench for unexpected errors. Their image alt
 text identifies each illustration, while the heading and body explain the failure and recovery.
 The action buttons continue to use Lucide icons.
+
+### App logo
+
+`src/assets/images/app-logo.png` is the user-supplied original and the only brand source. It stays out
+of `public/`, where the worker would precache its 1 MB. `pnpm icons:pwa` cuts the mark from its
+background and regenerates `app-mark.png`, the favicon, all `public/app-icon-*.png` files, and
+`landing/app-mark.png`; never edit those by hand.
+
+`AppMark` renders the mark with the "SplitSlate" name as live, theme-aware text. On purple panels it
+uses a white tile, because the mark's darker half blends into purple. The maskable icon has the logo's
+off-white background and is also the Apple touch icon, since iOS fills transparency with black.
+Installed apps may keep an older home-screen icon until the platform refreshes it.
 
 User-selected icons are local 256×256 transparent PNGs from `public/emoji-icons/`. The reusable
 image picker shows a short featured set initially; Browse more replaces those suggestions with a

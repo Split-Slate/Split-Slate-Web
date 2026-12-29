@@ -1,15 +1,15 @@
 ---
 name: expense-edit-delete
-description: Rules for editing and deleting expenses in MVP — access, scope, and deletion behaviour
+description: Rules for editing, moving, and deleting expenses in MVP — access, scope, and deletion behaviour
 metadata:
   type: decisions
 ---
 
 # Decision: Expense Edit and Delete
 
-Purpose: document expense correction, permanent deletion, and their persistence guarantees.
+Purpose: document expense correction, moving between groups, permanent deletion, and their persistence guarantees.
 
-Last updated: 2026-11-09
+Last updated: 2026-12-29
 
 ## Implementation Status
 
@@ -96,13 +96,42 @@ Already-lost precision cannot be reconstructed: for example, an old numeric reco
 silently clamped or rewritten. Even an in-range legacy ratio may have lost digits; the original
 input must be re-entered if that precision matters. Rejected edits leave persisted data unchanged.
 
+## Move to Another Group
+
+One expense at a time can move through **Move to another group**, in the ledger's floating menu and on
+the expense detail page, where Edit, Move, and Delete share the top-right row (icon-only with tooltips
+below 1280px, text labels above). The user moved it off the edit page, where it was two pages deep; the label
+says "another" because the expense already belongs to a group. Bulk move is not
+offered. The user picks a destination, then confirms. Groups with another currency are listed but
+disabled, because relabelling hundredths would silently change the expense's value.
+
+Missing records are added to the destination **without asking for a choice**, by user decision:
+
+- People match by `personId`; anyone who paid, owes, or recorded the expense is linked if absent.
+- Categories and tags match by trimmed, case-insensitive name; otherwise a copy is created. A matching
+  inactive category is reused and stays inactive, since names must remain unique.
+
+To avoid surprises, the confirmation names every addition in short, emphasized text, and its OK button
+unlocks after five seconds. Back restarts the wait. The reviewed list is frozen, and the store rejects
+the move if persisted records would need different additions from those confirmed.
+
+`moveExpense` keeps the expense ID, dates, description, split method, and exact saved allocations;
+only group, member, category, and tag references change. Receipts follow through `expenseId`.
+Payments stay in the source group. One transaction validates both groups' totals and payment-aware
+balances, then writes additions, the expense, both payer rankings, and activity in both groups.
+Moves are logged with the existing `updated` action ("Dinner moved to Goa"), so the backup format is
+unchanged. Activity links open an expense only from the group that currently owns it.
+
+A ledger move stays on the list; a detail-page move opens the expense in its new group. Unit, store, and
+desktop/mobile browser cases pass in the 2026-12-28 full verification; see [[testing-strategy]].
+
 ## Delete Behaviour
 
 **Hard delete** — the expense record is permanently removed from IndexedDB.
 
 ### Expense-list actions and selection
 
-The Expenses ledger offers a floating Edit / Select / Delete menu through touch/pen long-press,
+The Expenses ledger offers a floating Edit / Select / Move to another group / Delete menu through touch/pen long-press,
 desktop right-click, or an explicit per-row action button. Long-press waits 500 ms and cancels
 after movement beyond 10 pixels, scrolling, pointer cancellation/release, or window blur.
 The menu is positioned beside the press and constrained to the visible viewport; it does not

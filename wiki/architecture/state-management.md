@@ -9,7 +9,7 @@ metadata:
 
 Purpose: map store ownership, persistence order, and the exact validation and transaction boundaries.
 
-Last updated: 2026-11-09
+Last updated: 2026-12-28
 
 ## Technology
 
@@ -63,6 +63,7 @@ interface AppStore {
   addExpense: (input: CreateExpenseInput) => Promise<Expense>
   updateExpense: (expenseId: UUID, input: CreateExpenseInput) => Promise<Expense>
   updateExpenseDetails: (expenseId: UUID, groupId: UUID, patch: { categoryId?: UUID; tagIds?: UUID[] }) => Promise<Expense>
+  moveExpense: (input: MoveExpenseInput) => Promise<Expense>  // rejects additions the user did not confirm
   removeExpense: (expenseId: UUID, groupId: UUID) => Promise<void>
   removeExpenses: (expenseIds: readonly UUID[], groupId: UUID) => Promise<void>
 
@@ -161,6 +162,9 @@ Two deliberate shape decisions:
   inside one transaction, removes owned receipts, writes per-expense activity, and updates payer
   ranking once. All writes roll back together on failure. `removeExpense` delegates with a single
   ID; matching-only UI selection is ephemeral and never stored in IndexedDB. See [[expense-edit-delete]].
+- `moveExpense` re-plans a move from persisted records, rejects additions that differ from the confirmed
+  list, validates both groups, and commits new members/categories/tags, the remapped expense, both
+  payer rankings, and activity together. See [[expense-edit-delete]].
 - Group, person, category, and tag mutations normalize required user strings. Category/tag create
   and update validate persisted group existence and case-insensitive name uniqueness inside their
   write transaction. Partial updates start from the persisted row, not a hydrated snapshot.

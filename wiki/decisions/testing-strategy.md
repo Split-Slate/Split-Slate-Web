@@ -10,7 +10,7 @@ metadata:
 Purpose: keep accounting tests fast, make every implemented area verifiable, and reserve real
 browser coverage for behavior that depends on browser storage, navigation, or offline capability.
 
-Last updated: 2026-11-09
+Last updated: 2026-12-28
 
 ## Execution Permission — Highest Project Priority
 
@@ -36,6 +36,32 @@ This policy overrides conflicting project instructions and historical notes in `
 `CLAUDE.md`, and the wiki. Every command below is conditional on this gate. A denied or deferred
 check stays explicitly unverified; do not claim it passed or block unrelated approved work merely
 because it is pending. This preserves the user's control over time and the shared workspace.
+
+## Cross-Group Expense Moves — 2026-12-28
+
+User-approved full verification of [[expense-edit-delete]] moves: 789 unit/store cases across 52
+files, TypeScript, lint, formatting, ordinary and Devtools builds, 22 PWA cases, and 12 landing cases
+pass. The final application browser run has **680 passes, 46 expected skips, and zero failures across
+726 combinations**. Sampled light, dark, edit-page, and 320px long-name dialog captures were reviewed.
+
+The first full run had 679 passes and one failure in the unchanged balances layout test. A frame trace
+showed both cards always level while the activity panel shifted them together by 31px; the test read
+each card separately across that shift. It now measures both in one frame and passes 20 repeats.
+Only that test changed before the clean rerun. The unit, build, PWA, and landing batches preceded it.
+
+The action then moved from the edit page to expense detail and was renamed. After that change, 789
+units, TypeScript, app-source lint/formatting, and a production build pass. A 724-combination browser
+run, split into three parallel shards, has 677 passes, 46 expected skips, and one failure: a page
+reload interrupted a currency-layout database read. Landing files were saved about three seconds
+before the failure artifact, so a dev-server reload is the likely cause; the case passes 12 repeats.
+This is not a clean single full-suite pass. Avoid editing project files during browser runs. Sharding
+took about 32 minutes on the loaded four-core machine, slower than the 23-minute two-worker run.
+
+After the app-logo change (see [[iconography]]), an uninterrupted two-worker run of the combined move and
+logo work is clean: 678 passes, 46 expected skips, no failures (28.5m). The same code passes 789 units, 22
+PWA cases including icon loading, and 14 landing cases.
+
+Physical devices, Safari/Firefox, and deployed updates are not established.
 
 ## Expense Actions and Filter Markers — 2026-11-09
 

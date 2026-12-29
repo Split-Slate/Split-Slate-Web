@@ -41,6 +41,7 @@
     }
   };
 
-  // This deferred script runs during page startup; do not wait for images/window.load.
-  register();
+  // The snapshot includes every screenshot and the on-demand calculator: load the page first.
+  if (document.readyState === "complete") register();
+  else window.addEventListener("load", register, { once: true });
 })();

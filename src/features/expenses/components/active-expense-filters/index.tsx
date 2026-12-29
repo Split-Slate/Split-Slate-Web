@@ -1,11 +1,15 @@
-import { X } from "lucide-react";
+import { Ban, X } from "lucide-react";
 
-import { SPLIT_FILTER_OPTIONS } from "@/features/expenses/utils/expense-filters";
+import {
+  EXCLUDED_FILTER_FIELDS,
+  SPLIT_FILTER_OPTIONS,
+} from "@/features/expenses/utils/expense-filters";
 import { formatCurrency } from "@/shared/utils/currency";
 import { formatDisplayDate } from "@/shared/utils/date-time";
 import { parseMoney } from "@/shared/utils/money";
 
 import type {
+  ExcludableFilterField,
   ExpenseFilterOptionField,
   ExpenseFilterValues,
 } from "@/features/expenses/types/expense-filters.types";
@@ -19,8 +23,9 @@ interface FilterOption {
 
 interface FilterChip {
   key: string;
-  filterType: ExpenseFilterOptionField | "date" | "amount";
+  filterType: ExpenseFilterOptionField | "linkedMemberIds" | "date" | "amount";
   label: string;
+  excluded?: boolean;
   changes: Partial<ExpenseFilterValues>;
 }
 
@@ -64,22 +69,40 @@ const ActiveExpenseFilters = ({
     { field: "tagIds", label: "Tag", options: tagOptions },
     { field: "payerIds", label: "Paid by", options: members },
     { field: "memberIds", label: "Member", options: members },
+    { field: "creatorIds", label: "Created by", options: members },
+    { field: "linkedMemberIds", label: "Linked to", options: members },
     { field: "splitTypes", label: "Split", options: SPLIT_FILTER_OPTIONS },
   ] as const;
-  const chips: FilterChip[] = optionGroups.flatMap(({ field, label, options }) =>
-    values[field].flatMap((value) => {
-      const option = options.find((item) => item.value === value);
-      if (!option) return [];
-      return [
-        {
-          key: `${field}:${value}`,
-          filterType: field,
-          label: `${label}: ${option.label}`,
-          changes: { [field]: values[field].filter((selected) => selected !== value) },
-        },
-      ];
-    }),
-  );
+  const chips: FilterChip[] = optionGroups.flatMap(({ field, label, options }) => {
+    const createChips = (
+      valuesField:
+        | ExpenseFilterOptionField
+        | "linkedMemberIds"
+        | (typeof EXCLUDED_FILTER_FIELDS)[ExcludableFilterField],
+      excluded: boolean,
+    ): FilterChip[] =>
+      values[valuesField].flatMap((value) => {
+        const option = options.find((item) => item.value === value);
+        if (!option) return [];
+        return [
+          {
+            key: `${valuesField}:${value}`,
+            filterType: field,
+            label: `${label}: ${excluded ? "not " : ""}${option.label}`,
+            excluded,
+            changes: {
+              [valuesField]: values[valuesField].filter((selected) => selected !== value),
+            },
+          },
+        ];
+      });
+    return [
+      ...createChips(field, false),
+      ...(field === "splitTypes" || field === "linkedMemberIds"
+        ? []
+        : createChips(EXCLUDED_FILTER_FIELDS[field], true)),
+    ];
+  });
 
   if (values.dateFrom || values.dateTo) {
     const from = formatFilterDate(values.dateFrom);
@@ -115,9 +138,11 @@ const ActiveExpenseFilters = ({
             type="button"
             aria-label={`Remove ${chip.label} filter`}
             data-filter-type={chip.filterType}
+            data-excluded={chip.excluded || undefined}
             onClick={() => onRemove(chip.changes)}
             className="active-expense-filter flex min-h-[24px] items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-left !text-[0.625rem] font-semibold !leading-3 transition-colors"
           >
+            {chip.excluded && <Icon icon={Ban} size={10} className="shrink-0" />}
             <span>{chip.label}</span>
             <Icon icon={X} size={10} className="shrink-0" />
           </button>

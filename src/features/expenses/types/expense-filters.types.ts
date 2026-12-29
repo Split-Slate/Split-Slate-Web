@@ -3,9 +3,11 @@ import type { z } from "zod";
 import type { expenseFilterFieldsSchema } from "@/features/expenses/utils/expense-filters";
 
 export type ExpenseFilterValues = z.infer<typeof expenseFilterFieldsSchema>;
-export type ExpenseFilterOptionField =
+export type ExcludableFilterField =
   | "categoryIds"
   | "tagIds"
   | "payerIds"
   | "memberIds"
-  | "splitTypes";
+  | "creatorIds";
+export type ExpenseFilterOptionField = ExcludableFilterField | "splitTypes";
+export type ExpenseFilterMode = "include" | "exclude";

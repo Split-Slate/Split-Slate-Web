@@ -2,7 +2,11 @@ import { z } from "zod";
 
 import { parseMoney } from "@/shared/utils/money";
 
-import type { ExpenseFilterValues } from "@/features/expenses/types/expense-filters.types";
+import type {
+  ExcludableFilterField,
+  ExpenseFilterMode,
+  ExpenseFilterValues,
+} from "@/features/expenses/types/expense-filters.types";
 import type { Category, Expense, Tag } from "@/shared/types/domain.types";
 
 export const SPLIT_FILTER_OPTIONS = [
@@ -72,6 +76,13 @@ export const expenseFilterFieldsSchema = z.object({
   tagIds: z.array(z.string()),
   payerIds: z.array(z.string()),
   memberIds: z.array(z.string()),
+  creatorIds: z.array(z.string()),
+  excludedCategoryIds: z.array(z.string()),
+  excludedTagIds: z.array(z.string()),
+  excludedPayerIds: z.array(z.string()),
+  excludedMemberIds: z.array(z.string()),
+  excludedCreatorIds: z.array(z.string()),
+  linkedMemberIds: z.array(z.string()),
   splitTypes: z.array(z.enum(["equal", "amount", "shares", "percentage", "adjustment"])),
   minAmount: z.string(),
   maxAmount: z.string(),
@@ -86,13 +97,44 @@ export const createExpenseFilterDefaults = (): ExpenseFilterValues => ({
   tagIds: [],
   payerIds: [],
   memberIds: [],
+  creatorIds: [],
+  excludedCategoryIds: [],
+  excludedTagIds: [],
+  excludedPayerIds: [],
+  excludedMemberIds: [],
+  excludedCreatorIds: [],
+  linkedMemberIds: [],
   splitTypes: [],
   minAmount: "",
   maxAmount: "",
   sort: "newest",
 });
 
-const OPTION_FIELDS = ["categoryIds", "tagIds", "payerIds", "memberIds", "splitTypes"] as const;
+export const EXCLUDABLE_FILTER_FIELDS = [
+  "categoryIds",
+  "tagIds",
+  "payerIds",
+  "memberIds",
+  "creatorIds",
+] as const;
+export const EXCLUDED_FILTER_FIELDS = {
+  categoryIds: "excludedCategoryIds",
+  tagIds: "excludedTagIds",
+  payerIds: "excludedPayerIds",
+  memberIds: "excludedMemberIds",
+  creatorIds: "excludedCreatorIds",
+} as const satisfies Record<ExcludableFilterField, keyof ExpenseFilterValues>;
+
+const OPTION_FIELDS = [
+  ...EXCLUDABLE_FILTER_FIELDS,
+  "excludedCategoryIds",
+  "excludedTagIds",
+  "excludedPayerIds",
+  "excludedMemberIds",
+  "excludedCreatorIds",
+  "linkedMemberIds",
+  "splitTypes",
+] as const;
 const TEXT_FIELDS = ["name", "dateFrom", "dateTo", "minAmount", "maxAmount"] as const;
 
 export const readExpenseFilterParams = (params: URLSearchParams): ExpenseFilterValues => {
@@ -111,7 +153,30 @@ export const readExpenseFilterParams = (params: URLSearchParams): ExpenseFilterV
       values[field] = selected;
     }
   }
+  // An edited link can name an option on both sides; hiding wins, as it does when matching.
+  for (const field of EXCLUDABLE_FILTER_FIELDS) {
+    const excluded = values[EXCLUDED_FILTER_FIELDS[field]];
+    values[field] = values[field].filter((id) => !excluded.includes(id));
+  }
   return values;
+};
+
+// Repeating a mark clears it; using the other mode switches it.
+export const toggleExpenseFilterMark = (
+  values: ExpenseFilterValues,
+  field: ExcludableFilterField,
+  id: string,
+  mode: ExpenseFilterMode,
+): ExpenseFilterValues => {
+  const excludedField = EXCLUDED_FILTER_FIELDS[field];
+  const target = mode === "include" ? field : excludedField;
+  const wasMarked = values[target].includes(id);
+  const next = {
+    ...values,
+    [field]: values[field].filter((item) => item !== id),
+    [excludedField]: values[excludedField].filter((item) => item !== id),
+  };
+  return wasMarked ? next : { ...next, [target]: [...next[target], id] };
 };
 
 export const writeExpenseFilterParams = (values: ExpenseFilterValues): URLSearchParams => {
@@ -187,10 +252,10 @@ export const countActiveExpenseFilters = (values: ExpenseFilterValues): number =
   [
     values.name.trim(),
     values.dateFrom || values.dateTo,
-    values.categoryIds.length,
-    values.tagIds.length,
-    values.payerIds.length,
-    values.memberIds.length,
+    ...EXCLUDABLE_FILTER_FIELDS.map(
+      (field) => values[field].length || values[EXCLUDED_FILTER_FIELDS[field]].length,
+    ),
+    values.linkedMemberIds.length,
     values.splitTypes.length,
     values.minAmount.trim() || values.maxAmount.trim(),
   ].filter(Boolean).length;
@@ -215,6 +280,13 @@ export const pruneUnavailableExpenseFilterOptions = (
     tagIds: values.tagIds.filter((id) => tagIds.has(id)),
     payerIds: values.payerIds.filter((id) => payerIds.has(id)),
     memberIds: values.memberIds.filter((id) => memberIds.has(id)),
+    creatorIds: values.creatorIds.filter((id) => memberIds.has(id)),
+    excludedCategoryIds: values.excludedCategoryIds.filter((id) => categoryIds.has(id)),
+    excludedTagIds: values.excludedTagIds.filter((id) => tagIds.has(id)),
+    excludedPayerIds: values.excludedPayerIds.filter((id) => payerIds.has(id)),
+    excludedMemberIds: values.excludedMemberIds.filter((id) => memberIds.has(id)),
+    excludedCreatorIds: values.excludedCreatorIds.filter((id) => memberIds.has(id)),
+    linkedMemberIds: values.linkedMemberIds.filter((id) => memberIds.has(id)),
   };
 };
 
@@ -241,10 +313,19 @@ export const filterExpenses = (
       (!values.payerIds.length ||
         expense.transactions.paid.some((row) => values.payerIds.includes(row.memberId))) &&
       (!values.memberIds.length ||
-        values.memberIds.includes(expense.createdBy) ||
+        expense.transactions.owes.some((row) => values.memberIds.includes(row.memberId))) &&
+      (!values.creatorIds.length || values.creatorIds.includes(expense.createdBy)) &&
+      // Removal links need every expense that references a member, whatever their role.
+      (!values.linkedMemberIds.length ||
+        values.linkedMemberIds.includes(expense.createdBy) ||
         [...expense.transactions.paid, ...expense.transactions.owes].some((row) =>
-          values.memberIds.includes(row.memberId),
+          values.linkedMemberIds.includes(row.memberId),
         )) &&
+      !values.excludedCategoryIds.includes(expense.categoryId) &&
+      !expense.tagIds.some((id) => values.excludedTagIds.includes(id)) &&
+      !expense.transactions.paid.some((row) => values.excludedPayerIds.includes(row.memberId)) &&
+      !expense.transactions.owes.some((row) => values.excludedMemberIds.includes(row.memberId)) &&
+      !values.excludedCreatorIds.includes(expense.createdBy) &&
       (!values.splitTypes.length || values.splitTypes.includes(expense.splitType)) &&
       (minimum === undefined || total >= minimum) &&
       (maximum === undefined || total <= maximum)

@@ -292,6 +292,15 @@ test("shows category images and saved tag colors without changing checkbox names
       .locator("..")
       .locator('span[aria-hidden="true"]'),
   ).toHaveCSS("background-color", "rgb(101, 67, 33)");
+  for (const group of ["Paid by", "Member involved", "Created by"]) {
+    const personImage = panel
+      .getByRole("group", { name: group, exact: true })
+      .getByRole("checkbox", { name: "Amy", exact: true })
+      .locator("..")
+      .locator("img");
+    await expect(personImage).toHaveAttribute("src", /^\/emoji-icons\//u);
+    await expect(personImage).toHaveAttribute("alt", "");
+  }
   await food.click();
   await holiday.click();
   await closeFilters(page);
@@ -300,6 +309,48 @@ test("shows category images and saved tag colors without changing checkbox names
   await expect(ledger).toContainText("Dinner");
   await expect(page).toHaveURL(/categoryIds=food/u);
   await expect(page).toHaveURL(/tagIds=holiday/u);
+});
+
+test("mixes included and excluded options, explains the switch, and resets it on reopening", async ({
+  page,
+}) => {
+  await getFiltersTrigger(page).click();
+  const tags = page.getByRole("group", { name: "Tags", exact: true });
+  const mode = tags.getByRole("switch", { name: "Include mode for Tags" });
+  await expect(page.getByRole("switch", { name: /^Include mode for/u })).toHaveCount(5);
+  await expect(mode).toBeChecked();
+  const help = tags.getByRole("button", { name: "About include and exclude for Tags" });
+  await help.click();
+  await expect(tags.getByRole("tooltip")).toContainText("hide expenses that have it");
+  await page.keyboard.press("Escape");
+  await expect(tags.getByRole("tooltip")).toHaveCount(0);
+  await expect(tags).toBeVisible();
+
+  await tags.getByLabel("Holiday").click();
+  await mode.click();
+  await expect(mode).not.toBeChecked();
+  await tags.getByLabel("Work").click();
+  await expect(tags.getByLabel("Holiday")).toHaveAttribute("data-filter-mark", "include");
+  await expect(tags.getByLabel("Work")).toHaveAttribute("data-filter-mark", "exclude");
+  await expect(page).toHaveURL(/\?tagIds=holiday&excludedTagIds=work$/u);
+  await tags.getByLabel("Holiday").click();
+  await expect(page).toHaveURL(/\?excludedTagIds=work&excludedTagIds=holiday$/u);
+  await tags.getByLabel("Holiday").click();
+  await expect(tags.getByLabel("Holiday")).not.toBeChecked();
+  await closeFilters(page);
+
+  const ledger = page.getByRole("list", { name: "Expenses", exact: true });
+  await expect(ledger).toContainText("Dinner");
+  await expect(ledger).not.toContainText("Airport taxi");
+  await page.reload();
+  await expect(ledger).not.toContainText("Airport taxi");
+  await getFiltersTrigger(page).click();
+  await expect(mode).toBeChecked();
+  await expect(tags.getByLabel("Work")).toHaveAttribute("data-filter-mark", "exclude");
+  await closeFilters(page);
+  await page.getByRole("button", { name: "Remove Tag: not Work filter", exact: true }).click();
+  await expect(page).toHaveURL(/\/expenses$/u);
+  await expect(ledger).toContainText("Airport taxi");
 });
 
 test("silently limits both date-filter years to four digits and allows reentry", async ({
@@ -620,7 +671,7 @@ for (const viewport of [
   { name: "desktop", width: 1440, height: 900 },
 ]) {
   for (const theme of ["light", "dark"] as const) {
-    test(`uses seven distinct readable filter colours on ${viewport.name} in ${theme} mode`, async ({
+    test(`uses nine distinct readable filter colours on ${viewport.name} in ${theme} mode`, async ({
       page,
     }) => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
@@ -628,12 +679,12 @@ for (const viewport of [
         localStorage.setItem("split-slate-theme", value);
       }, theme);
       await page.goto(
-        "/groups/trip/expenses?categoryIds=food&categoryIds=travel&tagIds=holiday&tagIds=work&payerIds=a&payerIds=b&memberIds=a&memberIds=b&splitTypes=equal&splitTypes=amount&dateFrom=2026-09-20&minAmount=0&sort=highest",
+        "/groups/trip/expenses?categoryIds=food&categoryIds=travel&tagIds=holiday&tagIds=work&payerIds=a&payerIds=b&memberIds=a&memberIds=b&creatorIds=a&creatorIds=b&linkedMemberIds=a&linkedMemberIds=b&splitTypes=equal&splitTypes=amount&dateFrom=2026-09-20&minAmount=0&sort=highest",
       );
       await page.reload();
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       const chips = page.getByRole("list", { name: "Selected expense filters" });
-      await expect(chips.getByRole("button")).toHaveCount(12);
+      await expect(chips.getByRole("button")).toHaveCount(16);
       const readColours = () =>
         chips.evaluate((element) => {
           const channels = (colour: string) => {
@@ -692,6 +743,8 @@ for (const viewport of [
         "tagIds",
         "payerIds",
         "memberIds",
+        "creatorIds",
+        "linkedMemberIds",
         "splitTypes",
         "date",
         "amount",
@@ -708,8 +761,8 @@ for (const viewport of [
         }
         return matching[0];
       });
-      expect(new Set(representatives.map((colour) => colour.background)).size).toBe(7);
-      expect(new Set(representatives.map((colour) => colour.border)).size).toBe(7);
+      expect(new Set(representatives.map((colour) => colour.background)).size).toBe(9);
+      expect(new Set(representatives.map((colour) => colour.border)).size).toBe(9);
       for (let first = 0; first < representatives.length; first += 1) {
         for (let second = first + 1; second < representatives.length; second += 1) {
           const difference = Math.abs(representatives[first].hue - representatives[second].hue);
@@ -731,7 +784,7 @@ for (const viewport of [
       }
       expect(new URL(page.url()).searchParams.get("sort")).toBe("highest");
       await page.reload();
-      await expect(chips.getByRole("button")).toHaveCount(11);
+      await expect(chips.getByRole("button")).toHaveCount(15);
       expect(await readColours()).toEqual(remaining);
     });
   }

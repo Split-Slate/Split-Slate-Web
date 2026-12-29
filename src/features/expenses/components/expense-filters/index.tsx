@@ -1,6 +1,6 @@
 import { ArrowDownUp, ListFilter, Search } from "lucide-react";
 import type { CSSProperties, FormEvent } from "react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useFormContext, useWatch } from "react-hook-form";
 import { useOutletContext, useSearchParams } from "react-router-dom";
@@ -12,6 +12,8 @@ import Input from "@/shared/components/form-elements/input";
 import {
   countActiveExpenseFilters,
   createExpenseFilterDefaults,
+  EXCLUDABLE_FILTER_FIELDS,
+  EXCLUDED_FILTER_FIELDS,
   EXPENSE_SORT_SECTIONS,
   pruneUnavailableExpenseFilterOptions,
   SPLIT_FILTER_OPTIONS,
@@ -26,6 +28,19 @@ import DialogLayout from "@/shared/ui/dialog-layout";
 import Icon from "@/shared/ui/icon";
 import MobileEditorDialog from "@/shared/ui/mobile-editor-dialog";
 import MoneyInput from "@/shared/ui/money-input";
+
+const FILTER_HELP = {
+  categoryIds:
+    "Switch on: click a category to mark it ✓ and show only its expenses. Switch off: click a category to mark it ✕ and hide its expenses. You can use both together.",
+  tagIds:
+    "Switch on: click a tag to mark it ✓ and show only expenses that have it. Switch off: click a tag to mark it ✕ and hide expenses that have it. You can use both together.",
+  payerIds:
+    "Switch on: click a person to mark them ✓ and show only expenses they paid for. Switch off: click a person to mark them ✕ and hide expenses they paid for, even partly. You can use both together.",
+  memberIds:
+    "Switch on: click a person to mark them ✓ and show only expenses that include them in the split. Switch off: click a person to mark them ✕ and hide expenses that include them in the split. You can use both together.",
+  creatorIds:
+    "Switch on: click a person to mark them ✓ and show only expenses they added. Switch off: click a person to mark them ✕ and hide expenses they added. You can use both together.",
+} as const;
 
 const getPopoverPosition = (details: HTMLDetailsElement, maxWidth: number): CSSProperties => {
   const rect = details.getBoundingClientRect();
@@ -73,6 +88,7 @@ const ExpenseFilters = () => {
   const members = groupMembers.map((member) => ({
     value: member.id,
     label: member.person?.name ?? "Unknown person",
+    icon: member.person?.icon,
   }));
   const categoryOptions = groupCategories.map((category) => ({
     value: category.id,
@@ -112,7 +128,11 @@ const ExpenseFilters = () => {
     });
 
     let pruned = false;
-    for (const field of ["categoryIds", "tagIds", "payerIds", "memberIds"] as const) {
+    for (const field of [
+      ...EXCLUDABLE_FILTER_FIELDS,
+      ...Object.values(EXCLUDED_FILTER_FIELDS),
+      "linkedMemberIds" as const,
+    ]) {
       if (current[field].length !== next[field].length) {
         setValue(field, next[field], { shouldValidate: true });
         pruned = true;
@@ -282,10 +302,39 @@ const ExpenseFilters = () => {
           Maximum amount ({group.currency})<MoneyInput name="maxAmount" />
         </label>
       </div>
-      <ExpenseFilterOptions name="categoryIds" label="Categories" options={categoryOptions} />
-      <ExpenseFilterOptions name="tagIds" label="Tags" options={tagOptions} />
-      <ExpenseFilterOptions name="payerIds" label="Paid by" options={members} />
-      <ExpenseFilterOptions name="memberIds" label="Member involved" options={members} />
+      {/* Remounting when the popover opens or closes returns each switch to Include. */}
+      <Fragment key={String(filtersOpen)}>
+        <ExpenseFilterOptions
+          name="categoryIds"
+          label="Categories"
+          options={categoryOptions}
+          help={FILTER_HELP.categoryIds}
+        />
+        <ExpenseFilterOptions
+          name="tagIds"
+          label="Tags"
+          options={tagOptions}
+          help={FILTER_HELP.tagIds}
+        />
+        <ExpenseFilterOptions
+          name="payerIds"
+          label="Paid by"
+          options={members}
+          help={FILTER_HELP.payerIds}
+        />
+        <ExpenseFilterOptions
+          name="memberIds"
+          label="Member involved"
+          options={members}
+          help={FILTER_HELP.memberIds}
+        />
+        <ExpenseFilterOptions
+          name="creatorIds"
+          label="Created by"
+          options={members}
+          help={FILTER_HELP.creatorIds}
+        />
+      </Fragment>
       <ExpenseFilterOptions name="splitTypes" label="Split types" options={SPLIT_FILTER_OPTIONS} />
     </>
   );

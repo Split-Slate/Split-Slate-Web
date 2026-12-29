@@ -8,6 +8,7 @@ import {
   pruneUnavailableExpenseFilterOptions,
   readExpenseFilterParams,
   sortExpenses,
+  toggleExpenseFilterMark,
   writeExpenseFilterParams,
 } from "@/features/expenses/utils/expense-filters";
 
@@ -163,7 +164,7 @@ describe("expense filters", () => {
     expect(source).toHaveLength(5);
   });
 
-  it("includes creator-only references when filtering by involved member", () => {
+  it("separates split members, payers, creators, and linked members", () => {
     const recorded = expense({
       createdBy: "c",
       transactions: {
@@ -171,8 +172,14 @@ describe("expense filters", () => {
         owes: [{ memberId: "b", amount: 100 }],
       },
     });
-    expect(filterExpenses([recorded], values({ memberIds: ["c"] }), "INR")).toEqual([recorded]);
-    expect(filterExpenses([recorded], values({ payerIds: ["c"] }), "INR")).toEqual([]);
+    const matches = (patch: Partial<ExpenseFilterValues>) =>
+      filterExpenses([recorded], values(patch), "INR").length === 1;
+    const matching = (field: "memberIds" | "payerIds" | "creatorIds" | "linkedMemberIds") =>
+      ["a", "b", "c", "d"].filter((id) => matches({ [field]: [id] }));
+    expect(matching("payerIds")).toEqual(["a"]);
+    expect(matching("memberIds")).toEqual(["b"]);
+    expect(matching("creatorIds")).toEqual(["c"]);
+    expect(matching("linkedMemberIds")).toEqual(["a", "b", "c"]);
   });
 
   it("returns all expenses without mutating the source, and trims case-insensitive search", () => {
@@ -202,7 +209,7 @@ describe("expense filters", () => {
     expect(filterExpenses([expense()], values(patch), "INR")).toHaveLength(0);
   });
 
-  it("ANDs all eight fields and includes payer-only involvement", () => {
+  it("ANDs all ten fields", () => {
     const all = values({
       name: "dinner",
       dateFrom: "2026-09-20",
@@ -210,14 +217,62 @@ describe("expense filters", () => {
       categoryIds: ["food"],
       tagIds: ["work"],
       payerIds: ["a"],
-      memberIds: ["a"],
+      memberIds: ["b"],
+      creatorIds: ["a"],
+      linkedMemberIds: ["c"],
       splitTypes: ["equal"],
       minAmount: "100.01",
       maxAmount: "100.01",
     });
     expect(filterExpenses([expense()], all, "INR")).toHaveLength(1);
     expect(filterExpenses([expense()], { ...all, tagIds: ["missing"] }, "INR")).toHaveLength(0);
-    expect(countActiveExpenseFilters(all)).toBe(8);
+    expect(countActiveExpenseFilters(all)).toBe(10);
+  });
+
+  it.each([
+    { excludedCategoryIds: ["food"] },
+    { excludedTagIds: ["other", "work"] },
+    { excludedPayerIds: ["b"] },
+    { excludedMemberIds: ["b"] },
+    { excludedCreatorIds: ["a"] },
+    { tagIds: ["holiday"], excludedTagIds: ["work"] },
+  ] satisfies Partial<ExpenseFilterValues>[])("hides expenses with any excluded: %j", (patch) => {
+    expect(filterExpenses([expense()], values(patch), "INR")).toEqual([]);
+    expect(countActiveExpenseFilters(values(patch))).toBe(1);
+  });
+
+  it("keeps untagged expenses and members outside the split when excluding", () => {
+    const untagged = expense({ tagIds: [] });
+    expect(
+      filterExpenses([untagged], values({ excludedTagIds: ["work", "holiday"] }), "INR"),
+    ).toEqual([untagged]);
+    // "a" created and paid for this expense but is not in its split.
+    expect(filterExpenses([expense()], values({ excludedMemberIds: ["a"] }), "INR")).toHaveLength(
+      1,
+    );
+  });
+
+  it("round-trips exclusions and lets them win over the same included option", () => {
+    const selected = values({ tagIds: ["holiday"], excludedTagIds: ["work"] });
+    expect(readExpenseFilterParams(writeExpenseFilterParams(selected))).toEqual(selected);
+    expect(readExpenseFilterParams(new URLSearchParams("tagIds=work&excludedTagIds=work"))).toEqual(
+      values({ excludedTagIds: ["work"] }),
+    );
+  });
+
+  it("sets, switches, and clears marks without changing other options", () => {
+    const included = toggleExpenseFilterMark(
+      values({ tagIds: ["holiday"] }),
+      "tagIds",
+      "work",
+      "include",
+    );
+    expect(included.tagIds).toEqual(["holiday", "work"]);
+    const excluded = toggleExpenseFilterMark(included, "tagIds", "work", "exclude");
+    expect(excluded).toEqual(values({ tagIds: ["holiday"], excludedTagIds: ["work"] }));
+    expect(toggleExpenseFilterMark(excluded, "tagIds", "work", "exclude")).toEqual(
+      values({ tagIds: ["holiday"] }),
+    );
   });
 
   it("matches inclusive local calendar days, independently of creation date", () => {
@@ -290,6 +345,10 @@ describe("expense filters", () => {
       tagIds: ["deleted-tag", "work"],
       payerIds: ["deleted-member", "a"],
       memberIds: ["b", "deleted-member"],
+      excludedTagIds: ["deleted-tag"],
+      excludedMemberIds: ["a", "deleted-member"],
+      creatorIds: ["deleted-member", "b"],
+      linkedMemberIds: ["deleted-member"],
       splitTypes: ["equal"],
       minAmount: "10",
     });
@@ -307,6 +366,10 @@ describe("expense filters", () => {
       tagIds: ["work"],
       payerIds: ["a"],
       memberIds: ["b"],
+      excludedTagIds: [],
+      excludedMemberIds: ["a"],
+      creatorIds: ["b"],
+      linkedMemberIds: [],
     });
   });
 });

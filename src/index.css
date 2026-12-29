@@ -556,6 +556,18 @@ a {
   --filter-hover-background: #fbcfe8;
   --filter-ink: #9d174d;
 }
+.active-expense-filter[data-filter-type="creatorIds"] {
+  --filter-border: #818cf8;
+  --filter-background: #e0e7ff;
+  --filter-hover-background: #c7d2fe;
+  --filter-ink: #3730a3;
+}
+.active-expense-filter[data-filter-type="linkedMemberIds"] {
+  --filter-border: #a3e635;
+  --filter-background: #ecfccb;
+  --filter-hover-background: #d9f99d;
+  --filter-ink: #3f6212;
+}
 .active-expense-filter[data-filter-type="splitTypes"] {
   --filter-border: #fb923c;
   --filter-background: #ffedd5;
@@ -598,6 +610,18 @@ a {
   --filter-hover-background: #831843;
   --filter-ink: #fbcfe8;
 }
+[data-theme="dark"] .active-expense-filter[data-filter-type="creatorIds"] {
+  --filter-border: #6366f1;
+  --filter-background: #1e1b4b;
+  --filter-hover-background: #312e81;
+  --filter-ink: #c7d2fe;
+}
+[data-theme="dark"] .active-expense-filter[data-filter-type="linkedMemberIds"] {
+  --filter-border: #84cc16;
+  --filter-background: #1a2e05;
+  --filter-hover-background: #365314;
+  --filter-ink: #d9f99d;
+}
 [data-theme="dark"] .active-expense-filter[data-filter-type="splitTypes"] {
   --filter-border: #f97316;
   --filter-background: #431407;
@@ -615,6 +639,31 @@ a {
   --filter-background: #422006;
   --filter-hover-background: #713f12;
   --filter-ink: #fef08a;
+}
+.active-expense-filter[data-filter-type][data-excluded] {
+  --filter-border: var(--negative);
+  --filter-background: var(--negative-soft);
+  --filter-hover-background: var(--negative-soft);
+  --filter-ink: var(--ink);
+  border-style: dashed;
+}
+.active-expense-filter[data-excluded] > .ui-icon:first-child {
+  color: var(--negative);
+}
+.info-tip {
+  position: absolute;
+  z-index: 18;
+  top: calc(100% + 0.375rem);
+  right: 0;
+  width: 100%;
+  max-width: 22rem;
+  padding: 0.5rem 0.6875rem;
+  border-radius: 0.625rem;
+  background: var(--ink);
+  box-shadow: var(--shadow);
+  color: var(--surface);
+  font-size: 0.75rem;
+  line-height: 1.4;
 }
 .category-spending-card,
 .category-spending-list {
@@ -1156,6 +1205,32 @@ a.category-spending-row:hover {
 .choice-option:has(input:checked) {
   border-color: var(--brand);
   background: var(--brand-soft);
+}
+.choice-option:has(input[data-filter-mark="include"]) {
+  border-color: var(--positive);
+  background: var(--positive-soft);
+}
+.choice-option:has(input[data-filter-mark="exclude"]) {
+  border-color: var(--negative);
+  background: var(--negative-soft);
+}
+.choice-control[data-filter-mark="include"]:checked {
+  border-color: var(--positive);
+  background: var(--positive);
+}
+.choice-control[data-filter-mark="exclude"]:checked {
+  border-color: var(--negative);
+  background: var(--negative);
+}
+.choice-control[data-filter-mark="exclude"]:checked::after {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0;
+  transform: none;
+  border: 0;
+  background:
+    linear-gradient(45deg, transparent 43%, white 43% 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, white 43% 57%, transparent 57%);
 }
 .choice-option:has(input:disabled) {
   border-color: var(--line);

@@ -188,7 +188,7 @@ Last updated: 2026-12-30
 - [Selection Controls](decisions/selection-controls.md) — native checkboxes/radios, locked states, and numbered PDF-field checkboxes with selection-order semantics
 - [Offline Payment Recording](decisions/settlement-recording.md) — MoneyInput payments, exact local dates and Clear time, expense-date/added-date history; latest evidence is in Testing Strategy
 - [String Input Normalization](decisions/string-input-normalization.md) — create/edit normalization versus exact payment dates/restored snapshots; explicit blank suggestion semantics
-- [Testing Strategy](decisions/testing-strategy.md) — 4-minute approval rule and known durations, clean 684-pass full browser run with 789 units, 22 PWA, and 14 landing cases (2026-12-30), clean 678-pass run including the logo (2026-12-28), earlier interrupted 677-pass run, retained failures, native-touch repairs, and platform limits
+- [Testing Strategy](decisions/testing-strategy.md) — 4-minute approval rule and known durations, clean 704-pass full browser run with 809 units, 22 PWA, and 14 landing cases (2026-12-30), clean 678-pass run including the logo (2026-12-28), earlier interrupted 677-pass run, retained failures, native-touch repairs, and platform limits
 
 ### Systems
 - [IndexedDB Schema](systems/indexeddb-schema.md) — version 3 payments, additive descriptions, persisted transaction-time cleanup, and preserved payment recorder metadata
@@ -200,13 +200,13 @@ Last updated: 2026-12-30
 - [Development Tools](workflows/development-tools.md) — development/build-time opt-in panel, realistic presets, atomic sample replacement, and sequential creation boundaries
 - [Onboarding](workflows/onboarding.md) — stable intro rows, themed restore chooser, modal category/person drafts, and a fixed mobile currency heading above scrolling choices
 - [Group Creation](workflows/group-creation.md) — transactional case-insensitive name uniqueness, unchanged legacy/restore scope, and 704-unit/596-browser/22-PWA passing evidence across batches and focused retries
-- [Main Screen](workflows/main-screen.md) — recording/form entry guards, recent-expense order and optional details, and passing expense/payment-entry browser coverage
+- [Main Screen](workflows/main-screen.md) — recording/form entry guards, recent-expense order and optional details, the shared themed calendar, most-used default category, and passing expense/payment-entry browser coverage
 - [Paid-By](workflows/paid-by.md) — shared capped/grouped contributions and suggestions, preserved remainder behavior; scoped payer browser follow-up passes after visible-label test fixes
 - [People Directory](workflows/people-directory.md) — mobile More entry, all-width editors, persisted expense/payment deletion guards with Linked to expense links, and atomic membership/ranking cleanup
 - [Member Management](workflows/member-management.md) — all-width editors, persisted linking/removal/self guards, Linked to blocker links, and cross-tab UI-sync limits
-- [Category Management](workflows/category-management.md) — persisted uniqueness/reference/last-category guards, sequential creation limits, and pending deactivation controls
-- [Tag Management](workflows/tag-management.md) — Optional details entry, transactional expense/payment cleanup, and payment-aware confirmation counts
-- [Filtering](workflows/filtering.md) — category/person/tag option markers, ten filters/ten sorts, include/exclude marks in five sections, split-only Member involved, Created by, URL-only Linked to (targeted browser cases pass; full suite not rerun), and ordered PDFs
+- [Category Management](workflows/category-management.md) — persisted uniqueness/reference/last-category guards, sequential creation limits, usage-based chooser order with alphabetical management, and pending deactivation controls
+- [Tag Management](workflows/tag-management.md) — Optional details entry, usage order across expenses and payments, transactional expense/payment cleanup, and payment-aware confirmation counts
+- [Filtering](workflows/filtering.md) — category/person/tag option markers, ten filters/ten sorts, include/exclude marks in five sections, split-only Member involved, Created by, URL-only Linked to, themed calendar for date bounds (full browser suite passes), and ordered PDFs
 - [Dashboard](workflows/dashboard.md) — mobile More, recent-expense group order, payment-aware activity, and exact BigInt cross-group balance/spending summaries
 
 ### Ideas (captured, not committed)
@@ -302,8 +302,8 @@ empty states. Utility tests cover the current predicate and validation contract;
 exercise filters on desktop and mobile in the passing full suite.
 Categories, tags, payers, involved members, and creators can also be excluded. Member involved
 matches only the split; blocked-removal links use the URL-only Linked to filter, which matches
-creator, payer, or split. On 2026-12-30 static checks, 799 unit tests, and targeted
-browser cases pass; the full browser suite has not run since these changes.
+creator, payer, or split. On 2026-12-30 static checks, 809 unit tests, and the
+full browser suite pass.
 Selected IDs deleted on another group route are removed automatically when the list remounts.
 Ten URL-backed sort modes apply after filtering without increasing the active count, including
 single-category and exact tag-set grouping. See [[filtering]].

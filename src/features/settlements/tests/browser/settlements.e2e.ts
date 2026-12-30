@@ -174,6 +174,16 @@ test("records, displays, edits, and deletes a tagged group payment without incre
   await expect(editDialog.getByLabel("Date", { exact: true })).toHaveValue("2026-10-01");
   await expect(editDialog.getByRole("textbox", { name: "Hour" })).toHaveValue("08");
   await expect(editDialog.getByRole("textbox", { name: "Minute" })).toHaveValue("05");
+  const calendar = editDialog.getByRole("dialog", { name: "Choose a date", exact: true });
+  await editDialog.getByRole("button", { name: "Open calendar", exact: true }).click();
+  await calendar.getByRole("button", { name: "Friday, 2 October 2026" }).click();
+  await expect(editDialog.getByLabel("Date", { exact: true })).toHaveValue("2026-10-02");
+  await editDialog.getByRole("button", { name: "Open calendar", exact: true }).click();
+  await expect(calendar).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(calendar).toBeHidden();
+  await expect(editDialog).toBeVisible();
+  await editDialog.getByLabel("Date", { exact: true }).fill("2026-10-01");
   await editDialog.getByRole("button", { name: "Clear time", exact: true }).click();
   await expect(editDialog.getByRole("textbox", { name: "Hour" })).toBeEmpty();
   await expect(editDialog.getByRole("textbox", { name: "Minute" })).toBeEmpty();
@@ -699,4 +709,34 @@ test("opens Add payment from the expense ledger and cancels without saving", asy
   await dialog.getByRole("button", { name: "Cancel" }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page.getByText("No payments recorded in this group yet.")).toBeVisible();
+});
+
+test("orders payment tags by use across expenses and payments", async ({ page }) => {
+  await page.evaluate(async () => {
+    const modulePath = "/src/shared/configs/db.ts";
+    const { db } = (await import(/* @vite-ignore */ modulePath)) as typeof DbModule;
+    await db.tags.bulkPut([
+      { id: "bank", groupId: "trip", name: "Bank", color: "#218f68" },
+      { id: "wallet", groupId: "trip", name: "Wallet", color: "#218f68" },
+    ]);
+    await db.expenses.update("dinner", { tagIds: ["cash", "wallet"] });
+    await db.settlements.put({
+      id: "payment",
+      groupId: "trip",
+      kind: "payment",
+      fromMemberId: "b",
+      toMemberId: "a",
+      amount: 100,
+      recordedBy: "a",
+      when: 1,
+      createdAt: 1,
+      tagIds: ["wallet"],
+    });
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  const tags = page
+    .getByRole("dialog", { name: "Edit payment" })
+    .getByRole("group", { name: "Tags (optional)" });
+  await expect(tags.locator("label")).toContainText(["Wallet", "Cash", "Bank"]);
 });

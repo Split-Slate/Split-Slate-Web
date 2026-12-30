@@ -19,6 +19,7 @@ import {
 import { createExpenseSchema } from "@/features/expenses/utils/expense-schema";
 import { defaultPayer, rankPayers } from "@/features/expenses/utils/paid-by";
 import { useStore } from "@/shared/configs/store";
+import { useUsageOrder } from "@/shared/hooks/use-usage-order";
 
 import type { ExpenseFormValues } from "@/features/expenses/types/expenses.types";
 import type { GroupDetailContext } from "@/features/group-detail/types/group-detail.types";
@@ -30,7 +31,7 @@ import Textarea from "@/shared/ui/textarea";
 import WhenPicker from "@/shared/ui/when-picker";
 
 const ExpenseForm = () => {
-  const { group, groupMembers, groupCategories, groupTags, groupExpenses } =
+  const { group, groupMembers, groupCategories, groupTags, groupExpenses, groupSettlements } =
     useOutletContext<GroupDetailContext>();
   const { localUser, addCategory, addTag, addExpense, updateExpense } = useStore();
   const { expenseId } = useParams();
@@ -48,7 +49,13 @@ const ExpenseForm = () => {
     expense,
   );
   const creatorId = groupMembers.find((member) => member.personId === localUser?.id)?.id ?? "";
-  const categories = groupCategories.filter(
+  const orderedCategories = useUsageOrder(group.id, groupCategories, () =>
+    groupExpenses.map((item) => item.categoryId),
+  );
+  const orderedTags = useUsageOrder(group.id, groupTags, () =>
+    [...groupExpenses, ...groupSettlements].flatMap((item) => item.tagIds),
+  );
+  const categories = orderedCategories.filter(
     (category) => category.isActive || category.id === expense?.categoryId,
   );
   const initialValues: ExpenseFormValues = expense
@@ -229,7 +236,7 @@ const ExpenseForm = () => {
                 <fieldset className="flex min-w-0 flex-col gap-2">
                   <legend className="field-label">Tags (optional)</legend>
                   <div className="flex flex-wrap gap-2">
-                    {groupTags.map((tag) => (
+                    {orderedTags.map((tag) => (
                       <label key={tag.id} className="chip choice-pill">
                         <input
                           type="checkbox"

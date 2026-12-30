@@ -11,6 +11,9 @@ Last updated: 2026-12-30
 ---
 
 ## 2026-12-30
+- UPDATED decisions/testing-strategy.md, wiki/index.md — record the clean 704-pass full browser run and related suites after the calendar, ordering, and filter changes
+- UPDATED workflows/category-management.md, workflows/tag-management.md, workflows/main-screen.md, wiki/index.md — per-group usage order for choosers, alphabetical management, most-used default category, and why counts are not stored
+- UPDATED workflows/main-screen.md, workflows/filtering.md, wiki/index.md — document the shared themed calendar, why it replaces the browser popup, and its unverified browsers
 - UPDATED decisions/testing-strategy.md, wiki/index.md, CLAUDE.md, AGENTS.md — keep overrunning quick checks alive, report the delay and estimate, and ask whether to stop
 - UPDATED workflows/filtering.md, decisions/testing-strategy.md, wiki/index.md — record targeted filter checks and the pending full browser run
 - UPDATED decisions/testing-strategy.md, wiki/index.md, CLAUDE.md, AGENTS.md — replace approval for every check with approval for runs over 4 minutes, required request details, and known durations

@@ -9,7 +9,7 @@ metadata:
 
 Purpose: describe implemented group navigation, expense workflows, balances, and group transfer.
 
-Last updated: 2026-12-28
+Last updated: 2026-12-30
 
 ## Current Implementation
 
@@ -254,8 +254,8 @@ See [[layout-architecture]] and [[testing-strategy]].
   subsequent scoped 543-unit/store and three-file browser batch. See [[testing-strategy]] for the
   separate passing eight-case follow-up, exact failures, and verification limits.
   See [[string-input-normalization]], [[import-export]], [[full-backup]], and [[indexeddb-schema]].
-- The form defaults to today's local date and current local time at opening, the first active
-  category, one payer, and an equal split among all group members. Participants can be deselected;
+- The form defaults to today's local date and current local time at opening, the group's most used
+  active category (alphabetical on ties or without history; see [[category-management]]), one payer, and an equal split among all group members. Participants can be deselected;
   solo groups are supported. Editing restores the saved date/time rather than replacing it with now.
 - Date and time entry uses a styled date field and 12-hour hour/minute controls with explicit AM/PM.
   The shared picker date and hour/minute numbers inherit the same font family and use the same
@@ -264,6 +264,14 @@ See [[layout-architecture]] and [[testing-strategy]].
   The form still submits a local `YYYY-MM-DDTHH:mm` value in 24-hour notation for validation and
   storage; 12 AM maps to 00:xx, and 12 PM maps to 12:xx. Editing reconstructs the 12-hour display
   from the saved local time without changing an untouched timestamp.
+- Every date field opens the shared `DatePicker` calendar instead of the browser's own. The browser
+  popup was replaced because CSS cannot theme it. The native date input stays underneath for typing,
+  validation, and accessibility; Space, F4, and Alt+Down open the shared calendar from it. On touch
+  devices the calendar button covers the whole field, since tapping a native date input opens the
+  system calendar. The calendar is a native popover so it can sit above modal dialogs and scrolling
+  panels, and Escape closes only the calendar. React bubbles toggle events, so the picker stops them
+  from reaching the enclosing Filters `details`. Weeks always start on Sunday. Firefox and Safari
+  behavior is not verified. See [[filtering]].
 - Every native date field uses a four-digit year entry limit: expense/payment dates and both expense
   date-filter bounds. Native controls are bounded to `0001-01-01`–`9999-12-31`; a shared input limiter
   discards year digits after the fourth without changing month/day or adding a year-length error.

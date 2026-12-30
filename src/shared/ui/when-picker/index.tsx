@@ -16,6 +16,8 @@ import {
   trackDateYearTyping,
 } from "@/shared/utils/date-time-input";
 
+import DatePicker from "@/shared/ui/date-picker";
+
 interface PropsType {
   defaultDate: string;
 }
@@ -102,22 +104,24 @@ const WhenPicker = ({ defaultDate }: PropsType) => {
           <label htmlFor={dateInputId} className="when-picker-caption">
             Date
           </label>
-          <input
-            id={dateInputId}
-            type="date"
-            min="0001-01-01"
-            max="9999-12-31"
-            value={parts.date}
-            onChange={handleDateChange}
-            onFocus={handleDateInteraction}
-            onPointerDown={handleDateInteraction}
-            onKeyDown={handleDateKeyDown}
-            onBlur={field.onBlur}
-            aria-invalid={errors.date ? true : undefined}
-            aria-describedby={errors.date ? dateErrorId : undefined}
-            data-empty={!parts.date ? true : undefined}
-            className="form-input when-picker-date"
-          />
+          <DatePicker value={parts.date}>
+            <input
+              id={dateInputId}
+              type="date"
+              min="0001-01-01"
+              max="9999-12-31"
+              value={parts.date}
+              onChange={handleDateChange}
+              onFocus={handleDateInteraction}
+              onPointerDown={handleDateInteraction}
+              onKeyDown={handleDateKeyDown}
+              onBlur={field.onBlur}
+              aria-invalid={errors.date ? true : undefined}
+              aria-describedby={errors.date ? dateErrorId : undefined}
+              data-empty={!parts.date ? true : undefined}
+              className="form-input when-picker-date"
+            />
+          </DatePicker>
           {errors.date && (
             <p id={dateErrorId} role="alert" className="text-xs money-negative">
               {errors.date}

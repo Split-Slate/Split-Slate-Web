@@ -116,3 +116,23 @@ test("shows the add-tags control even without existing tags and keeps inactive c
     page.locator('[popover][aria-label="Choose category"]').getByText("Old"),
   ).toHaveCount(0);
 });
+
+test("keeps the tag order still while tagging and ranks by usage when reopened", async ({
+  page,
+}) => {
+  await page.evaluate(async () => {
+    const modulePath = "/src/shared/configs/db.ts";
+    const { db } = (await import(/* @vite-ignore */ modulePath)) as typeof DbModule;
+    await db.tags.put({ id: "beach", groupId: "trip", name: "Beach", color: "#123456" });
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "Add tags" }).click();
+  const chooser = page.locator('[popover][aria-label="Choose tags"]');
+  await expect(chooser.locator("label")).toContainText(["Beach", "Holiday"]);
+  await chooser.getByRole("checkbox", { name: "Holiday" }).click();
+  await expect(chooser.getByRole("checkbox", { name: "Holiday" })).toBeChecked();
+  await expect(chooser.locator("label")).toContainText(["Beach", "Holiday"]);
+  await page.reload();
+  await page.getByRole("button", { name: "Add tags" }).click();
+  await expect(chooser.locator("label")).toContainText(["Holiday", "Beach"]);
+});

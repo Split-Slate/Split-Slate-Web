@@ -1,6 +1,6 @@
 import { ArrowDownUp, ListFilter, Search } from "lucide-react";
 import type { CSSProperties, FormEvent } from "react";
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useFormContext, useWatch } from "react-hook-form";
 import { useOutletContext, useSearchParams } from "react-router-dom";
@@ -19,6 +19,7 @@ import {
   SPLIT_FILTER_OPTIONS,
   writeExpenseFilterParams,
 } from "@/features/expenses/utils/expense-filters";
+import { useUsageOrder } from "@/shared/hooks/use-usage-order";
 import { useViewport } from "@/shared/hooks/use-viewport";
 
 import type { ExpenseFilterValues } from "@/features/expenses/types/expense-filters.types";
@@ -62,6 +63,7 @@ const getPopoverPosition = (details: HTMLDetailsElement, maxWidth: number): CSSP
 
 const ExpenseFilters = () => {
   const { isMobile } = useViewport();
+  const dateFieldId = useId();
   const mobileViewportRef = useRef(isMobile);
   const formRef = useRef<HTMLFormElement>(null);
   const mobileFiltersTriggerRef = useRef<HTMLButtonElement>(null);
@@ -79,7 +81,7 @@ const ExpenseFilters = () => {
   const [sortPosition, setSortPosition] = useState<CSSProperties>();
   const [filtersPosition, setFiltersPosition] = useState<CSSProperties>();
   const [, setSearchParams] = useSearchParams();
-  const { group, groupCategories, groupTags, groupMembers } =
+  const { group, groupCategories, groupTags, groupMembers, groupExpenses, groupSettlements } =
     useOutletContext<GroupDetailContext>();
   const { control, getValues, register, reset, setValue, trigger } =
     useFormContext<ExpenseFilterValues>();
@@ -90,12 +92,18 @@ const ExpenseFilters = () => {
     label: member.person?.name ?? "Unknown person",
     icon: member.person?.icon,
   }));
-  const categoryOptions = groupCategories.map((category) => ({
+  const orderedCategories = useUsageOrder(group.id, groupCategories, () =>
+    groupExpenses.map((item) => item.categoryId),
+  );
+  const orderedTags = useUsageOrder(group.id, groupTags, () =>
+    [...groupExpenses, ...groupSettlements].flatMap((item) => item.tagIds),
+  );
+  const categoryOptions = orderedCategories.map((category) => ({
     value: category.id,
     label: `${category.name}${category.isActive ? "" : " (inactive)"}`,
     icon: category.icon,
   }));
-  const tagOptions = groupTags.map((tag) => ({
+  const tagOptions = orderedTags.map((tag) => ({
     value: tag.id,
     label: tag.name,
     color: tag.color,
@@ -287,14 +295,14 @@ const ExpenseFilters = () => {
   const filterFields = (
     <>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <label className="min-w-0 text-sm font-bold">
-          From date
-          <Input name="dateFrom" type="date" className="min-w-0" />
-        </label>
-        <label className="min-w-0 text-sm font-bold">
-          To date
-          <Input name="dateTo" type="date" className="min-w-0" />
-        </label>
+        <div className="min-w-0 text-sm font-bold">
+          <label htmlFor={`${dateFieldId}-dateFrom`}>From date</label>
+          <Input id={`${dateFieldId}-dateFrom`} name="dateFrom" type="date" className="min-w-0" />
+        </div>
+        <div className="min-w-0 text-sm font-bold">
+          <label htmlFor={`${dateFieldId}-dateTo`}>To date</label>
+          <Input id={`${dateFieldId}-dateTo`} name="dateTo" type="date" className="min-w-0" />
+        </div>
         <label className="min-w-0 text-sm font-bold">
           Minimum amount ({group.currency})<MoneyInput name="minAmount" />
         </label>

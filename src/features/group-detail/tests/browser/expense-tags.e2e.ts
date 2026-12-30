@@ -133,3 +133,19 @@ test("counts payment references in tag deletion without deleting transactions", 
   expect(saved.payment?.tagIds).toEqual([]);
   expect(saved.payment?.amount).toBe(25);
 });
+
+test("lists managed tags alphabetically regardless of usage", async ({ page }) => {
+  await page.evaluate(async () => {
+    const modulePath = "/src/shared/configs/db.ts";
+    const { db } = (await import(/* @vite-ignore */ modulePath)) as typeof DbModule;
+    await db.expenses.update("lunch", { tagIds: ["tag-3"] });
+  });
+  await page.goto("/groups/trip/categories");
+  await expect(page.locator(".tag-entry")).toContainText([
+    "Cafe",
+    "Food",
+    "Friends",
+    "Summer",
+    "Weekend",
+  ]);
+});

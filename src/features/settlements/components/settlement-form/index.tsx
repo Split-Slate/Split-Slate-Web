@@ -7,6 +7,7 @@ import MemberPicker from "@/features/settlements/components/member-picker";
 import { paymentPreviewBalances } from "@/features/settlements/utils/payment-preview";
 import type { SettlementFormValues } from "@/features/settlements/utils/settlement-schema";
 import { createSettlementSchema } from "@/features/settlements/utils/settlement-schema";
+import { useUsageOrder } from "@/shared/hooks/use-usage-order";
 import { localDateTime } from "@/shared/utils/date-time";
 import { moneyToDecimal, parseMoney } from "@/shared/utils/money";
 
@@ -43,6 +44,9 @@ const SettlementForm = ({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [openedAt] = useState(Date.now);
+  const orderedTags = useUsageOrder(group.id, tags, () =>
+    [...expenses, ...settlements].flatMap((item) => item.tagIds),
+  );
   useEffect(() => {
     const dialog = dialogRef.current;
     dialog?.showModal();
@@ -157,7 +161,7 @@ const SettlementForm = ({
                 <fieldset>
                   <legend className="field-label">Tags (optional)</legend>
                   <div className="flex flex-wrap gap-2">
-                    {tags.map((tag) => (
+                    {orderedTags.map((tag) => (
                       <label
                         key={tag.id}
                         className="choice-option choice-option-compact min-w-0 max-w-full !gap-2 !text-xs"

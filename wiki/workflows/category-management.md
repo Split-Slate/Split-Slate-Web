@@ -9,7 +9,7 @@ metadata:
 
 Purpose: explain group-category selection, editing, guarded deletion, and pending activation UI.
 
-Last updated: 2026-10-12
+Last updated: 2026-12-30
 
 ## Implementation Status
 
@@ -35,6 +35,20 @@ the card inline; validation and save errors remain in the modal, and Cancel/Esca
 without saving. Tablet stacks Categories above Tags; desktop keeps the bounded cards side by side.
 At laptop widths, short category names share a row with Edit/Delete, while long names wrap and
 move the actions below.
+
+### Ordering
+
+- **Choosers** (expense form, expense detail, filters) list the group's most used categories first.
+  Ties and unused categories are alphabetical, ignoring case, so a new group is fully alphabetical.
+- **Management** is always alphabetical and ignores usage.
+- Usage is per group: each expense counts once for its category. Categories with the same name in
+  other groups are separate records and never contribute.
+- Counts are derived from in-memory expenses when a screen opens and stay fixed until it is reopened,
+  so options do not move while being chosen. New items join the alphabetical unused ones.
+- Storing counts on the group (as `frequentPayerIds` does) was rejected: it needs a schema field,
+  import/export/backup changes, and can drift from the expenses.
+- A new expense preselects the first active category in this order. Tags follow the same rules; see
+  [[tag-management]].
 
 Category deactivation is a future task. The `isActive` field and store update capability already
 exist, but the management screen has no Activate/Deactivate control. This state is worth retaining

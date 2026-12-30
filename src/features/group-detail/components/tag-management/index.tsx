@@ -10,6 +10,7 @@ import Input from "@/shared/components/form-elements/input";
 
 import { useStore } from "@/shared/configs/store";
 import type { EntitySuggestion } from "@/shared/utils/entity-suggestions";
+import { sortByName } from "@/shared/utils/usage-order";
 
 import type { GroupDetailContext } from "@/features/group-detail/types/group-detail.types";
 import type { Tag } from "@/shared/types/domain.types";
@@ -201,7 +202,7 @@ const TagManagement = () => {
         <div className="management-card-content">
           {groupTags.length > 0 ? (
             <ul>
-              {groupTags.map((tag) => (
+              {sortByName(groupTags).map((tag) => (
                 <li key={tag.id} className="ui-row management-entry tag-entry flex-wrap">
                   <span className="management-entry-identity flex min-w-0 flex-1 basis-40 items-center gap-2 text-sm font-medium text-gray-900">
                     <span

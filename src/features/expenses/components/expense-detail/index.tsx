@@ -8,6 +8,7 @@ import TagCreator from "@/features/expenses/components/tag-creator";
 
 import { formatPercentageDisplay } from "@/features/expenses/utils/percentage-display";
 import { useStore } from "@/shared/configs/store";
+import { useUsageOrder } from "@/shared/hooks/use-usage-order";
 import { formatCurrency } from "@/shared/utils/currency";
 import { formatDisplayDate, formatDisplayTime } from "@/shared/utils/date-time";
 
@@ -20,8 +21,14 @@ import Icon from "@/shared/ui/icon";
 
 const ExpenseDetail = () => {
   const { expenseId } = useParams();
-  const { group, groupExpenses, groupMembers, groupCategories, groupTags } =
+  const { group, groupExpenses, groupMembers, groupCategories, groupTags, groupSettlements } =
     useOutletContext<GroupDetailContext>();
+  const orderedCategories = useUsageOrder(group.id, groupCategories, () =>
+    groupExpenses.map((item) => item.categoryId),
+  );
+  const orderedTags = useUsageOrder(group.id, groupTags, () =>
+    [...groupExpenses, ...groupSettlements].flatMap((item) => item.tagIds),
+  );
   const expense = groupExpenses.find((item) => item.expenseId === expenseId);
   const removeExpense = useStore((state) => state.removeExpense);
   const updateExpenseDetails = useStore((state) => state.updateExpenseDetails);
@@ -287,7 +294,7 @@ const ExpenseDetail = () => {
         <p className="mb-3 font-semibold">Tags</p>
         {groupTags.length ? (
           <ul className="flex flex-col gap-1">
-            {groupTags.map((tag) => (
+            {orderedTags.map((tag) => (
               <li key={tag.id}>
                 <label className="flex cursor-pointer items-center gap-2 rounded-lg p-2 hover:bg-[var(--surface-soft)]">
                   <input
@@ -331,7 +338,7 @@ const ExpenseDetail = () => {
         className="!m-0 w-70 max-h-[min(70svh,440px)] overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-3 text-[var(--ink)] shadow-xl"
       >
         <p className="mb-2 px-2 font-semibold">Category</p>
-        {groupCategories
+        {orderedCategories
           .filter((item) => item.isActive || item.id === expense.categoryId)
           .map((item) => (
             <button

@@ -11,6 +11,7 @@ import Input from "@/shared/components/form-elements/input";
 import { useStore } from "@/shared/configs/store";
 import type { EntitySuggestion } from "@/shared/utils/entity-suggestions";
 import { createRequiredStringSchema } from "@/shared/utils/string-validation";
+import { sortByName } from "@/shared/utils/usage-order";
 
 import { CATEGORY_EMOJIS } from "@/shared/constants/emojis";
 import type { GroupDetailContext } from "@/features/group-detail/types/group-detail.types";
@@ -217,7 +218,7 @@ const CategoryManagement = () => {
       <div className="surface surface-pad flex min-h-0 flex-col gap-3">
         <div className="management-card-content">
           <ul>
-            {groupCategories.map((category) => {
+            {sortByName(groupCategories).map((category) => {
               const isBlocked =
                 groupCategories.length <= 1 ||
                 groupExpenses.some((expense) => expense.categoryId === category.id);

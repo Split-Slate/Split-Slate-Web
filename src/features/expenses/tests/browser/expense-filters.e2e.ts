@@ -1104,3 +1104,44 @@ test("sorts by total paid and date, preserving sort through filters and detail n
   await expenseDate.getByRole("radio", { name: "Newest first" }).click();
   await expect(page).toHaveURL(/\/groups\/trip\/expenses$/u);
 });
+
+test("picks both filter dates from the calendar without closing the filters", async ({ page }) => {
+  await getFiltersTrigger(page).click();
+  const calendar = page.getByRole("dialog", { name: "Choose a date", exact: true });
+  for (const [label, parameter] of [
+    ["From date", "dateFrom"],
+    ["To date", "dateTo"],
+  ]) {
+    const date = page.getByLabel(label, { exact: true });
+    await date.fill("2026-09-01");
+    await date.locator("..").getByRole("button", { name: "Open calendar", exact: true }).click();
+    await calendar.getByRole("button", { name: "Sunday, 20 September 2026" }).click();
+    await expect(calendar).toBeHidden();
+    await expect(date).toHaveValue("2026-09-20");
+    await expect(page).toHaveURL(new RegExp(`${parameter}=2026-09-20`, "u"));
+    await date.press("Alt+ArrowDown");
+    await expect(calendar).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(calendar).toBeHidden();
+    await expect(date).toBeVisible();
+  }
+});
+
+test("lists category and tag filter options by usage, then alphabetically", async ({ page }) => {
+  await page.evaluate(async () => {
+    const modulePath = "/src/shared/configs/db.ts";
+    const { db } = (await import(/* @vite-ignore */ modulePath)) as typeof DbModule;
+    await db.tags.put({ id: "cafe", groupId: "trip", name: "Cafe", color: "#123456" });
+  });
+  await page.reload();
+  await getFiltersTrigger(page).click();
+  await expect(page.getByRole("group", { name: "Categories" }).locator("label")).toContainText([
+    "Travel",
+    "Food",
+  ]);
+  await expect(page.getByRole("group", { name: "Tags" }).locator("label")).toContainText([
+    "Holiday",
+    "Work",
+    "Cafe",
+  ]);
+});

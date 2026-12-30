@@ -10,6 +10,8 @@ import {
   trackDateYearTyping,
 } from "@/shared/utils/date-time-input";
 
+import DatePicker from "@/shared/ui/date-picker";
+
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   name: string;
   wrapperClass?: string;
@@ -163,6 +165,10 @@ const Input = ({
             {suffix}
           </span>
         </div>
+      ) : props.type === "date" ? (
+        <DatePicker value={String(field.value ?? "")} disabled={props.disabled ?? field.disabled}>
+          {input}
+        </DatePicker>
       ) : (
         input
       )}

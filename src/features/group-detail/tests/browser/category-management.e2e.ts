@@ -266,3 +266,33 @@ test("opens category and tag editors in dialogs at tablet width", async ({ page 
   await expect(editTagDialog.getByPlaceholder("Tag name")).toHaveValue("Weekend");
   await editTagDialog.getByRole("button", { name: "Cancel" }).click();
 });
+
+test("lists managed categories alphabetically regardless of usage", async ({ page }) => {
+  await page.evaluate(async () => {
+    const modulePath = "/src/shared/configs/db.ts";
+    const { db } = (await import(/* @vite-ignore */ modulePath)) as typeof DbModule;
+    await db.categories.bulkPut([
+      { id: "zoo", groupId: "trip", name: "Zoo", icon: "🦁", isActive: true },
+      { id: "bills", groupId: "trip", name: "bills", icon: "🧾", isActive: true },
+    ]);
+    await db.expenses.put({
+      expenseId: "visit",
+      groupId: "trip",
+      expenseName: "Visit",
+      createdBy: "a",
+      createdAt: 1,
+      when: 1,
+      categoryId: "zoo",
+      tagIds: [],
+      attachmentIds: [],
+      splitType: "equal",
+      splitMeta: [],
+      transactions: {
+        paid: [{ memberId: "a", amount: 100 }],
+        owes: [{ memberId: "a", amount: 100 }],
+      },
+    });
+  });
+  await page.reload();
+  await expect(page.locator(".category-entry")).toContainText(["bills", "Food", "Zoo"]);
+});

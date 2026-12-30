@@ -9,7 +9,7 @@ metadata:
 
 Purpose: describe implemented tag management, expense references, and cascade boundaries.
 
-Last updated: 2026-10-12
+Last updated: 2026-12-30
 
 ## What Tags Are
 
@@ -25,6 +25,12 @@ Create and update validate current group existence and persisted name uniqueness
 transaction, serializing concurrent duplicate additions. Partial edits preserve newer persisted
 fields instead of starting from hydration. The tag and its activity snapshot roll back together;
 Zustand updates only after commit. See [[state-management]] and [[testing-strategy]].
+
+## Ordering
+
+Tag choosers (expense form, expense detail, filters, payment form) and tag management follow the
+ordering rules in [[category-management]]. The one difference is that a tag's usage counts both the
+group's expenses and its recorded payments, because both can carry tags.
 
 ## Creating and Renaming Tags
 

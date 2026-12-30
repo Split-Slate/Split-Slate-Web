@@ -96,6 +96,9 @@ these changes. See [[testing-strategy]].
 - All active filter fields are ANDed together; selections within one multi-select field use OR.
 - The visible active count counts logical fields, not individual selected options. Date bounds count
   as one field and amount bounds count as one field.
+- **From date** and **To date** use the shared themed calendar described in [[main-screen]]; choosing
+  a date or pressing Escape leaves the filters open. Their labels sit beside, not around, the inputs
+  so clicks inside the calendar are not forwarded to the field.
 - Date values must be real calendar dates and the end cannot precede the start.
 - Amount values use fixed two-decimal precision and a safe-integer hundredths limit; the maximum
   cannot be less than the minimum.

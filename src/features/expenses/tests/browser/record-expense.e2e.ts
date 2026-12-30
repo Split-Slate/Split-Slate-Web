@@ -2097,3 +2097,122 @@ test("shows solo balances and rejects missing or foreign expense routes", async 
     }
   }
 });
+
+test("picks the expense date from the themed calendar by pointer and keyboard", async ({
+  page,
+  isMobile,
+}) => {
+  const date = page.getByLabel("Date", { exact: true });
+  const picker = page.getByRole("group", { name: "Date and time" });
+  const calendar = page.getByRole("dialog", { name: "Choose a date", exact: true });
+  await date.fill("2026-09-19");
+  if (isMobile) {
+    // The trigger covers the field so a tap never reaches the system calendar.
+    const box = (await date.boundingBox())!;
+    await page.touchscreen.tap(box.x + 12, box.y + box.height / 2);
+  } else {
+    await picker.getByRole("button", { name: "Open calendar", exact: true }).click();
+  }
+  await expect(calendar).toBeVisible();
+  const selected = calendar.getByRole("button", { name: "Saturday, 19 September 2026" });
+  await expect(selected).toBeFocused();
+  await expect(selected).toHaveCSS("background-color", "rgb(121, 94, 203)");
+  await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+  await expect(calendar).toHaveCSS("background-color", "rgb(29, 26, 40)");
+  await expect(selected).toHaveCSS("background-color", "rgb(154, 128, 224)");
+  await calendar.getByRole("button", { name: "Next month", exact: true }).click();
+  await calendar.getByRole("button", { name: "Tuesday, 20 October 2026" }).click();
+  await expect(calendar).toBeHidden();
+  await expect(date).toHaveValue("2026-10-20");
+  await expect(page.getByRole("textbox", { name: "Hour", exact: true })).toHaveValue("12");
+
+  await date.press("Alt+ArrowDown");
+  await expect(calendar.getByRole("button", { name: "Tuesday, 20 October 2026" })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("PageDown");
+  await page.keyboard.press("Enter");
+  await expect(date).toHaveValue("2026-11-28");
+
+  await date.press("Alt+ArrowDown");
+  await calendar.getByRole("button", { name: "November 2026", exact: true }).click();
+  await calendar.getByRole("button", { name: "2026", exact: true }).click();
+  await calendar.getByRole("button", { name: "2024", exact: true }).click();
+  await calendar.getByRole("button", { name: "February 2024", exact: true }).click();
+  await calendar.getByRole("button", { name: "Thursday, 29 February 2024" }).click();
+  await expect(date).toHaveValue("2024-02-29");
+
+  await date.press("Alt+ArrowDown");
+  await calendar.getByRole("button", { name: "Clear", exact: true }).click();
+  await expect(date).toBeEmpty();
+});
+
+test("keeps the calendar inside small and large viewports", async ({ page }) => {
+  const date = page.getByLabel("Date", { exact: true });
+  const calendar = page.getByRole("dialog", { name: "Choose a date", exact: true });
+  for (const viewport of [
+    { width: 280, height: 640 },
+    { width: 820, height: 400 },
+    { width: 1440, height: 800 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await date.press("Alt+ArrowDown");
+    await expect(calendar).toBeVisible();
+    const box = (await calendar.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+    expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
+    await page.keyboard.press("Escape");
+    await expect(calendar).toBeHidden();
+  }
+});
+
+test("orders categories and tags by group usage and preselects the most used category", async ({
+  page,
+}) => {
+  await page.evaluate(async () => {
+    const modulePath = "/src/shared/configs/db.ts";
+    const { db } = (await import(/* @vite-ignore */ modulePath)) as typeof DbModule;
+    await db.categories.bulkPut([
+      { id: "zoo", groupId: "trip", name: "Zoo", icon: "🦁", isActive: true },
+      { id: "bills", groupId: "trip", name: "bills", icon: "🧾", isActive: true },
+    ]);
+    await db.tags.put({ id: "cafe", groupId: "trip", name: "cafe", color: "#123456" });
+  });
+  await page.reload();
+  const category = page.getByRole("group", { name: "Category" });
+  const tags = page.getByRole("group", { name: "Tags (optional)" });
+  await expect(category.locator("label")).toContainText(["bills", "Food", "Zoo"]);
+  await expect(category.getByLabel("bills")).toBeChecked();
+  await openOptionalDetails(page);
+  await expect(tags.locator("label")).toContainText(["cafe", "Holiday"]);
+
+  await page.evaluate(async () => {
+    const modulePath = "/src/shared/configs/db.ts";
+    const { db } = (await import(/* @vite-ignore */ modulePath)) as typeof DbModule;
+    const base = {
+      groupId: "trip",
+      createdBy: "a",
+      createdAt: 1,
+      when: 1,
+      splitType: "equal" as const,
+      splitMeta: [],
+      attachmentIds: [],
+      transactions: {
+        paid: [{ memberId: "a", amount: 100 }],
+        owes: [{ memberId: "a", amount: 100 }],
+      },
+    };
+    await db.expenses.bulkPut([
+      { ...base, expenseId: "one", expenseName: "One", categoryId: "zoo", tagIds: ["holiday"] },
+      { ...base, expenseId: "two", expenseName: "Two", categoryId: "zoo", tagIds: [] },
+      { ...base, expenseId: "three", expenseName: "Three", categoryId: "food", tagIds: [] },
+    ]);
+  });
+  await page.reload();
+  await expect(category.locator("label")).toContainText(["Zoo", "Food", "bills"]);
+  await expect(category.getByLabel("Zoo")).toBeChecked();
+  await openOptionalDetails(page);
+  await expect(tags.locator("label")).toContainText(["Holiday", "cafe"]);
+});

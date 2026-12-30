@@ -39,11 +39,23 @@ Use these for estimates, and update them after each time-consuming run.
 
 | Check | Duration | Last run |
 |-------|----------|----------|
-| TypeScript, lint, formatting, and unit tests together | Under 1 minute | 2026-12-30: all pass, 799 units |
+| TypeScript, lint, formatting, and unit tests together | Under 1 minute | 2026-12-30: all pass, 809 units |
 | Eleven targeted filter/removal browser cases, both projects | About 2 minutes | 2026-12-30: all pass after one test-label clash was fixed |
-| Landing browser suite | About 1.5 minutes for 12 cases | 2026-12-30: 14 cases pass |
+| Landing browser suite | About 1.5 minutes alone; 3.1m beside the full suite | 2026-12-30: 14 cases pass |
+| PWA browser suite | 3.1m beside the full suite | 2026-12-30: 22 cases pass |
 | Filter plus member/contact-removal browser files | Over 4 minutes; ask first | 2026-12-30: stopped at 4 minutes, no result |
-| Full application browser suite | 23–43 minutes; ask first | 2026-12-30: 684 passes, 46 skips (30.9m), before the filter changes |
+| Full application browser suite | 23–43 minutes; ask first | 2026-12-30: 704 passes, 46 skips (26.5m, three workers) |
+
+## Themed Calendar and Usage Ordering — 2026-12-30
+
+User-approved full verification of the shared calendar ([[main-screen]]), usage ordering
+([[category-management]]), and the earlier include/exclude filters: one uninterrupted three-worker
+application run has **704 passes, 46 skips, and zero failures across 750 combinations** (26.5m).
+809 unit/store cases, TypeScript, lint, formatting, 22 PWA cases, and 14 landing cases also pass.
+
+Earlier targeted runs caught one defect: choosing a filter date updated the form but not the URL,
+because no DOM change event reached the filter form. The calendar now writes through the native
+input. Physical devices and Safari/Firefox are not established.
 
 ## Scroll Restoration and Combined Release Work — 2026-12-30
 
